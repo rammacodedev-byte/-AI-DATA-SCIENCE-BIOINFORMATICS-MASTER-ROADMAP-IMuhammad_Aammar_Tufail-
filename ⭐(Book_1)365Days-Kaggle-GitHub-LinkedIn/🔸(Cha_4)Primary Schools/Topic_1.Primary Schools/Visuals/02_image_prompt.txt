@@ -1,0 +1,17 @@
+Create a high-quality, professional infographic visualizing global primary school electricity access (%). 
+
+Features to include:
+- A world map highlighting countries by electricity access levels, color-coded by income groups (high, middle, low).
+- Comparative bar charts showing differences between income groups.
+- Line chart illustrating trends over the past 10 years.
+- Clear labels, percentage annotations, and legends.
+- Icons representing schools, classrooms, and electricity (light bulbs, solar panels, computers).
+- Highlight disparities in low-income regions for educational equity context.
+- Modern, clean, vector-style design suitable for beginner-friendly data storytelling and Kaggle dataset cover images.
+
+Style notes:
+- Bright, distinct colors for clarity and visual appeal.
+- Professional, educational, and visually engaging layout.
+- Ensure readability, minimal clutter, and beginner accessibility.
+- Include subtle elements like charts and icons integrated into the infographic.
+- High-resolution output suitable for presentations, dashboards, or Kaggle dataset covers.

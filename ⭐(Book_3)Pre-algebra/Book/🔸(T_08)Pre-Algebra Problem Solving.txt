@@ -1,0 +1,119 @@
+Chapter 8: Pre-Algebra Problem Solving
+
+1. Strategies for Problem Solving
+
+1.1 Understanding the Problem
+- Identify what is being asked.
+- Determine relevant information.
+- Recognize unknowns.
+Example: A student wants to find how many notebooks they can buy with $20 if each notebook costs $4.  
+- Unknown: Number of notebooks  
+- Given: Total money = $20, Cost per notebook = $4  
+
+1.2 Devising a Plan
+- Develop a strategy to solve the problem, such as:  
+  - Drawing diagrams  
+  - Creating tables  
+  - Breaking the problem into smaller parts  
+- Example: Divide the total money by the cost per notebook to find the number of notebooks.
+
+1.3 Carrying Out the Plan
+- Execute the chosen strategy step by step to reach the solution.
+Example: $20 ÷ $4 = 5 notebooks
+
+1.4 Reviewing/Extending the Solution
+- Check the result for accuracy.
+- Consider extensions or related problems.
+Example: If notebooks are on sale 2 for $7, can more be purchased with the same budget?
+
+---
+
+2. Problem-Solving Techniques
+
+2.1 Guess and Check
+- Make an initial guess and adjust until the correct solution is found.
+Example: Find the dimensions of a rectangle with area 24 units² and perimeter 20 units.  
+- Guess: Length = 6, Width = 4 → Area = 6×4 = 24, Perimeter = 2(6+4) = 20 ✅
+
+2.2 Drawing Diagrams
+- Visualize the problem to understand relationships.
+Example: A farmer wants to fence a 50m × 30m field. Draw a rectangle → Perimeter = 2(50+30) = 160m
+
+2.3 Working Backwards
+- Start from the result and reverse the steps to find the initial value.
+Example: Sarah has 12 cookies left after giving away 5 → 12 + 5 = 17 cookies
+
+2.4 Creating Tables
+- Organize information to identify patterns.
+Example: A store offers $5 discount for every $50 spent.
+| Amount Spent | Discount |
+|--------------|---------|
+| $50          | $5      |
+| $100         | $10     |
+| $150         | $15     |
+| $200         | $20     |
+| $250         | $25     |
+
+2.5 Using Formulas
+- Apply relevant mathematical formulas to solve problems.
+Example: Distance = Speed × Time → A car travels 60 mph for 3.5 hours → Distance = 60 × 3.5 = 210 miles
+
+---
+
+3. Real-World Applications
+
+3.1 Budgeting and Finance
+- Example: Vacation budget = $500, daily cost = $120 → Days = 500 ÷ 120 ≈ 4 days
+
+3.2 Measurement and Construction
+- Example: Garden dimensions 20ft × 10ft → Perimeter = 2(20+10) = 60ft fencing
+
+3.3 Shopping and Discounts
+- Example: Shirt costs $40, 25% off → Savings = 0.25 × 40 = $10
+
+3.4 Travel Planning
+- Example: Trip = 450 miles, speed = 60 mph → Time = 450 ÷ 60 = 7.5 hours
+
+3.5 Cooking and Recipes
+- Example: Recipe calls for 2 cups flour for 12 cookies → For 36 cookies → 3 × 2 = 6 cups flour
+
+---
+
+4. Example: Concrete Problem-Solving
+
+Problem: Shamsa has a budget of $150 and wants to buy party favors at $5 each.  
+Step 1: Understand → Maximum number of favors  
+Step 2: Plan → Divide budget by cost per favor  
+Step 3: Carry Out → 150 ÷ 5 = 30 favors  
+Step 4: Review/Extend → Check if bulk discounts allow more favors or savings  
+
+---
+
+5. Summary
+
+- Problem-solving in algebra follows a **systematic approach**:
+  1. Understand the problem  
+  2. Devise a plan  
+  3. Carry out the plan  
+  4. Review and extend the solution  
+
+- Techniques include: **Guess and check, Drawing diagrams, Working backwards, Creating tables, Using formulas**  
+- Real-world applications: Budgeting, construction, shopping, travel, and cooking  
+- Always verify your solution and explore possible extensions to strengthen understanding.
+
+💡 Suggestions for Learners:
+- Practice with multiple problem types: numerical, word problems, and real-life scenarios  
+- Use diagrams and tables wherever possible for clarity  
+- Always check if your answer makes sense in context  
+
+---
+
+6. Example Questions for Pre-Algebra
+
+1. You have $200 and want to buy pens costing $8 each. How many pens can you buy?  
+2. A rectangle has a perimeter of 24 units and area 32 units². Find its dimensions.  
+3. A car travels at 50 mph for 4 hours. How far does it go?  
+4. A recipe needs 3 eggs for 12 cookies. How many eggs for 36 cookies?  
+5. A student scored 75, 85, 90, and 95 on tests. Find the mean, median, and mode.  
+
+✅ Tip: Solve these step by step, apply the systematic problem-solving approach, and use diagrams or tables when helpful.

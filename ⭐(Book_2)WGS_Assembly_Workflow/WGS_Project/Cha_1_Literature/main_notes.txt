@@ -1,0 +1,126 @@
+# Whole Genome Sequencing & Hybrid Assembly Notes
+
+## Sample Preparation & Sequencing
+- Target: Whole Genome Sequence of bacteria  
+- RNA: 165 or 166 rRNA / URNA  
+- PCR: Performed → Tatonay? (not verified)  
+- DNA Library Preparation:  
+  - DNA fragmentation → library creation  
+  - Fragment size: 1150–300 bp  
+
+## Sequencing Platforms
+| Platform | Read Type | Read Length | Approx. Cost |
+|----------|-----------|------------|-------------|
+| Illumina | Short Reads | 30–100 bp | 100–1,000 € |
+| PacBio   | Long Reads  | 1,000–3,000 bp | 150–200 € |
+| Nanopore | Long Reads  | lo–35 kbp | 100–300 € |
+
+Notes:
+- Short reads → high accuracy, but fragmented assemblies  
+- Long reads (PacBio, Nanopore) → better for repetitive regions and plasmids  
+
+---
+
+## Hybrid Genome Assembly of Bacteria
+- Example studies:  
+  - [Microbial Genomics Paper](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000312)  
+  - [IDR Paper](https://www.tandfonline.com/doi/full/10.2147/IDR.S240404)  
+
+### Key Paper Summary
+**Title:** Complete hybrid genome assembly of clinical multidrug-resistant *Bacteroides fragilis* isolates enables comprehensive identification of antimicrobial-resistance genes and plasmids  
+**Authors:** Thomas V. Sydenham, Søren Overballe-Petersen, Henrik Hasman, Hannah Wexler, Michael Kemp, Ulrik S. Justesen  
+**Published:** 01 November 2019, [DOI: 10.1099/mgen.0.000312](https://doi.org/10.1099/mgen.0.000312)
+
+**Abstract Highlights:**
+- *Bacteroides fragilis* is a key gut microbiota bacterium and opportunistic pathogen.  
+- Antimicrobial resistance (AMR) genes are increasing; genome sequencing helps predict susceptibility.  
+- Short-read assemblies alone often fail due to repeated IS elements and repeats.  
+- Hybrid assembly (Illumina + Nanopore) with **Unicycler** produced complete, circular genomes.  
+- 6 clinical MDR isolates → 11 putative plasmids identified (only 3 known).  
+- IS elements upstream of AMR genes were identified, but absence of IS ≠ susceptibility.  
+- Further research needed before AMR prediction from WGS can be implemented.
+
+**Keywords:** *Bacteroides fragilis*, antimicrobial resistance, genome sequencing, plasmid, Oxford Nanopore, hybrid assembly, insertion sequences
+
+**Data & Resources:**  
+- Sequence files: MinION Fast5, Illumina fastq  
+- BioProject accessions: PRJNA525024, PRJNA244942, PRJNA244943, PRJNA244944, PRJNA253771, PRJNA254401, PRJNA254455  
+- Supplementary: 3 figures, 4 tables  
+
+---
+
+## Workflow Example for Replication
+
+### Folder Structure
+--------------------------------------------------------------------
+project_root/
+├── 00_papers/
+├── 01_raw_reads/
+├── analysis.sh
+├── installation.sh
+└── readme.md
+--------------------------------------------------------------------
+
+### Setup Commands (Windows PowerShell / Bash)
+```bash
+# Create folders
+mkdir 00_papers 01_raw_reads
+
+# Create files
+New-Item -Path "analysis.sh" -ItemType File
+New-Item -Path "installation.sh" -ItemType File
+New-Item -Path "readme.md" -ItemType File
+
+# Optional: Verify structure
+tree /F
+
+--------------------------------------------------------------------
+Data Inputs
+
+Illumina MiSeq 150 PE seq of B. fragilis S01: SRR8893090
+
+Nanopore DNA-seq of B. fragilis S01: SRR8893087 (1st run), SRR8893086 (2nd run)
+
+PacBio DNA-seq of B. fragilis S01: SRR8893091
+
+Steps
+
+Raw Reads Processing
+
+Quality filter Illumina fastq
+
+Demultiplex & basecall Nanopore Fast5 (Deepbinner + Albacore)
+
+Optional: Error correction for long reads (Canu, Filtlong)
+
+Hybrid Assembly
+
+Tool: Unicycler
+
+Combine short + long reads → circular genome assembly
+
+Minimal manual finishing if needed
+
+Downstream Analysis
+
+Taxonomic classification
+
+AMR gene detection
+
+Plasmid identification
+
+IS element detection upstream of resistance genes
+
+Data Bibliography
+
+Sydenham TV et al., Sequence read files (ONT Fast5 & Illumina fastq), BioProject accessions listed above, 2019
+
+Sydenham TV et al., Demultiplexed ONT fastq with adapters removed, Zenodo
+
+Sydenham TV et al., Genome assemblies from pipeline validation, Zenodo
+
+Cerdeño-Tárraga AM et al., Reference assembly of B. fragilis CCUG4856T, NCBI
+
+Sydenham TV et al., Genome assemblies at each stage of 6 MDR isolates, Zenodo
+
+El-Gebali S et al., Plasmid replication domain sequences downloaded from Pfam (2019)

@@ -1,0 +1,248 @@
+==============================
+Genome Assembly Guide
+==============================
+
+Goal:
+How to get the best possible genome assembly?
+
+Main Resource:
+https://github.com/rrwick
+
+--------------------------------------------------
+Why Genome Assembly is Difficult
+--------------------------------------------------
+
+Key problem: Repeats in DNA
+
+DNA genomes often contain repeated sequences:
+- Tandem repeats
+- Interspersed repeats
+- High/low GC regions
+
+Example scale:
+Genome size ~ 3,500,000 bp (3.5 Mb)
+GC content varies across regions
+
+--------------------------------------------------
+Limitations of Short Reads
+--------------------------------------------------
+
+The main reason we can't get a complete assembly from short reads is:
+
+DNA contains repeats.
+If a repeat is longer than the read length (or longer than the insert size for paired-end),
+then the assembler cannot determine the correct order.
+
+Result:
+- Assembly graph becomes tangled
+- Multiple connections in and out of contigs
+- Leads to fragmented assemblies
+
+As repeats increase, the graph becomes more complex.
+
+--------------------------------------------------
+k-mers
+--------------------------------------------------
+
+Definition:
+A k-mer is a substring of length k from a DNA sequence.
+
+Reference:
+https://en.wikipedia.org/wiki/K-mer
+
+Example sequence:
+GTAGAGCTGT
+
+k=1:
+G, T, A, C
+
+k=2:
+GT, TA, AG, GA, AG, GC, CT, TG, GT
+
+k=3:
+GTA, TAG, AGA, GAG, AGC, GCT, CTG, TGT
+
+k=4:
+GTAG, TAGA, AGAG, GAGC, AGCT, GCTG, CTGT
+
+k=5:
+GTAGA, TAGAG, AGAGC, GAGCT, AGCTG, GCTGT
+
+k=6:
+GTAGAG, TAGAGC, AGAGCT, GAGCTG, AGCTGT
+
+k=7:
+GTAGAGC, TAGAGCT, AGAGCTG, GAGCTGT
+
+k=8:
+GTAGAGCT, TAGAGCTG, AGAGCTGT
+
+k=9:
+GTAGAGCTG, TAGAGCTGT
+
+k=10:
+GTAGAGCTGT
+
+--------------------------------------------------
+Contigs
+--------------------------------------------------
+
+Definition:
+A contig is a continuous DNA sequence assembled from overlapping reads.
+
+Reference:
+https://en.wikipedia.org/wiki/Contig
+
+Key points:
+- Contigs are the basic unit of assembly
+- Contigs are input to scaffolding
+- Scaffolds connect contigs using long-range info
+
+Example:
+contig 1: ATCG
+contig 2: CGTA
+contig 3: TAGC
+
+--------------------------------------------------
+SPAdes Assembler
+--------------------------------------------------
+
+Reference:
+https://github.com/ablab/spades
+
+About SPAdes:
+SPAdes is a genome assembler mainly for Illumina data.
+It also supports:
+- IonTorrent
+- Hybrid mode (PacBio + Nanopore)
+
+Supports:
+- Bacterial genomes
+- Single-cell data
+- Metagenomes
+- Transcriptomes
+
+Extra features:
+- k-mer counting
+- Graph construction
+- Repeat resolution
+- Plasmid detection
+- Virus detection
+
+--------------------------------------------------
+Unicycler (Illumina-only Mode)
+--------------------------------------------------
+
+Unicycler acts as an optimizer over SPAdes.
+
+Advantages:
+- Tries many k-mer sizes automatically
+- Filters low-depth contamination
+- Resolves repeats in graph
+- Rejects low-confidence joins
+- Trims overlaps at contig joins
+
+--------------------------------------------------
+Quality Control (FastQC Example)
+--------------------------------------------------
+
+FastQC Report Summary:
+
+Filename: good_sequence_short.txt  
+Total Sequences: 250,000  
+Total Bases: 10 Mb  
+Sequence length: 40 bp  
+GC content: 45%  
+Poor quality reads: 0  
+
+Reference:
+https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+--------------------------------------------------
+Phred Quality Scores
+--------------------------------------------------
+
+Phred score represents error probability.
+
+Q30 = 0.001 = 1 error in 1000 bases  
+Q40 = 0.0001 = 1 error in 10,000 bases  
+
+Higher Q = better base call.
+
+--------------------------------------------------
+Tools
+--------------------------------------------------
+
+FastQC:
+https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+MultiQC:
+https://multiqc.info/
+https://github.com/MultiQC/MultiQC
+
+fastp:
+https://github.com/OpenGene/fastp
+
+--------------------------------------------------
+Read Trimming and Filtering (fastp)
+--------------------------------------------------
+
+Basic usage:
+
+Single-end:
+fastp -i in.fq -o out.fq
+
+Paired-end (gzip):
+fastp -i in.R1.fq.gz -I in.R2.fq.gz \
+      -o out.R1.fq.gz -O out.R2.fq.gz
+
+Run quality check:
+fastqc out.R1.fq.gz
+multiqc .
+
+--------------------------------------------------
+Typical Workflow
+--------------------------------------------------
+
+1. Run fastp (trim + filter)
+2. Run fastqc (check quality)
+3. Run multiqc (combine reports)
+4. Assemble with SPAdes or Unicycler
+5. Visualize with Bandage
+6. Evaluate with QUAST
+7. Detect:
+   - AMR genes
+   - Plasmids
+   - Phages
+
+--------------------------------------------------
+Quality Filtering Parameters (fastp)
+--------------------------------------------------
+
+-q  : minimum base quality (default Q15)  
+-u  : max percent unqualified bases (default 40%)  
+-n  : max number of N bases  
+-e  : average quality cutoff  
+
+Example:
+fastp -i in.fq -o out.fq -q 20 -u 30 -e 25
+
+Meaning:
+- Remove reads with too many low-quality bases
+- Keep only reliable sequences
+
+--------------------------------------------------
+Core Idea (Summary)
+--------------------------------------------------
+
+Short reads → high accuracy, poor repeat resolution  
+Long reads → lower accuracy, excellent repeat resolution  
+
+Best strategy:
+HYBRID ASSEMBLY = Illumina + Nanopore/PacBio
+
+This produces:
+- Fewer contigs
+- Circular chromosomes
+- Complete plasmids
+- Better AMR detection

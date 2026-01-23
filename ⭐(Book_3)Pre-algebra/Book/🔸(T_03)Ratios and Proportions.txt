@@ -1,0 +1,67 @@
+Chapter 3: The Power of Ratios and Proportions
+
+1. Ratios
+
+1.1 Writing and Simplifying Ratios
+A ratio compares two quantities using division. When writing ratios, it is important to maintain the correct order of quantities and simplify them to their lowest terms.
+
+Example: The ratio of 8 oranges to 4 apples can be written as 8:4 and simplified to 2:1.
+
+💡 Suggestion: Emphasize “order matters” — 8:4 is different from 4:8.
+
+1.2 Equivalent Ratios
+Equivalent ratios are ratios that have the same value when simplified, even if they appear different.
+
+Example: 2:1 and 4:2 are equivalent because both simplify to the same value (2:1).
+
+💡 Idea: Include a visual with colored blocks or dots to help learners “see” equivalent ratios.
+
+2. Proportions
+
+2.1 Setting up Proportions
+A proportion is an equation stating that two ratios are equal. To set up a proportion, identify the four related quantities.
+
+Example: If 2 oranges cost $1, how much do 6 oranges cost?  
+Proportion: 2/1 = 6/x, where x is the cost of 6 oranges.
+
+💡 Suggestion: Teach students to always label units to avoid confusion (e.g., oranges, dollars).
+
+2.2 Solving Proportions
+To solve a proportion, find the value of the variable that makes the two ratios equal. Use cross-multiplication.
+
+Example: Solve 2/1 = 6/x  
+Cross-multiply: 2 × x = 1 × 6 → 2x = 6 → x = 3  
+So, 6 oranges cost $3.
+
+💡 Idea: Include practice problems with both word problems and numeric-only problems for better understanding.
+
+3. Direct Variation
+Direct variation occurs when two quantities increase or decrease together at the same rate. The relationship can be expressed as:
+
+y = kx, where k is the constant of variation.
+
+Example: If y varies directly with x, and y = 2 when x = 1, then k = 2/1 = 2, so y = 2x.
+
+💡 Suggestion: Plot a simple graph to show a straight line through the origin; it helps learners visualize direct variation.
+
+4. Inverse Variation
+Inverse variation happens when one quantity increases while the other decreases, such that their product is constant. The relationship is:
+
+xy = k, where k is the constant of variation.
+
+Example: If y varies inversely with x, and y = 1 when x = 2, then k = 1 × 2 = 2, so xy = 2 → y = 2/x.
+
+💡 Idea: Provide real-life examples: speed and travel time (faster speed → less time), number of workers and days to finish a job.
+
+5. Additional Suggestions for Chapter 3:
+- Include **diagrams or visual aids** for ratios and proportions — it makes abstract concepts concrete.  
+- Add **practice problems at the end of each section**, ranging from simple to word-problem style.  
+- Include a short **summary table**:  
+    | Concept           | Formula / Idea           | Example |
+    |------------------|------------------------|---------|
+    | Ratio             | a:b                    | 8:4 = 2:1 |
+    | Equivalent Ratio  | a:b = ka:kb            | 2:1 = 4:2 |
+    | Direct Variation  | y = kx                 | y = 2x |
+    | Inverse Variation | xy = k                 | y = 2/x |
+
+This structure makes the chapter **clear, visual, and learner-friendly**.

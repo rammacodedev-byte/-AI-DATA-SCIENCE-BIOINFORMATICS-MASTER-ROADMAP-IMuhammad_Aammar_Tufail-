@@ -1,0 +1,46 @@
+Chapter 2: The World of Fractions and Decimals
+
+1. Simplifying Fractions
+To simplify a fraction, divide the numerator (top) and denominator (bottom) by their greatest common divisor (GCD).
+Example: Simplify 8/12. Both 8 and 12 can be divided by 4:
+(8 ÷ 4) / (12 ÷ 4) = 2/3
+
+2. Common Denominator in Algebra
+A common denominator is a shared multiple of the denominators of two or more fractions. It is used to add or subtract fractions.
+Example: To add 1/4 and 3/5, find a common denominator, which is 20:
+1/4 = 5/20, 3/5 = 12/20 → 5/20 + 12/20 = 17/20
+
+3. Adding and Subtracting Fractions
+Fractions must have a common denominator to be added or subtracted. Then, add or subtract the numerators while keeping the denominator the same.
+Example: 5/20 + 12/20 = 17/20
+
+4. Multiplying and Dividing Fractions
+- Multiplication: Multiply numerators together and denominators together.
+  Example: 2/3 × 3/4 = 6/12 → simplifies to 1/2
+- Division: Flip the second fraction (reciprocal) and multiply.
+  Example: 2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9
+
+5. Mixed Numbers and Improper Fractions
+- Mixed Number: Combines a whole number and a fraction.
+- Improper Fraction: The numerator is larger than the denominator.
+Example: 3½ is a mixed number. Convert to an improper fraction:
+3 × 2 + 1 = 7 → 3½ = 7/2
+
+6. Decimals
+
+6.1 Converting Fractions to Decimals
+Divide the numerator by the denominator.
+Example: 3/4 → 3 ÷ 4 = 0.75
+
+6.2 Adding, Subtracting, Multiplying, and Dividing Decimals
+- Addition/Subtraction: Align the decimal points.
+- Multiplication: Multiply as whole numbers, then place the decimal so that the result has the total number of decimal places from both factors.
+- Division: Divide as whole numbers. Move the decimal point in the divisor to make it a whole number, and adjust the dividend accordingly.
+
+6.3 Rounding Decimals
+Rounding shortens a decimal to a specific number of decimal places based on the next digit.
+Example: Round 3.14159 to two decimal places → 3.14 (the third decimal is 1, so round down)
+
+6.4 Decimal Places and Significant Figures
+- Decimal Places: Count the numbers after the decimal point.
+- Significant Figures: Include all meaningful digits in a number, not just those after the decimal.

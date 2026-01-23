@@ -1,0 +1,66 @@
+Numbers and Operations in Algebra
+
+1. Types of Numbers:
+
+- Natural Numbers: These are the numbers we naturally count with. They start from 1 and go on indefinitely (1, 2, 3, ...).
+  Example: The number of apples in a basket (assuming there is at least one) is a natural number.
+
+- Whole Numbers: Whole numbers include all natural numbers and the number 0.
+  Example: The number of cars in a parking lot could be zero or any natural number.
+
+- Integers: Integers are whole numbers that can be positive, negative, or zero.
+  Example: Temperatures above or below zero on a thermometer are integers, e.g., -3, 0, 5.
+
+- Rational Numbers: Rational numbers can be expressed as the quotient of two integers, where the denominator is not zero. They can be written as fractions.
+  Example: 1/2 is a rational number because it represents one divided by two.
+
+- Irrational Numbers: Irrational numbers cannot be expressed as a simple fraction. Their decimal expansions are non-repeating and non-terminating.
+  Example: The square root of 2 (√2) is irrational because it cannot be precisely written as a fraction.
+
+- Real Numbers: Real numbers include all rational and irrational numbers. They are represented on the number line.
+  Example: Pi (π), approximately 3.14159, is a real number.
+
+2. Arithmetic Operations:
+
+- Addition (+): Combining two amounts.
+  Example: If you have 3 apples and get 2 more, 3 + 2 = 5 apples.
+
+- Subtraction (-): Finding the difference between amounts.
+  Example: If you have 5 apples and eat 2, 5 - 2 = 3 apples left.
+
+- Multiplication (×): Repeated addition of the same number.
+  Example: 4 bags with 3 apples each gives 4 × 3 = 12 apples.
+
+- Division (÷): Splitting into equal parts or groups.
+  Example: 12 apples divided among 4 friends gives 12 ÷ 4 = 3 apples each.
+
+3. Order of Operations (PEMDAS/BODMAS):
+
+This rule helps determine the sequence to solve operations in a complex expression:
+
+- Parentheses/Brackets
+- Exponents/Orders
+- Multiplication and Division (from left to right)
+- Addition and Subtraction (from left to right)
+
+Example: 3 + 4 × 2 → Multiply first: 4 × 2 = 8 → Then add: 3 + 8 = 11
+
+Key Terms in Algebra
+
+- Variable: A symbol (usually a letter) that represents a number that can change.
+  Example: In x + 2, x is a variable.
+
+- Constant: A fixed value that does not change.
+  Example: In x + 2, 2 is a constant.
+
+- Coefficient: A number used to multiply a variable.
+  Example: In 3x, 3 is the coefficient of x.
+
+- Expression: A combination of variables, numbers, and operations.
+  Example: 2x + 3y - 5 is an expression.
+
+- Equation: A statement that two expressions are equal, indicated by the equal sign (=).
+  Example: 2x + 3 = 11 is an equation.
+
+- Inequality: Similar to an equation, but shows a relationship of less than (<), greater than (>), less than or equal to (≤), or greater than or equal to (≥).
+  Example: x + 3 > 5 is an inequality.

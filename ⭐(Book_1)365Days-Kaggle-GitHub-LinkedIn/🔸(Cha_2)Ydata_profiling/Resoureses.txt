@@ -1,0 +1,142 @@
+📊 Welcome – YData Profiling (EDA Automation Roadmap)
+│
+├── 🎯 Overview
+│     - Step-by-step guide to set up, verify, and use YData Profiling
+│     - Enables fast, automated, and professional Exploratory Data Analysis (EDA)
+│     - Designed for clean, reusable, and portfolio-ready workflows
+│
+├────────────────────────────────────────
+│ 🧱 Phase 1: Environment Setup (Clean & Isolated)
+├────────────────────────────────────────
+│
+├── 1️⃣ Create a Dedicated Conda Environment
+│     - Command:
+│         conda create -n ydata_profiling python=3.10 -y
+│
+├── 2️⃣ Activate the Environment
+│     - Command:
+│         conda activate ydata_profiling
+│
+├────────────────────────────────────────
+│ 📦 Phase 2: Core Package Installation
+├────────────────────────────────────────
+│
+├── 3️⃣ Install YData Profiling
+│     - Command:
+│         pip install ydata-profiling
+│
+├── 4️⃣ Verify Installation
+│     - Command:
+│         python -c "import ydata_profiling; print(ydata_profiling.__version__)"
+│
+├────────────────────────────────────────
+│ 📓 Phase 3: Jupyter Notebook Setup
+├────────────────────────────────────────
+│
+├── 5️⃣ Install Jupyter & Widgets
+│     - Command:
+│         conda install notebook jupyterlab ipywidgets -y
+│
+├── ℹ️ Notes
+│     - Modern Jupyter versions auto-enable widgets
+│     - Manual nbextension setup is optional
+│
+├── 6️⃣ Launch Jupyter Notebook
+│     - Command:
+│         jupyter notebook
+│
+├────────────────────────────────────────
+│ 🧩 Phase 4: Widget Validation (Important)
+├────────────────────────────────────────
+│
+├── 7️⃣ Test ipywidgets Interactivity
+│     - Code:
+│         import ipywidgets as widgets
+│         widgets.IntSlider()
+│
+├── ✔ Validation Rule
+│     - Slider appears → widgets working correctly
+│
+├────────────────────────────────────────
+│ 📊 Phase 5: First Profiling Report (Hands-on)
+├────────────────────────────────────────
+│
+├── 8️⃣ Load Dataset & Generate Profile
+│     - Code:
+│         import pandas as pd
+│         from ydata_profiling import ProfileReport
+│
+│         df = pd.read_csv(
+│             "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv"
+│         )
+│
+│         profile = ProfileReport(
+│             df,
+│             title="Titanic Dataset – YData Profiling Report",
+│             explorative=True
+│         )
+│
+│         profile
+│
+├── 📈 Output
+│     - Full interactive EDA report rendered inside Jupyter
+│
+├────────────────────────────────────────
+│ 💾 Phase 6: Export Report (Portfolio-Ready)
+├────────────────────────────────────────
+│
+├── 9️⃣ Save Report as HTML
+│     - Command:
+│         profile.to_file("titanic_ydata_report.html")
+│
+├── ✔ Benefits
+│     - Shareable
+│     - Browser-viewable
+│     - Kaggle / Client / Portfolio ready
+│
+├────────────────────────────────────────
+│ 🧪 Phase 7: Environment Diagnostics (Optional)
+├────────────────────────────────────────
+│
+├── 🔍 Check Installed Packages
+│     - Command:
+│         conda list
+│
+├── 🔌 Register Kernel for Jupyter (Optional)
+│     - Commands:
+│         pip install ipykernel
+│         python -m ipykernel install --user \
+│           --name ydata_profiling \
+│           --display-name "Python (ydata_profiling)"
+│
+├────────────────────────────────────────
+│ 🎯 Outcomes You Achieve
+├────────────────────────────────────────
+│
+├── ✅ One-line EDA automation
+├── ✅ Missing value detection
+├── ✅ Correlation analysis
+├── ✅ Interactive visual reports
+├── ✅ HTML-based data audits
+├── ✅ Industry-ready EDA workflow
+│
+├────────────────────────────────────────
+│ 🚀 Recommended Next Upgrades
+├────────────────────────────────────────
+│
+├── - Optimize profiling for large datasets
+├── - Use YData Profiling in Kaggle notebooks
+├── - Compare with Sweetviz / Pandas Profiling
+├── - Add as a Day milestone in the master roadmap
+│
+├────────────────────────────────────────
+│ 📌 Final Summary
+├────────────────────────────────────────
+│
+├── This roadmap is:
+│     - Reusable
+│     - Scalable
+│     - Production-safe
+│
+└── A strong foundation for automated EDA in
+      data science, analytics, and research workflows

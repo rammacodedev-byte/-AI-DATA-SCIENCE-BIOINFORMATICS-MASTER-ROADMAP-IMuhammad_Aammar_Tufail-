@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero to Hero Mathematics | Complete Learning Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-800: #262626;
+            --accent-blue: #93c5fd;
+            --accent-green: #bbf7d0;
+            --accent-yellow: #fef08a;
+            --accent-purple: #e9d5ff;
+            --accent-pink: #fbcfe8;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --border-radius: 12px;
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 5% 10%, rgba(147, 197, 253, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 95% 90%, rgba(187, 247, 208, 0.03) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Crimson Text', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 2rem;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .lead {
+            font-size: 1.25rem;
+            color: var(--gray-800);
+            font-weight: 300;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: var(--white);
+            padding: 1.5rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--gray-200);
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo span {
+            color: var(--gray-400);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--black);
+            transition: var(--transition);
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--black);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .lead {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--black);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== TOPICS GRID ===== */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .topic-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+
+        .topic-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .topic-card-header {
+            padding: 2rem 2rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--black);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .topic-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .topic-description {
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            min-height: 80px;
+        }
+
+        .topic-concepts {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .topic-concepts li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+        }
+
+        .topic-concepts li:last-child {
+            border-bottom: none;
+        }
+
+        .concept-icon {
+            color: var(--accent-blue);
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .topic-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .topic-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .topic-btn {
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .topic-btn:hover {
+            background-color: var(--gray-800);
+            transform: translateY(-2px);
+        }
+
+        /* ===== DETAIL MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin-bottom: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-400);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background-color: var(--gray-100);
+            color: var(--black);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .definition-box {
+            background-color: var(--gray-50);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        .example-box {
+            background-color: var(--accent-yellow);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: var(--border-radius);
+        }
+
+        .highlight-box {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: var(--border-radius);
+        }
+
+        .highlight-box h3 {
+            color: var(--accent-blue);
+        }
+
+        /* ===== MATH VISUALIZATIONS ===== */
+        .math-viz-container {
+            background-color: var(--gray-50);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--gray-200);
+        }
+
+        .viz-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .viz-btn {
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .viz-btn:hover {
+            background-color: var(--gray-100);
+        }
+
+        .viz-btn.active {
+            background-color: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .viz-canvas {
+            width: 100%;
+            height: 300px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .number-cell {
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .number-cell.prime {
+            background-color: var(--accent-blue);
+            color: var(--black);
+        }
+
+        .number-cell.composite {
+            background-color: var(--accent-green);
+            color: var(--black);
+        }
+
+        .number-cell.even {
+            background-color: var(--accent-purple);
+            color: var(--black);
+        }
+
+        .number-cell.odd {
+            background-color: var(--accent-pink);
+            color: var(--black);
+        }
+
+        /* ===== INTERACTIVE TOOLS ===== */
+        .interactive-tools {
+            background-color: var(--gray-50);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .calculator-display {
+            background-color: var(--gray-100);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow-x: auto;
+        }
+
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .calc-btn {
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calc-btn:hover {
+            background-color: var(--gray-100);
+        }
+
+        .calc-btn.operator {
+            background-color: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .calc-btn.equals {
+            background-color: var(--accent-blue);
+            color: var(--black);
+            border-color: var(--accent-blue);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-800);
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .topics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 24px;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .calculator-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .viz-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Zero to Hero <span>Mathematics</span></a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#topics">Topics</a></li>
+                    <li><a href="#interactive">Interactive</a></li>
+                    <li><a href="#visualizations">Visualizations</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-badge">Complete Learning Journey</div>
+            <h1>Mathematics: <span class="mono">1.1 Beginner to 1.10 Expert</span></h1>
+            <p class="lead">Master mathematical concepts from foundational principles to advanced applications in data
+                science, machine learning, and real-world problem solving.</p>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Topics</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Levels</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Concepts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Applications</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Grid -->
+    <section id="topics" class="container">
+        <h2>Complete Mathematics Curriculum</h2>
+        <p class="lead">From foundational concepts to expert-level applications in data science and AI</p>
+
+        <div class="topics-grid" id="topicsGrid">
+            <!-- Topics will be dynamically generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Interactive Tools -->
+    <section id="interactive" class="container">
+        <h2>Interactive Learning Tools</h2>
+        <p class="lead">Practice mathematical concepts with interactive visualizations and calculators</p>
+
+        <div class="interactive-tools">
+            <div class="tool-header">
+                <h3>Mathematics Calculator</h3>
+                <div class="viz-controls">
+                    <button class="viz-btn active" data-tool="calculator">Calculator</button>
+                    <button class="viz-btn" data-tool="divisibility">Divisibility Check</button>
+                    <button class="viz-btn" data-tool="gcd-lcm">GCD & LCM</button>
+                </div>
+            </div>
+
+            <div class="calculator" id="calculatorTool">
+                <div class="calculator-display" id="calcDisplay">0</div>
+                <div class="calculator-buttons">
+                    <button class="calc-btn" data-action="clear">C</button>
+                    <button class="calc-btn" data-action="backspace">⌫</button>
+                    <button class="calc-btn operator" data-action="%">%</button>
+                    <button class="calc-btn operator" data-action="/">÷</button>
+
+                    <button class="calc-btn" data-number="7">7</button>
+                    <button class="calc-btn" data-number="8">8</button>
+                    <button class="calc-btn" data-number="9">9</button>
+                    <button class="calc-btn operator" data-action="*">×</button>
+
+                    <button class="calc-btn" data-number="4">4</button>
+                    <button class="calc-btn" data-number="5">5</button>
+                    <button class="calc-btn" data-number="6">6</button>
+                    <button class="calc-btn operator" data-action="-">-</button>
+
+                    <button class="calc-btn" data-number="1">1</button>
+                    <button class="calc-btn" data-number="2">2</button>
+                    <button class="calc-btn" data-number="3">3</button>
+                    <button class="calc-btn operator" data-action="+">+</button>
+
+                    <button class="calc-btn" data-number="0">0</button>
+                    <button class="calc-btn" data-number=".">.</button>
+                    <button class="calc-btn equals" data-action="=">=</button>
+                </div>
+            </div>
+
+            <div class="math-viz-container" id="divisibilityTool" style="display: none;">
+                <h4>Divisibility Rules Checker</h4>
+                <p>Enter a number to check divisibility rules:</p>
+                <input type="number" id="divisibilityInput" placeholder="Enter a number"
+                    style="padding: 0.75rem; width: 200px; margin: 1rem 0; border: 1px solid var(--gray-300); border-radius: var(--border-radius);">
+                <div id="divisibilityResults"></div>
+            </div>
+
+            <div class="math-viz-container" id="gcdLcmTool" style="display: none;">
+                <h4>GCD & LCM Calculator</h4>
+                <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                    <input type="number" id="gcdNum1" placeholder="First number"
+                        style="padding: 0.75rem; width: 150px; border: 1px solid var(--gray-300); border-radius: var(--border-radius);">
+                    <input type="number" id="gcdNum2" placeholder="Second number"
+                        style="padding: 0.75rem; width: 150px; border: 1px solid var(--gray-300); border-radius: var(--border-radius);">
+                    <button class="topic-btn" id="calculateGcdLcm">Calculate</button>
+                </div>
+                <div id="gcdLcmResults"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Math Visualizations -->
+    <section id="visualizations" class="container">
+        <h2>Mathematical Visualizations</h2>
+        <p class="lead">Visual representations of number patterns and mathematical concepts</p>
+
+        <div class="math-viz-container">
+            <div class="viz-controls">
+                <button class="viz-btn active" data-viz="primes">Prime Numbers</button>
+                <button class="viz-btn" data-viz="fibonacci">Fibonacci Sequence</button>
+                <button class="viz-btn" data-viz="factors">Factors & Multiples</button>
+            </div>
+
+            <div class="viz-canvas" id="vizCanvas">
+                <!-- Visualization will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>About This Learning Journey</h2>
+        <p class="lead">Why mastering mathematics is essential for data science, AI, and modern technology</p>
+
+        <div class="highlight-box">
+            <h3>Golden Rule for Data Scientists</h3>
+            <p>"If you understand numbers deeply, you can understand data deeply."</p>
+            <p style="margin-top: 1rem; color: var(--gray-300);">Master Number Theory → Master Data Science</p>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3>Key Takeaways</h3>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                <div class="definition-box">
+                    <h4>Mathematics is Foundational</h4>
+                    <p>It's not just about calculations - it's about logical thinking, pattern recognition, and
+                        problem-solving skills that are essential for any technical career.</p>
+                </div>
+                <div class="definition-box">
+                    <h4>Applications in AI & ML</h4>
+                    <p>Linear algebra, calculus, probability, and statistics form the mathematical backbone of machine
+                        learning and artificial intelligence.</p>
+                </div>
+                <div class="definition-box">
+                    <h4>Career Advantage</h4>
+                    <p>Strong mathematical understanding provides a competitive edge in data science, software
+                        engineering, finance, and research roles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Zero to Hero Mathematics</h3>
+                    <p style="color: var(--gray-300); margin-top: 1rem;">A comprehensive learning platform designed to
+                        take you from mathematical beginner to expert.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Topics</h3>
+                    <ul class="footer-links">
+                        <li><a href="#topics">All Topics</a></li>
+                        <li><a href="#interactive">Interactive Tools</a></li>
+                        <li><a href="#visualizations">Visualizations</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Levels</h3>
+                    <ul class="footer-links">
+                        <li><a href="#topic-1-1">Beginner (1.1-1.3)</a></li>
+                        <li><a href="#topic-1-4">Intermediate (1.4-1.6)</a></li>
+                        <li><a href="#topic-1-7">Advanced (1.7-1.8)</a></li>
+                        <li><a href="#topic-1-9">Expert (1.9-1.10)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://en.wikipedia.org/wiki/Mathematical_definition" target="_blank">Mathematical
+                                Definitions</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Number_theory" target="_blank">Number Theory</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Algebra" target="_blank">Algebra</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Zero to Hero Mathematics. All rights reserved. | Inspired by Bertrand Russell's
+                    mathematical philosophy</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Topic Detail Modal -->
+    <div class="modal-overlay" id="topicModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Topic Details</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-content" id="modalContent">
+                    <!-- Content will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== TOPICS DATA =====
+        const topicsData = [
+            {
+                id: "1.1",
+                title: "Branches of Mathematics",
+                level: "Beginner",
+                description: "Overview of major mathematical disciplines and their applications in modern science and technology.",
+                concepts: [
+                    "Geometry: Study of shapes, sizes, and properties of space",
+                    "Algebra: Study of symbols and rules for manipulating them",
+                    "Calculus: Study of rates of change and slopes of curves",
+                    "Statistics: Study of data collection, analysis, and interpretation",
+                    "Probability: Study of chance and uncertainty",
+                    "Trigonometry: Study of triangles and their properties",
+                    "Linear Algebra: Study of linear equations and vector spaces",
+                    "Differential Equations: Study of rates of change relationships"
+                ],
+                tags: ["Foundational", "Overview", "Disciplines"],
+                color: "blue",
+                content: `
+                    <h3>Branches of Mathematics</h3>
+                    <p>Mathematics is divided into several interconnected branches, each with its own focus and applications. Understanding these branches provides a framework for mathematical thinking.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Pure Mathematics</h4>
+                        <ul>
+                            <li><strong>Number Theory</strong>: Study of integers and their properties</li>
+                            <li><strong>Algebra</strong>: Study of symbols and rules for manipulating them</li>
+                            <li><strong>Geometry</strong>: Study of shapes, sizes, and properties of space</li>
+                            <li><strong>Calculus</strong>: Study of rates of change and slopes of curves</li>
+                            <li><strong>Linear Algebra</strong>: Study of linear equations, matrices, and vector spaces</li>
+                            <li><strong>Differential Equations</strong>: Study of equations involving rates of change</li>
+                            <li><strong>Combinatorics</strong>: Study of counting, arrangements, and permutations</li>
+                            <li><strong>Graph Theory</strong>: Study of graphs, nodes, and networks</li>
+                            <li><strong>Set Theory</strong>: Study of sets and their properties</li>
+                            <li><strong>Topology</strong>: Study of topological spaces and their properties</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Applied Mathematics</h4>
+                        <ul>
+                            <li><strong>Mathematical Physics</strong>: Applying math to solve physical problems</li>
+                            <li><strong>Mathematical Biology</strong>: Modeling biological processes mathematically</li>
+                            <li><strong>Mathematical Economics</strong>: Using math in economic analysis</li>
+                            <li><strong>Mathematical Finance</strong>: Studying financial systems using math</li>
+                            <li><strong>Mathematical Modeling</strong>: Creating models to represent real-world systems</li>
+                            <li><strong>Mathematical Optimization</strong>: Finding best solutions under constraints</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>🚨 Important Math for Machine Learning</h4>
+                        <ul>
+                            <li><strong>Linear Algebra</strong>: Critical for building linear models, covariance matrices, and support vector machines</li>
+                            <li><strong>Calculus</strong>: Used for gradient descent, derivatives, curvature, and algorithm training</li>
+                            <li><strong>Probability</strong>: Essential for hypothesis testing, distributions, and probability density functions</li>
+                            <li><strong>Statistics</strong>: Important for classification, logistic regression, and hypothesis testing</li>
+                            <li><strong>Optimization</strong>: Used to minimize or maximize loss functions in ML models</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "1.2",
+                title: "Measurement & Counting",
+                level: "Beginner",
+                description: "Fundamental concepts of measurement units, counting systems, and dimensional analysis.",
+                concepts: [
+                    "Counting: Process of determining the number of objects",
+                    "Measurement Units: Standard units for length, weight, volume, time",
+                    "Dimensional Analysis: Converting between different units",
+                    "SI Units: International System of Units",
+                    "Practical Applications: Real-world measurement scenarios"
+                ],
+                tags: ["Measurement", "Units", "Fundamentals"],
+                color: "green",
+                content: `
+                    <h3>Basics of Measurement & Counting</h3>
+                    <p>Measurement and counting form the foundation of quantitative analysis in mathematics and science. Understanding units and dimensions is essential for accurate calculations.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Counting</h4>
+                        <p><strong>Definition</strong>: The process of determining the number of objects.</p>
+                        <div class="example-box">
+                            <strong>Example</strong>: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                        </div>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Measurement Units</h4>
+                        <ul>
+                            <li><strong>Length</strong>: 1 cm, 1 m, 1 km</li>
+                            <li><strong>Weight</strong>: 1 g, 1 kg, 1 mg</li>
+                            <li><strong>Volume</strong>: 1 ml, 1 l, 1 gal</li>
+                            <li><strong>Time</strong>: 1 s, 1 m, 1 h, 1 d, 1 w, 1 mo, 1 y</li>
+                            <li><strong>Temperature</strong>: 1 °C, 1 °F, 1 K</li>
+                            <li><strong>Money</strong>: 1 penny, 1 nickel, 1 dime, 1 quarter, 1 dollar</li>
+                            <li><strong>Area</strong>: 1 cm², 1 m², 1 km²</li>
+                            <li><strong>Force</strong>: 1 N, 1 kgf, 1 lbf</li>
+                            <li><strong>Energy</strong>: 1 J, 1 cal, 1 BTU</li>
+                            <li><strong>Power</strong>: 1 W, 1 hp, 1 kW</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Physical Quantities, Units & Dimensions</h4>
+                        <ul>
+                            <li><strong>Quantity</strong>: A property of a physical system that can be measured (e.g., 1 m, 1 kg, 1 s)</li>
+                            <li><strong>Unit</strong>: A standard measurement of a quantity (e.g., 1 m, 1 kg, 1 s)</li>
+                            <li><strong>Dimension</strong>: A measurable property that describes the nature of a quantity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Examples of Dimensions</h4>
+                        <ul>
+                            <li>Length [L]</li>
+                            <li>Mass [M]</li>
+                            <li>Time [T]</li>
+                            <li>Electric Current [I]</li>
+                            <li>Temperature [Θ]</li>
+                            <li>Amount of Substance [N]</li>
+                            <li>Luminous Intensity [J]</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "1.3",
+                title: "Number Theory Fundamentals",
+                level: "Beginner",
+                description: "Introduction to number properties, classifications, and basic number theory concepts.",
+                concepts: [
+                    "Number Classifications: Whole, Natural, Integers, Rational, Irrational",
+                    "Prime vs Composite Numbers",
+                    "Even and Odd Numbers",
+                    "Special Number Sequences",
+                    "Modular Arithmetic Basics"
+                ],
+                tags: ["Numbers", "Theory", "Foundations"],
+                color: "purple",
+                content: `
+                    <h3>Number Theory Fundamentals</h3>
+                    <p>Number Theory is the branch of mathematics that studies the properties and relationships of numbers, particularly integers. It has applications in cryptography, computer science, and data analysis.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Core Concepts</h4>
+                        <ul>
+                            <li><strong>Whole Numbers</strong>: {0, 1, 2, 3, 4, ...}</li>
+                            <li><strong>Natural Numbers</strong>: {1, 2, 3, 4, ...}</li>
+                            <li><strong>Integers</strong>: {..., -3, -2, -1, 0, 1, 2, 3, ...}</li>
+                            <li><strong>Rational Numbers</strong>: Numbers expressible as a fraction a/b, where b ≠ 0</li>
+                            <li><strong>Irrational Numbers</strong>: Numbers that cannot be expressed as fractions (e.g., √2, π)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Types of Numbers</h4>
+                        <ul>
+                            <li><strong>Odd Numbers</strong>: Numbers not divisible by 2 → 1, 3, 5, 7, 9, ...</li>
+                            <li><strong>Even Numbers</strong>: Numbers divisible by 2 → 2, 4, 6, 8, 10, ...</li>
+                            <li><strong>Square Numbers</strong>: Numbers raised to power 2 → 1, 4, 9, 16, 25, ...</li>
+                            <li><strong>Cube Numbers</strong>: Numbers raised to power 3 → 1, 8, 27, 64, 125, ...</li>
+                            <li><strong>Prime Numbers</strong>: Numbers greater than 1 divisible only by 1 and itself</li>
+                            <li><strong>Composite Numbers</strong>: Numbers greater than 1 not prime</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Special Number Sequences</h4>
+                        <ul>
+                            <li><strong>Triangular Numbers</strong>: Sum of first n natural numbers → n(n+1)/2 → 1, 3, 6, 10, 15, ...</li>
+                            <li><strong>Perfect Numbers</strong>: Sum of divisors = number → 6, 28, 496, 8128, ...</li>
+                            <li><strong>Fibonacci Numbers</strong>: Sum of previous two numbers → 1, 1, 2, 3, 5, 8, 13, 21, 34, ...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>💡 Practical Applications</h4>
+                        <ul>
+                            <li>Patterns in company data → reporting → data-driven decision making</li>
+                            <li>Prime numbers → cryptography, cybersecurity</li>
+                            <li>Fibonacci numbers → finance, nature, computer algorithms</li>
+                            <li>Triangular numbers → combinatorics, arrangement problems</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "1.4",
+                title: "Reasoning & Mathematical Proof",
+                level: "Intermediate",
+                description: "Logical reasoning, mathematical proofs, and axiomatic systems in mathematics.",
+                concepts: [
+                    "Logical Reasoning: Drawing valid conclusions from premises",
+                    "Mathematical Reasoning: Applying logic to solve problems",
+                    "Rigorous Proof: Axioms, definitions, and rules of inference",
+                    "Axiomatic Systems",
+                    "Proof Techniques"
+                ],
+                tags: ["Logic", "Proofs", "Reasoning"],
+                color: "yellow",
+                content: `
+                    <h3>Reasoning & Proof in Mathematics</h3>
+                    <p>Mathematical reasoning involves using logic to draw valid conclusions and construct rigorous proofs. This forms the foundation of all mathematical knowledge.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Key Concepts</h4>
+                        <ul>
+                            <li><strong>Logical Reasoning</strong>: Using logic to draw valid conclusions from given premises</li>
+                            <li><strong>Mathematical Reasoning</strong>: Applying logical reasoning to solve mathematical problems and deduce results</li>
+                            <li><strong>Rigorous Proof</strong>: A proof based strictly on axioms, definitions, and rules of inference</li>
+                            <li><strong>Axiom</strong>: A statement accepted as true without proof</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Example: Proof Structure</h4>
+                        <p><strong>Theorem</strong>: The sum of two even numbers is even.</p>
+                        <p><strong>Proof</strong>:</p>
+                        <ol>
+                            <li>Let a and b be even numbers</li>
+                            <li>Then a = 2m and b = 2n for some integers m, n</li>
+                            <li>Their sum: a + b = 2m + 2n = 2(m + n)</li>
+                            <li>Since m + n is an integer, 2(m + n) is even</li>
+                            <li>Therefore, the sum of two even numbers is even</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>⭐ Summary ⭐</h4>
+                        <p>Mathematics involves understanding:</p>
+                        <ul>
+                            <li>Numbers</li>
+                            <li>Units & Measurements</li>
+                            <li>Relations & Quantities</li>
+                            <li>Logical & Mathematical Reasoning</li>
+                            <li>Rigorous Proofs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Reference</h4>
+                        <p>Mathematical definition: <a href="https://en.wikipedia.org/wiki/Mathematical_definition" target="_blank">Wikipedia</a></p>
+                        <p>Scientist: Bertrand Russell</p>
+                    </div>
+                `
+            },
+            {
+                id: "1.5",
+                title: "Number Theory in Data Science",
+                level: "Intermediate",
+                description: "Applications of number theory in cryptography, data security, and machine learning.",
+                concepts: [
+                    "Cryptography: Prime numbers in encryption (RSA, ECC)",
+                    "Hashing Algorithms: Modular arithmetic applications",
+                    "Pattern Recognition: Number patterns in datasets",
+                    "Data Security: Encryption and digital signatures",
+                    "Machine Learning: Feature scaling and optimization"
+                ],
+                tags: ["Data Science", "Cryptography", "Applications"],
+                color: "blue",
+                content: `
+                    <h3>Applications of Number Theory in Data Science</h3>
+                    <p>Number Theory plays a critical role in Data Science by providing the mathematical foundation for security, optimization, pattern recognition, and algorithm design.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Core Applications</h4>
+                        <ul>
+                            <li><strong>Cryptography</strong>: Uses prime numbers for encryption (RSA, Diffie-Hellman, ECC)</li>
+                            <li><strong>Hashing Algorithms</strong>: Based on modular arithmetic for data indexing and integrity checks</li>
+                            <li><strong>Prime Checks</strong>: Used in cryptographic key generation and random number generators</li>
+                            <li><strong>Data Security</strong>: Encryption, decryption, and digital signatures</li>
+                            <li><strong>Pattern Recognition</strong>: Detect numeric patterns in datasets for fraud detection and recommendations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Advanced Data Science Applications</h4>
+                        <ul>
+                            <li><strong>Optimization Algorithms</strong>: Gradient descent, genetic algorithms, integer programming</li>
+                            <li><strong>Data Integration</strong>: Matching numeric keys across systems</li>
+                            <li><strong>Data Transformation</strong>: Normalization, standardization, encoding</li>
+                            <li><strong>Data Validation</strong>: Checking numeric constraints, modulo checks</li>
+                            <li><strong>Feature Engineering</strong>: Creating numeric features, scaling, encoding categories</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Real-World Examples</h4>
+                        <ul>
+                            <li><strong>Google Search</strong>: hashing + ranking algorithms</li>
+                            <li><strong>Banking Systems</strong>: prime-based encryption</li>
+                            <li><strong>Netflix</strong>: recommendation systems (pattern recognition)</li>
+                            <li><strong>Amazon</strong>: optimization & predictive analytics</li>
+                            <li><strong>Social Media</strong>: user ID hashing & security</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Summary ⭐</h4>
+                        <p>Number Theory is not just theoretical math. It is the backbone of:</p>
+                        <ol>
+                            <li>Cryptography & Security</li>
+                            <li>Machine Learning Algorithms</li>
+                            <li>Big Data Systems</li>
+                            <li>Feature Engineering</li>
+                            <li>Optimization Techniques</li>
+                        </ol>
+                        <p style="margin-top: 1rem;"><strong>Golden Rule</strong>: "If you understand numbers deeply, you can understand data deeply."</p>
+                    </div>
+                `
+            },
+            {
+                id: "1.6",
+                title: "Factors and Multiples",
+                level: "Intermediate",
+                description: "Understanding factors, multiples, prime factorization, and their applications.",
+                concepts: [
+                    "Factors: Numbers that divide exactly without remainder",
+                    "Multiples: Results of multiplying a number by integers",
+                    "Prime Factorization: Breaking numbers into prime factors",
+                    "GCF & LCM: Greatest Common Factor and Least Common Multiple",
+                    "Applications: Scheduling, cryptography, data partitioning"
+                ],
+                tags: ["Factors", "Multiples", "Factorization"],
+                color: "green",
+                content: `
+                    <h3>Factors and Multiples</h3>
+                    <p>Factors and multiples are fundamental concepts in number theory with applications in scheduling, cryptography, data partitioning, and algorithm optimization.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Definitions</h4>
+                        <ul>
+                            <li><strong>Factors</strong>: A factor of a number is any number that divides it exactly, leaving NO remainder</li>
+                            <li><strong>Multiples</strong>: A multiple of a number is obtained by multiplying that number by any integer</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Basic Examples</h4>
+                        <p><strong>Number</strong>: 12</p>
+                        <ul>
+                            <li><strong>Factors of 12</strong>: 1, 2, 3, 4, 6, 12</li>
+                            <li><strong>Multiples of 12</strong>: 12, 24, 36, 48, 60, 72, 84, 96, ...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>How to Find Factors (Step Method)</h4>
+                        <p>To find factors of a number N:</p>
+                        <ol>
+                            <li>Start from 1</li>
+                            <li>Divide N by increasing numbers</li>
+                            <li>If remainder = 0 → it's a factor</li>
+                        </ol>
+                        <p><strong>Example: Factors of 20</strong></p>
+                        <p>20 ÷ 1 = 20 ✔<br>20 ÷ 2 = 10 ✔<br>20 ÷ 3 = 6.66 ✖<br>20 ÷ 4 = 5 ✔</p>
+                        <p>So factors of 20: 1, 2, 4, 5, 10, 20</p>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Special Types of Numbers</h4>
+                        <ul>
+                            <li><strong>Prime Number</strong>: Has exactly TWO factors (1 and itself) → 2, 3, 5, 7, 11</li>
+                            <li><strong>Composite Number</strong>: Has MORE than two factors → 4, 6, 8, 12, 18</li>
+                            <li><strong>Perfect Square</strong>: A number that has an ODD number of factors → 16 → factors: 1, 2, 4, 8, 16</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Golden Tips ⭐</h4>
+                        <ul>
+                            <li>Every number has at least 2 factors → (1 and itself)</li>
+                            <li>Every number has infinite multiples</li>
+                            <li>Prime numbers have minimum factors</li>
+                            <li>Perfect squares have odd number of factors</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: "1.7",
+                title: "Divisibility Rules",
+                level: "Advanced",
+                description: "Quick methods to determine divisibility without performing full division.",
+                concepts: [
+                    "Rules for 2, 3, 4, 5, 6, 7, 8, 9, 10, 11",
+                    "Mental Math Techniques",
+                    "Applications in hashing and cryptography",
+                    "Pattern recognition in numbers",
+                    "Error detection and checksums"
+                ],
+                tags: ["Divisibility", "Mental Math", "Patterns"],
+                color: "purple",
+                content: `
+                    <h3>Divisibility Rules</h3>
+                    <p>Divisibility rules are shortcuts that help us quickly determine whether a number is divisible by another number WITHOUT doing full division.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Common Divisibility Rules</h4>
+                        <ul>
+                            <li><strong>Rule of 2</strong>: Last digit is EVEN (0, 2, 4, 6, 8)</li>
+                            <li><strong>Rule of 3</strong>: Sum of digits is divisible by 3</li>
+                            <li><strong>Rule of 4</strong>: Last TWO digits form a number divisible by 4</li>
+                            <li><strong>Rule of 5</strong>: Last digit is 0 or 5</li>
+                            <li><strong>Rule of 6</strong>: Divisible by BOTH 2 AND 3</li>
+                            <li><strong>Rule of 7</strong>: Double last digit, subtract from remaining number</li>
+                            <li><strong>Rule of 8</strong>: Last THREE digits divisible by 8</li>
+                            <li><strong>Rule of 9</strong>: Sum of digits divisible by 9</li>
+                            <li><strong>Rule of 10</strong>: Last digit is 0</li>
+                            <li><strong>Rule of 11</strong>: Alternating sum of digits divisible by 11</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Examples</h4>
+                        <ul>
+                            <li><strong>124</strong>: Divisible by 2 ✔ (last digit 4 is even)</li>
+                            <li><strong>321</strong>: Divisible by 3 ✔ (3+2+1 = 6, divisible by 3)</li>
+                            <li><strong>316</strong>: Divisible by 4 ✔ (16 divisible by 4)</li>
+                            <li><strong>250</strong>: Divisible by 5 ✔ (last digit 0)</li>
+                            <li><strong>246</strong>: Divisible by 6 ✔ (even and sum divisible by 3)</li>
+                            <li><strong>203</strong>: Divisible by 7 ✔ (20 - 2×3 = 14, divisible by 7)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Extra Powerful Rules ⭐</h4>
+                        <ul>
+                            <li><strong>Rule of 12</strong>: Divisible by 3 AND 4</li>
+                            <li><strong>Rule of 15</strong>: Divisible by 3 AND 5</li>
+                            <li><strong>Rule of 18</strong>: Divisible by 2 AND 9</li>
+                            <li><strong>Rule of 25</strong>: Last two digits are 00, 25, 50, or 75</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Data Science Connection</h4>
+                        <p>Divisibility rules help in:</p>
+                        <ul>
+                            <li>Hash functions</li>
+                            <li>Modulo operations</li>
+                            <li>Data indexing</li>
+                            <li>Error detection</li>
+                            <li>Checksum validation</li>
+                            <li>Load balancing</li>
+                            <li>Cryptography</li>
+                            <li>Pattern detection</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Golden Rule ⭐</h4>
+                        <p>"If you can test divisibility in your head, you control numbers instead of fearing them."</p>
+                    </div>
+                `
+            },
+            {
+                id: "1.8",
+                title: "GCD and LCM",
+                level: "Advanced",
+                description: "Greatest Common Divisor and Least Common Multiple with applications in algorithms and optimization.",
+                concepts: [
+                    "GCD: Largest number dividing two or more numbers exactly",
+                    "LCM: Smallest positive multiple of two or more numbers",
+                    "Euclidean Algorithm",
+                    "Prime Factorization Method",
+                    "Applications in scheduling and cryptography"
+                ],
+                tags: ["GCD", "LCM", "Algorithms"],
+                color: "yellow",
+                content: `
+                    <h3>GCD and LCM</h3>
+                    <p>GCD (Greatest Common Divisor) and LCM (Least Common Multiple) are fundamental concepts with applications in simplifying fractions, scheduling tasks, cryptography, and algorithm optimization.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Definitions</h4>
+                        <ul>
+                            <li><strong>GCD (Greatest Common Divisor)</strong>: The largest number that divides TWO or MORE numbers exactly (with no remainder)</li>
+                            <li><strong>LCM (Least Common Multiple)</strong>: The smallest positive number that is a multiple of TWO or MORE numbers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Method 1: Listing Method</h4>
+                        <p><strong>Example</strong>: Find GCD and LCM of 12 and 18</p>
+                        <ul>
+                            <li>Factors of 12: 1, 2, 3, 4, 6, 12</li>
+                            <li>Factors of 18: 1, 2, 3, 6, 9, 18</li>
+                            <li><strong>GCD = 6</strong></li>
+                            <li>Multiples of 12: 12, 24, 36, 48...</li>
+                            <li>Multiples of 18: 18, 36, 54...</li>
+                            <li><strong>LCM = 36</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Method 2: Prime Factorization</h4>
+                        <p><strong>Example</strong>: Find GCD and LCM of 24 and 36</p>
+                        <ul>
+                            <li>24 = 2³ × 3</li>
+                            <li>36 = 2² × 3²</li>
+                            <li><strong>GCD</strong>: Take LOWEST powers: 2² × 3¹ = 12</li>
+                            <li><strong>LCM</strong>: Take HIGHEST powers: 2³ × 3² = 72</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Method 3: Euclidean Algorithm (Fastest)</h4>
+                        <p><strong>Example</strong>: Find GCD of 48 and 18</p>
+                        <ol>
+                            <li>48 ÷ 18 = remainder 12</li>
+                            <li>18 ÷ 12 = remainder 6</li>
+                            <li>12 ÷ 6 = remainder 0</li>
+                            <li><strong>GCD = 6</strong></li>
+                        </ol>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Golden Formula ⭐</h4>
+                        <p>For any two numbers a and b:</p>
+                        <p style="text-align: center; font-size: 1.5rem; font-family: 'JetBrains Mono';">a × b = GCD(a, b) × LCM(a, b)</p>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Data Science Examples</h4>
+                        <ul>
+                            <li><strong>Example 1</strong>: You process data every 6 minutes. Your model retrains every 15 minutes. When both occur together? LCM(6, 15) = 30 minutes</li>
+                            <li><strong>Example 2</strong>: You split a dataset of 120 samples into equal batches. Possible batch sizes = factors of 120 (use GCD logic)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Mindset Shift ⭐</h4>
+                        <p>"GCD finds harmony, LCM finds rhythm."</p>
+                    </div>
+                `
+            },
+            {
+                id: "1.9",
+                title: "Modular Arithmetic",
+                level: "Expert",
+                description: "Clock arithmetic, remainders, and applications in cryptography and computer science.",
+                concepts: [
+                    "Modular Congruence: a ≡ b (mod m)",
+                    "Clock Arithmetic",
+                    "Modular Operations: Addition, Subtraction, Multiplication",
+                    "Applications: Cryptography, hashing, error detection",
+                    "Data Science: Load balancing, cyclic features"
+                ],
+                tags: ["Modular", "Cryptography", "Advanced"],
+                color: "blue",
+                content: `
+                    <h3>Modular Arithmetic</h3>
+                    <p>Modular arithmetic is often called "clock arithmetic". It studies remainders after division. In simple words: You only care about what is LEFT after dividing.</p>
+                    
+                    <div class="definition-box">
+                        <h4>Basic Notation</h4>
+                        <p style="text-align: center; font-size: 1.5rem; font-family: 'JetBrains Mono';">a ≡ b (mod m)</p>
+                        <p>Read as: "a is congruent to b modulo m"</p>
+                        <p>Meaning: a and b give the SAME remainder when divided by m.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Core Idea (Intuition)</h4>
+                        <p>Think of a clock (mod 12):</p>
+                        <p>11 + 3 = 14<br>But on a clock: 14 → 2</p>
+                        <p>So: 14 ≡ 2 (mod 12)</p>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Simple Examples</h4>
+                        <ul>
+                            <li><strong>17 ≡ 2 (mod 5)</strong>: Because 17 ÷ 5 = 3 remainder 2</li>
+                            <li><strong>29 ≡ 1 (mod 7)</strong>: Because 29 ÷ 7 = 4 remainder 1</li>
+                            <li><strong>100 ≡ 0 (mod 10)</strong>: Because 100 ÷ 10 = 10 remainder 0</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Key Properties (Rules)</h4>
+                        <ol>
+                            <li><strong>Addition</strong>: (a + b) mod m = ((a mod m) + (b mod m)) mod m</li>
+                            <li><strong>Subtraction</strong>: (a - b) mod m = ((a mod m) - (b mod m)) mod m</li>
+                            <li><strong>Multiplication</strong>: (a × b) mod m = ((a mod m) × (b mod m)) mod m</li>
+                            <li><strong>Exponentiation</strong>: a^b mod m = ((a mod m)^b) mod m</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Common Mod Systems</h4>
+                        <ul>
+                            <li><strong>mod 2</strong> → binary (even / odd)</li>
+                            <li><strong>mod 10</strong> → digits</li>
+                            <li><strong>mod 12</strong> → clock</li>
+                            <li><strong>mod 26</strong> → alphabets (A–Z)</li>
+                            <li><strong>mod 256</strong> → bytes</li>
+                            <li><strong>mod 1024</strong> → memory blocks</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Real-World Applications</h4>
+                        <ul>
+                            <li>Clock systems & Calendars</li>
+                            <li>Cryptography (RSA, AES, Diffie-Hellman)</li>
+                            <li>Hash tables & Checksums</li>
+                            <li>Barcodes & Error detection (CRC)</li>
+                            <li>Circular buffers & Random number generators</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Data Science Applications</h4>
+                        <ul>
+                            <li><strong>Hashing</strong>: index = key mod table_size</li>
+                            <li><strong>Load Balancing</strong>: server_id = user_id mod total_servers</li>
+                            <li><strong>Time Series</strong>: cycle detection</li>
+                            <li><strong>Circular arrays</strong>: (i + 1) mod n</li>
+                            <li><strong>Feature engineering</strong>: cyclic features (day_of_week, hour)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Golden Rule ⭐</h4>
+                        <p>"Reduce early, reduce often."</p>
+                        <p>Always apply mod during calculations to prevent overflow, speed up algorithms, save memory, and improve numerical stability.</p>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Mental Model 🧠</h4>
+                        <p>Normal math → infinite line<br>Modular math → circular loop</p>
+                    </div>
+                `
+            },
+            {
+                id: "1.10",
+                title: "Algebra Fundamentals",
+                level: "Expert",
+                description: "Symbolic mathematics, equations, functions, and applications in data science and AI.",
+                concepts: [
+                    "Variables and Expressions",
+                    "Equations and Inequalities",
+                    "Functions and Relations",
+                    "Matrices and Vectors",
+                    "Applications in Machine Learning"
+                ],
+                tags: ["Algebra", "Advanced", "ML"],
+                color: "green",
+                content: `
+                    <h3>Algebra</h3>
+                    <p>Algebra is the branch of mathematics that uses symbols (letters like x, y, z) to represent numbers and describe relationships between them. In simple words: "Algebra is the language of patterns and relationships."</p>
+                    
+                    <div class="definition-box">
+                        <h4>Core Building Blocks</h4>
+                        <ol>
+                            <li><strong>Arithmetic (Foundation)</strong>: Basic operations +, -, ×, ÷, %</li>
+                            <li><strong>Variables</strong>: Symbols representing unknown values (x, y, z, a, b)</li>
+                            <li><strong>Expressions</strong>: Combination of numbers, variables, and operators (2x + 3)</li>
+                            <li><strong>Equations</strong>: Statements showing equality (x + 2 = 5)</li>
+                            <li><strong>Inequalities</strong>: Compare values (<, >, ≤, ≥)</li>
+                            <li><strong>Functions</strong>: A rule that maps input → output (f(x) = 2x + 1)</li>
+                            <li><strong>Matrices</strong>: Rectangular array of numbers</li>
+                            <li><strong>Vectors</strong>: Ordered list of numbers</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Levels of Algebra</h4>
+                        <ul>
+                            <li><strong>Elementary Algebra</strong>: Basic operations, simple equations, word problems</li>
+                            <li><strong>Intermediate Algebra</strong>: Quadratic equations, polynomials, functions</li>
+                            <li><strong>Linear Algebra</strong>: Matrices, vectors, eigen systems</li>
+                            <li><strong>Abstract Algebra</strong>: Groups, rings, fields</li>
+                            <li><strong>Boolean Algebra</strong>: True/False, logic gates, digital circuits</li>
+                            <li><strong>Relational Algebra</strong>: SQL, databases, joins</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Algebra in Data Science & AI</h4>
+                        <ul>
+                            <li>Linear regression</li>
+                            <li>Neural networks</li>
+                            <li>Feature engineering</li>
+                            <li>Optimization algorithms</li>
+                            <li>Gradient descent</li>
+                            <li>Loss functions</li>
+                            <li>Dimensionality reduction</li>
+                            <li>Recommendation systems</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Golden Rules ⭐</h4>
+                        <ol>
+                            <li>Algebra turns words into equations</li>
+                            <li>Algebra reveals hidden patterns</li>
+                            <li>Algebra is the engine behind AI</li>
+                            <li>No algebra → No machine learning</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <h4>Mental Model 🧠</h4>
+                        <p>Arithmetic → Numbers<br>Algebra → Relationships<br>Linear Algebra → Systems<br>Abstract Algebra → Structures</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>Summary ⭐</h4>
+                        <p>Algebra is not just solving x.<br>Algebra is how machines learn,<br>how data speaks,<br>and how reality becomes predictable.</p>
+                        <p style="text-align: center; font-style: italic; margin-top: 1rem;">"Algebra is the grammar of the universe."</p>
+                    </div>
+                `
+            }
+        ];
+
+        // ===== DOM ELEMENTS =====
+        const topicsGrid = document.getElementById('topicsGrid');
+        const topicModal = document.getElementById('topicModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.getElementById('closeModal');
+        const calcDisplay = document.getElementById('calcDisplay');
+        const calcButtons = document.querySelectorAll('.calc-btn');
+        const vizCanvas = document.getElementById('vizCanvas');
+        const vizButtons = document.querySelectorAll('.viz-btn');
+        const toolButtons = document.querySelectorAll('[data-tool]');
+        const divisibilityInput = document.getElementById('divisibilityInput');
+        const divisibilityResults = document.getElementById('divisibilityResults');
+        const gcdNum1 = document.getElementById('gcdNum1');
+        const gcdNum2 = document.getElementById('gcdNum2');
+        const calculateGcdLcmBtn = document.getElementById('calculateGcdLcm');
+        const gcdLcmResults = document.getElementById('gcdLcmResults');
+
+        // ===== STATE VARIABLES =====
+        let currentDisplay = '0';
+        let firstOperand = null;
+        let operator = null;
+        let waitingForSecondOperand = false;
+        let currentViz = 'primes';
+
+        // ===== INITIALIZATION =====
+        function init() {
+            renderTopics();
+            setupEventListeners();
+            setupCalculator();
+            setupVisualizations();
+            setupInteractiveTools();
+
+            // Animate topic cards on scroll
+            animateOnScroll();
+        }
+
+        // ===== RENDER TOPICS =====
+        function renderTopics() {
+            topicsGrid.innerHTML = '';
+
+            topicsData.forEach((topic, index) => {
+                const topicCard = document.createElement('div');
+                topicCard.className = 'topic-card';
+                topicCard.id = `topic-${topic.id.replace('.', '-')}`;
+                topicCard.style.animationDelay = `${index * 0.1}s`;
+
+                // Color mapping
+                const colorMap = {
+                    blue: 'var(--accent-blue)',
+                    green: 'var(--accent-green)',
+                    purple: 'var(--accent-purple)',
+                    yellow: 'var(--accent-yellow)'
+                };
+
+                topicCard.innerHTML = `
+                    <div class="topic-card-header">
+                        <div class="topic-number">${topic.id}</div>
+                        <div class="topic-level">${topic.level}</div>
+                        <h3>${topic.title}</h3>
+                    </div>
+                    <div class="topic-card-body">
+                        <p class="topic-description">${topic.description}</p>
+                        <ul class="topic-concepts">
+                            ${topic.concepts.slice(0, 3).map(concept => `
+                                <li><i class="fas fa-circle concept-icon"></i> ${concept}</li>
+                            `).join('')}
+                            ${topic.concepts.length > 3 ? `<li><i class="fas fa-plus concept-icon"></i> +${topic.concepts.length - 3} more concepts</li>` : ''}
+                        </ul>
+                        <div class="topic-card-footer">
+                            <div class="topic-tags">
+                                ${topic.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                            <button class="topic-btn" data-topic="${topic.id}">Learn More</button>
+                        </div>
+                    </div>
+                `;
+
+                topicsGrid.appendChild(topicCard);
+            });
+
+            // Add click listeners to topic buttons
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const topicId = btn.dataset.topic;
+                    openTopicModal(topicId);
+                });
+            });
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function openTopicModal(topicId) {
+            const topic = topicsData.find(t => t.id === topicId);
+            if (!topic) return;
+
+            modalTitle.textContent = `Topic ${topic.id}: ${topic.title}`;
+            modalContent.innerHTML = topic.content;
+
+            topicModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Add event listeners for modal content
+            setupModalInteractions();
+        }
+
+        function closeTopicModal() {
+            topicModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function setupModalInteractions() {
+            // Add any interactive elements within modal content
+        }
+
+        // ===== CALCULATOR FUNCTIONS =====
+        function setupCalculator() {
+            updateCalculatorDisplay();
+        }
+
+        function updateCalculatorDisplay() {
+            calcDisplay.textContent = currentDisplay;
+        }
+
+        function inputDigit(digit) {
+            if (currentDisplay === '0' || waitingForSecondOperand) {
+                currentDisplay = digit;
+                waitingForSecondOperand = false;
+            } else {
+                currentDisplay += digit;
+            }
+        }
+
+        function inputDecimal() {
+            if (waitingForSecondOperand) {
+                currentDisplay = '0.';
+                waitingForSecondOperand = false;
+                return;
+            }
+
+            if (!currentDisplay.includes('.')) {
+                currentDisplay += '.';
+            }
+        }
+
+        function handleOperator(nextOperator) {
+            const inputValue = parseFloat(currentDisplay);
+
+            if (operator && waitingForSecondOperand) {
+                operator = nextOperator;
+                return;
+            }
+
+            if (firstOperand === null) {
+                firstOperand = inputValue;
+            } else if (operator) {
+                const result = calculate(firstOperand, inputValue, operator);
+                currentDisplay = `${parseFloat(result.toFixed(7))}`;
+                firstOperand = result;
+            }
+
+            waitingForSecondOperand = true;
+            operator = nextOperator;
+        }
+
+        function calculate(first, second, operator) {
+            switch (operator) {
+                case '+': return first + second;
+                case '-': return first - second;
+                case '*': return first * second;
+                case '/': return first / second;
+                case '%': return first % second;
+                default: return second;
+            }
+        }
+
+        function resetCalculator() {
+            currentDisplay = '0';
+            firstOperand = null;
+            operator = null;
+            waitingForSecondOperand = false;
+        }
+
+        function backspace() {
+            if (currentDisplay.length > 1) {
+                currentDisplay = currentDisplay.slice(0, -1);
+            } else {
+                currentDisplay = '0';
+            }
+        }
+
+        // ===== VISUALIZATIONS =====
+        function setupVisualizations() {
+            renderVisualization(currentViz);
+        }
+
+        function renderVisualization(type) {
+            vizCanvas.innerHTML = '';
+
+            switch (type) {
+                case 'primes':
+                    renderPrimeNumbers();
+                    break;
+                case 'fibonacci':
+                    renderFibonacci();
+                    break;
+                case 'factors':
+                    renderFactors();
+                    break;
+            }
+        }
+
+        function renderPrimeNumbers() {
+            const grid = document.createElement('div');
+            grid.className = 'number-grid';
+
+            for (let i = 1; i <= 100; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'number-cell';
+                cell.textContent = i;
+
+                if (isPrime(i)) {
+                    cell.classList.add('prime');
+                } else if (i % 2 === 0) {
+                    cell.classList.add('even');
+                } else {
+                    cell.classList.add('odd');
+                }
+
+                grid.appendChild(cell);
+            }
+
+            vizCanvas.appendChild(grid);
+        }
+
+        function renderFibonacci() {
+            const fibNumbers = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55];
+            const container = document.createElement('div');
+            container.style.padding = '20px';
+            container.style.textAlign = 'center';
+
+            fibNumbers.forEach((num, index) => {
+                const span = document.createElement('span');
+                span.textContent = num;
+                span.style.display = 'inline-block';
+                span.style.padding = '10px 20px';
+                span.style.margin = '5px';
+                span.style.backgroundColor = 'var(--accent-blue)';
+                span.style.color = 'var(--black)';
+                span.style.borderRadius = 'var(--border-radius)';
+                span.style.fontWeight = '600';
+                span.style.fontSize = '1.2rem';
+                container.appendChild(span);
+
+                if (index < fibNumbers.length - 1) {
+                    const arrow = document.createElement('span');
+                    arrow.textContent = '→';
+                    arrow.style.margin = '0 10px';
+                    arrow.style.color = 'var(--gray-400)';
+                    container.appendChild(arrow);
+                }
+            });
+
+            const description = document.createElement('p');
+            description.textContent = 'Fibonacci Sequence: Each number is the sum of the two preceding ones';
+            description.style.marginTop = '20px';
+            description.style.color = 'var(--gray-800)';
+
+            vizCanvas.appendChild(container);
+            vizCanvas.appendChild(description);
+        }
+
+        function renderFactors() {
+            const container = document.createElement('div');
+            container.style.padding = '20px';
+
+            const number = 36;
+            const factors = getFactors(number);
+            const multiples = getMultiples(number, 10);
+
+            container.innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h4 style="margin-bottom: 10px;">Number: ${number}</h4>
+                    <div style="display: flex; justify-content: center; gap: 20px;">
+                        <div>
+                            <h5>Factors</h5>
+                            <div>${factors.join(', ')}</div>
+                        </div>
+                        <div>
+                            <h5>First 10 Multiples</h5>
+                            <div>${multiples.join(', ')}</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                    ${factors.map(factor => `
+                        <div style="background-color: var(--accent-green); padding: 10px 15px; border-radius: var(--border-radius); font-weight: 600;">
+                            ${factor} × ${number / factor} = ${number}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            vizCanvas.appendChild(container);
+        }
+
+        function isPrime(num) {
+            if (num <= 1) return false;
+            if (num <= 3) return true;
+            if (num % 2 === 0 || num % 3 === 0) return false;
+
+            for (let i = 5; i * i <= num; i += 6) {
+                if (num % i === 0 || num % (i + 2) === 0) return false;
+            }
+            return true;
+        }
+
+        function getFactors(num) {
+            const factors = [];
+            for (let i = 1; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) {
+                    factors.push(i);
+                    if (i !== num / i) {
+                        factors.push(num / i);
+                    }
+                }
+            }
+            return factors.sort((a, b) => a - b);
+        }
+
+        function getMultiples(num, count) {
+            const multiples = [];
+            for (let i = 1; i <= count; i++) {
+                multiples.push(num * i);
+            }
+            return multiples;
+        }
+
+        // ===== INTERACTIVE TOOLS =====
+        function setupInteractiveTools() {
+            // Divisibility checker
+            divisibilityInput.addEventListener('input', checkDivisibility);
+
+            // GCD/LCM calculator
+            calculateGcdLcmBtn.addEventListener('click', calculateGcdLcm);
+
+            // Set default values
+            gcdNum1.value = 24;
+            gcdNum2.value = 36;
+            divisibilityInput.value = 246;
+            checkDivisibility();
+            calculateGcdLcm();
+        }
+
+        function checkDivisibility() {
+            const num = parseInt(divisibilityInput.value);
+            if (isNaN(num)) return;
+
+            const rules = [
+                { divisor: 2, rule: 'Last digit is even (0, 2, 4, 6, 8)', passes: num % 2 === 0 },
+                { divisor: 3, rule: 'Sum of digits divisible by 3', passes: sumDigits(num) % 3 === 0 },
+                { divisor: 4, rule: 'Last two digits divisible by 4', passes: num % 100 % 4 === 0 },
+                { divisor: 5, rule: 'Last digit is 0 or 5', passes: num % 5 === 0 },
+                { divisor: 6, rule: 'Divisible by both 2 and 3', passes: num % 2 === 0 && sumDigits(num) % 3 === 0 },
+                { divisor: 9, rule: 'Sum of digits divisible by 9', passes: sumDigits(num) % 9 === 0 },
+                { divisor: 10, rule: 'Last digit is 0', passes: num % 10 === 0 }
+            ];
+
+            let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 15px;">';
+
+            rules.forEach(rule => {
+                html += `
+                    <div style="background-color: ${rule.passes ? 'var(--accent-green)' : 'var(--gray-100)'}; 
+                                padding: 10px; border-radius: var(--border-radius); border: 1px solid var(--gray-200);">
+                        <div style="font-weight: 600; margin-bottom: 5px;">Divisible by ${rule.divisor}?</div>
+                        <div style="font-size: 0.9rem; color: var(--gray-800); margin-bottom: 5px;">${rule.rule}</div>
+                        <div style="font-weight: 700; color: ${rule.passes ? 'var(--accent-green)' : 'var(--gray-800)'}">
+                            ${rule.passes ? '✓ YES' : '✗ NO'}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            divisibilityResults.innerHTML = html;
+        }
+
+        function sumDigits(num) {
+            return Math.abs(num).toString().split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+        }
+
+        function calculateGcdLcm() {
+            const a = parseInt(gcdNum1.value) || 1;
+            const b = parseInt(gcdNum2.value) || 1;
+
+            const gcd = calculateGCD(a, b);
+            const lcm = calculateLCM(a, b);
+
+            gcdLcmResults.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                    <div style="background-color: var(--accent-blue); padding: 15px; border-radius: var(--border-radius);">
+                        <div style="font-weight: 600; margin-bottom: 5px;">GCD (${a}, ${b})</div>
+                        <div style="font-size: 2rem; font-weight: 700; text-align: center;">${gcd}</div>
+                        <div style="font-size: 0.9rem; color: var(--gray-800); margin-top: 5px;">Greatest Common Divisor</div>
+                    </div>
+                    <div style="background-color: var(--accent-purple); padding: 15px; border-radius: var(--border-radius);">
+                        <div style="font-weight: 600; margin-bottom: 5px;">LCM (${a}, ${b})</div>
+                        <div style="font-size: 2rem; font-weight: 700; text-align: center;">${lcm}</div>
+                        <div style="font-size: 0.9rem; color: var(--gray-800); margin-top: 5px;">Least Common Multiple</div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; padding: 10px; background-color: var(--gray-100); border-radius: var(--border-radius);">
+                    <div style="font-weight: 600; margin-bottom: 5px;">Golden Formula</div>
+                    <div style="font-family: 'JetBrains Mono'; text-align: center;">
+                        ${a} × ${b} = GCD(${a}, ${b}) × LCM(${a}, ${b})<br>
+                        ${a * b} = ${gcd} × ${lcm}<br>
+                        ${a * b} = ${gcd * lcm} ✓
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateGCD(a, b) {
+            while (b !== 0) {
+                const temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return Math.abs(a);
+        }
+
+        function calculateLCM(a, b) {
+            return Math.abs(a * b) / calculateGCD(a, b);
+        }
+
+        // ===== ANIMATIONS =====
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.topic-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Close modal
+            closeModal.addEventListener('click', closeTopicModal);
+            topicModal.addEventListener('click', (e) => {
+                if (e.target === topicModal) closeTopicModal();
+            });
+
+            // Calculator buttons
+            calcButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const { action } = button.dataset;
+                    const { number } = button.dataset;
+
+                    if (number !== undefined) {
+                        inputDigit(number);
+                    } else if (action === '.') {
+                        inputDecimal();
+                    } else if (action === 'clear') {
+                        resetCalculator();
+                    } else if (action === 'backspace') {
+                        backspace();
+                    } else if (action === '=') {
+                        if (operator && firstOperand !== null) {
+                            handleOperator(operator);
+                            operator = null;
+                            firstOperand = null;
+                            waitingForSecondOperand = true;
+                        }
+                    } else if (action) {
+                        handleOperator(action);
+                    }
+
+                    updateCalculatorDisplay();
+                });
+            });
+
+            // Visualization buttons
+            vizButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    vizButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    currentViz = button.dataset.viz;
+                    renderVisualization(currentViz);
+                });
+            });
+
+            // Tool buttons
+            toolButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    toolButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const tool = button.dataset.tool;
+                    document.getElementById('calculatorTool').style.display = 'none';
+                    document.getElementById('divisibilityTool').style.display = 'none';
+                    document.getElementById('gcdLcmTool').style.display = 'none';
+
+                    if (tool === 'calculator') {
+                        document.getElementById('calculatorTool').style.display = 'block';
+                    } else if (tool === 'divisibility') {
+                        document.getElementById('divisibilityTool').style.display = 'block';
+                    } else if (tool === 'gcd-lcm') {
+                        document.getElementById('gcdLcmTool').style.display = 'block';
+                    }
+                });
+            });
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.style.display = mainNav.style.display === 'flex' ? 'none' : 'flex';
+            });
+
+            // Update nav display on resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    mainNav.style.display = 'flex';
+                } else {
+                    mainNav.style.display = 'none';
+                }
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

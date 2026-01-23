@@ -1,0 +1,89 @@
+Table of Contents
+
+Introduction
+
+Chapter 1: Understanding the Basics of Pre-Algebra
+- Numbers and Operations in Algebra
+- Key Terms in Algebra
+
+Chapter 2: The World of Fractions and Decimals
+- Simplifying Fractions
+- Finding a Common Denominator
+- Adding and Subtracting Fractions
+- Multiplying and Dividing Fractions
+- Mixed Numbers and Improper Fractions
+- Decimals
+- Converting Fractions to Decimals
+- Adding, Subtracting, Multiplying, and Dividing Decimals
+- Rounding Decimals
+- Decimal Places and Significant Figures
+
+Chapter 3: The Power of Ratios and Proportions
+- Ratios
+- Writing and Simplifying Ratios
+- Equivalent Ratios
+- Proportions
+- Setting Up Proportions
+- Solving Proportions
+- Direct Variation
+- Inverse Variation
+
+Chapter 4: Mastering the Art of Percentages
+- Understanding Percentages
+- Converting Fractions and Decimals to Percentages
+- Converting Percentages to Fractions and Decimals
+- Finding Percentages of Numbers
+- Percentage Increase and Decrease
+
+Chapter 5: Variables and Expressions
+- Working with Variables
+- Understanding Variables
+- Algebraic Expressions
+- Simplifying Expressions
+- Solving Equations
+- One-Step Equations
+- Two-Step Equations
+- Multi-Step Equations
+- Solving Inequalities
+- Graphing Inequalities
+- Compound Inequalities
+
+Chapter 6: Measurement and Geometry Foundations
+- Units of Measurement
+- Length, Mass, Volume, and Time
+- Metric and Imperial Units
+- Unit Conversion
+- Introduction to Geometry
+- Points, Lines, and Angles
+- Triangles
+- Quadrilaterals
+- Circles
+- Perimeter and Area
+- Surface Area and Volume
+
+Chapter 7: Data Analysis Basics
+- Understanding Data
+- Collecting Data
+- Organizing Data
+- Descriptive Statistics
+- Mean, Median, Mode
+- Range
+- Interquartile Range
+- Probability
+- Simple Probability
+- Compound Events
+
+Chapter 8: Pre-Algebra Problem Solving
+- Strategies for Problem Solving
+- Understanding the Problem
+- Devising a Plan
+- Carrying Out the Plan
+- Reviewing/Extending the Solution
+- Example Problem
+- Understanding the Problem
+- Devising a Plan
+- Carrying Out the Plan
+- Reviewing/Extending the Solution
+- Example Questions for Practice
+
+Conclusion

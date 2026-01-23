@@ -1,0 +1,136 @@
+# SPAdes Genome Assembler - Installation Guide
+# GitHub Repository: https://github.com/ablab/spades
+
+# Step 1️⃣: Remove any existing SPAdes environment
+conda env remove -n spades_env -y
+
+# Step 2️⃣: Create a fresh Conda environment for SPAdes
+conda create -n spades_env python=3.9 -y
+
+# Step 3️⃣: Activate the new environment
+conda activate spades_env
+
+# Step 4️⃣: Install SPAdes using Bioconda
+conda install -c bioconda -c conda-forge spades -y
+
+# Step 5️⃣: Verify SPAdes installation
+spades.py --version
+
+--------------------------------------------------
+
+# SPAdes Assembly Pipeline - Automated Execution
+# GitHub Repository: https://github.com/ablab/spades
+
+# Step 1️⃣: Navigate to the assembly directory
+cd "C:\Coding\-AI-DATA-SCIENCE-BIOINFORMATICS-MASTER-ROADMAP-IMuhammad_Aammar_Tufail-\⭐(Book_2)WGS_Assembly_Workflow\WGS_Project\Cha_4_Assembly"
+
+# Step 2️⃣: Activate the SPAdes conda environment
+conda activate spades_env
+
+# Step 3️⃣: Run SPAdes assembly for E. coli sample
+# Input files: Ecoli_R1.fastq.gz and Ecoli_R2.fastq.gz
+# Output directory: Ecoli_Assembly
+spades.py --pe1-1 Cha_2_Data_Preprocessing/01_processed_reads/Ecoli_R1.fastq.gz \
+           --pe1-2 Cha_2_Data_Preprocessing/01_processed_reads/Ecoli_R2.fastq.gz \
+           --outdir Ecoli_Assembly \
+           --threads 8 \
+           --memory 16
+
+# Step 4️⃣: Verify assembly completion
+ls Ecoli_Assembly/contigs.fasta
+
+# Step 5️⃣: Deactivate the conda environment
+conda deactivate
+
+--------------------------------------------------
+
+# Whole Genome Sequencing & Assembly Workflow | Part-4 | From Zero to Hero
+
+# Step 1️⃣: Navigate to the assembly directory
+cd "C:\Coding\-AI-DATA-SCIENCE-BIOINFORMATICS-MASTER-ROADMAP-IMuhammad_Aammar_Tufail-\⭐(Book_2)WGS_Assembly_Workflow\WGS_Project\Cha_4_Assembly"
+
+# Step 2️⃣: Activate the SPAdes conda environment
+conda activate spades_env
+
+# Step 3️⃣: Run SPAdes assembly for E. coli sample
+# Input files: Ecoli_R1.fastq.gz and Ecoli_R2.fastq.gz
+# Output directory: Ecoli_Assembly
+spades.py --pe1-1 Cha_2_Data_Preprocessing/01_processed_reads/Ecoli_R1.fastq.gz \
+           --pe1-2 Cha_2_Data_Preprocessing/01_processed_reads/Ecoli_R2.fastq.gz \
+           --outdir Ecoli_Assembly \
+           --threads 8 \
+           --memory 16
+
+# Step 4️⃣: Verify assembly completion
+ls Ecoli_Assembly/contigs.fasta
+
+# Step 5️⃣: Deactivate the conda environment
+conda deactivate
+
+---------------------------------------------
+searching now scaffolds.fasta file in Ecoli_Assembly directory and check its size [info link wikipedia:- https://en.wikipedia.org/wiki/Scaffold_(genomics)]
+
+ls -lh Ecoli_Assembly/scaffolds.fasta
+
+---------------------------------------------
+
+# Quast Assembly Evaluation - Automated Execution
+# GitHub Repository: https://github.com/ablab/quast
+
+# Step 1️⃣: Navigate to the assembly directory
+cd "C:\Coding\-AI-DATA-SCIENCE-BIOINFORMATICS-MASTER-ROADMAP-IMuhammad_Aammar_Tufail-\⭐(Book_2)WGS_Assembly_Workflow\WGS_Project\Cha_4_Assembly"
+
+# Step 2️⃣: Activate the SPAdes conda environment
+conda activate spades_env
+
+# Step 3️⃣: Run Quast evaluation for E. coli assembly
+# Input files: Ecoli_Assembly/scaffolds.fasta and Ecoli_Assembly/contigs.fasta
+# Output directory: Ecoli_Quast_Report
+quast.py Ecoli_Assembly/scaffolds.fasta \
+           Ecoli_Assembly/contigs.fasta \
+           -o Ecoli_Quast_Report \
+           -t 8
+
+# Step 4️⃣: Verify Quast report generation
+ls Ecoli_Quast_Report/report.html
+
+# Step 5️⃣: Deactivate the conda environment
+conda deactivate
+
+---------------------------------------------
+# CheckM2 Genome Quality Assessment - Automated Execution
+# GitHub Repository: https://github.com/chklovski/CheckM2
+
+
+# Step 1️⃣: Navigate to the assembly directory
+cd "C:\Coding\-AI-DATA-SCIENCE-BIOINFORMATICS-MASTER-ROADMAP-IMuhammad_Aammar_Tufail-\⭐(Book_2)WGS_Assembly_Workflow\WGS_Project\Cha_4_Assembly"
+
+installation code:
+# Create environment
+conda create -n 04a_checkm2 -c bioconda -c conda-forge checkm2 -y
+
+# Activate environment
+conda activate 04a_checkm2
+
+# Test installation
+checkm2 --help
+
+checkm2 database code:
+ checkm2 database --download
+
+# Step 2️⃣: Activate the CheckM2 conda environment
+conda activate checkm2_env
+
+# Step 3️⃣: Run CheckM2 quality assessment for E. coli assembly
+# Input files: Ecoli_Assembly/scaffolds.fasta and Ecoli_Assembly/contigs.fasta
+# Output directory: Ecoli_CheckM2_Report
+checkm2 lineage_wf Ecoli_Assembly/scaffolds.fasta 
+                      Ecoli_Assembly/contigs.fasta 
+                      -o Ecoli_CheckM2_Report 
+                      -t 8
+ 
+# Step 4️⃣: Verify CheckM2 report generation
+ls Ecoli_CheckM2_Report/report.html
+
+# Step 5️⃣: Deactivate the conda environment
+conda deactivate

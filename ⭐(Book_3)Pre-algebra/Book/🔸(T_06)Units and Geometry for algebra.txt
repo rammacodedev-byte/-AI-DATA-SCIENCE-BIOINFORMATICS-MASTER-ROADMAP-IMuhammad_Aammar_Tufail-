@@ -1,0 +1,109 @@
+Chapter 6: Measurement and Geometry Foundations
+
+1. Units of Measurement
+
+1.1 Physical Quantities and Units
+Units of measurement quantify physical quantities such as length, mass, volume, and time.
+
+| Quantity | Metric Units | Imperial Units |
+|----------|--------------|----------------|
+| Length   | meter (m), centimeter (cm), millimeter (mm), kilometer (km) | inch (in), foot (ft), yard (yd), mile (mi) |
+| Mass     | gram (g), kilogram (kg), milligram (mg) | ounce (oz), pound (lb), ton |
+| Volume   | liter (L), milliliter (mL) | pint (pt), quart (qt), gallon (gal), fluid ounce (fl oz) |
+| Time     | second (s) | minute (min), hour (hr), day (d), week (wk), month (mo), year (yr) |
+
+💡 Tip: Visual tables like this help students compare Metric vs Imperial units quickly.
+
+1.2 Common Unit Symbols
+- m → meter (length)  
+- cm → centimeter (length)  
+- km → kilometer (length)  
+- ft → foot, in → inch, yd → yard, mi → mile  
+- g → gram, kg → kilogram, mg → milligram  
+- lb → pound, oz → ounce, ton → ton  
+- L → liter, mL → milliliter, pt → pint, qt → quart, gal → gallon, fl oz → fluid ounce  
+- s → second, min → minute, hr → hour, d → day, wk → week, mo → month, yr → year  
+
+1.3 Unit Conversion
+Unit conversion changes a quantity from one unit to another using a conversion factor.
+
+Example: Convert 5 kilometers to miles:  
+5 km × 0.621371 = 3.106855 miles
+
+💡 Suggestion: Include step-by-step practice problems with metric ↔ imperial conversions.
+
+1.4 Mass Conversion Examples
+- 5000 g = 5 kg  
+- 1000 g = 1 kg  
+- 1,000,000 g = 1 metric ton  
+- 1 kg = 1000 g, 1 ton = 1000 kg  
+
+💡 Idea: Use a **conversion ladder diagram** to make unit conversions visual.
+
+2. Introduction to Geometry
+
+2.1 Points, Lines, and Angles
+- Point: A location in space, represented by a dot.  
+- Line: A one-dimensional figure extending infinitely in both directions.  
+- Angle: Formed by two rays with a common endpoint (vertex).
+
+2.2 Polygons and Circles
+- Polygon: A closed figure with straight sides (e.g., triangles, quadrilaterals).  
+- Circle: A shape where all points on the boundary are equidistant from the center.
+
+2.3 Perimeter and Area
+- Perimeter: The distance around a shape.  
+- Area: The space enclosed by a shape.  
+Examples:  
+- Rectangle: Area = length × width  
+- Triangle: Area = ½ × base × height
+
+2.4 Surface Area and Volume
+- Surface area: Total area of all surfaces of a 3D object.  
+- Volume: Space occupied by a 3D object.  
+Example: Cube with edge length “a” → Surface Area = 6a², Volume = a³
+
+2.5 Coordinate Geometry
+- Uses a coordinate system to represent geometric figures and solve problems.
+
+2.6 Geometric Transformations
+- Includes translations (slides), rotations (turns), reflections (flips), and dilations (resizing).
+
+2.7 Pythagorean Theorem
+- In a right triangle: a² + b² = c², where c is the hypotenuse.
+
+2.8 Trigonometry
+- Studies relationships between angles and sides of triangles.  
+- Introduces sine, cosine, and tangent.
+
+2.9 Geometric Constructions
+- Using compasses and straightedges to construct figures accurately.
+
+2.10 Geometric Proofs
+- Logical reasoning to justify geometric statements.
+
+3. Shapes
+
+3.1 Triangles
+- Three-sided polygons.  
+- Sum of interior angles = 180°
+
+3.2 Quadrilaterals
+- Four-sided polygons (e.g., squares, rectangles, parallelograms).  
+- Sum of interior angles = 360°
+
+3.3 Circles
+- Distance around a circle = circumference = 2πr  
+- Area of a circle = πr²
+
+4. Additional Notes
+
+- **Units Practice:** Provide exercises converting units of length, mass, volume, and time.  
+- **Geometry Practice:** Include diagrams for perimeter, area, surface area, volume, and angles.  
+- **Real-World Examples:** Apply geometry to buildings, furniture, and sports fields.  
+- **Visual Aids:** Use charts, diagrams, and 3D models to reinforce concepts.
+
+💡 Suggestions:  
+- Combine Metric ↔ Imperial conversions in tables for quick reference.  
+- Highlight formulas in boxes for easy review.  
+- Add “Did You Know?” sections for interesting geometric facts or measurement trivia.  

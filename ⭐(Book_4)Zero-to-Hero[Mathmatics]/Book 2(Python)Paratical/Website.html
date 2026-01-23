@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Algebra | Beginner to Expert</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Source+Code+Pro:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11.8.0/lib/browser/math.js"></script>
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333333;
+            --accent-blue: #4a90e2;
+            --accent-green: #2ecc71;
+            --accent-red: #e74c3c;
+            --accent-yellow: #f1c40f;
+            --accent-purple: #9b59b6;
+            --accent-orange: #e67e22;
+            --accent-teal: #1abc9c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .code-font {
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent-blue);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main content */
+        .main-content {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--light-gray);
+            padding: 30px 20px;
+            border-right: 1px solid var(--medium-gray);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 8px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: var(--white);
+            color: var(--accent-blue);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar .section-title {
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+
+        /* Content area */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-blue);
+        }
+
+        .page-subtitle {
+            font-size: 1.4rem;
+            margin: 25px 0 15px;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--accent-blue);
+        }
+
+        /* Code blocks */
+        .code-block {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .code-keyword {
+            color: var(--accent-blue);
+        }
+
+        .code-function {
+            color: var(--accent-green);
+        }
+
+        .code-string {
+            color: var(--accent-yellow);
+        }
+
+        .code-comment {
+            color: var(--medium-gray);
+        }
+
+        .code-number {
+            color: var(--accent-purple);
+        }
+
+        /* Practice section */
+        .practice-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .practice-question {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .practice-question h4 {
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        .options {
+            margin: 15px 0;
+        }
+
+        .option {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background-color: var(--medium-gray);
+        }
+
+        .option.selected {
+            background-color: rgba(74, 144, 226, 0.1);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .option.correct {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .option.incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-gray);
+            transform: translateY(-2px);
+        }
+
+        .btn-blue {
+            background-color: var(--accent-blue);
+        }
+
+        .btn-blue:hover {
+            background-color: #3a7bc8;
+        }
+
+        .btn-green {
+            background-color: var(--accent-green);
+        }
+
+        .btn-green:hover {
+            background-color: #27ae60;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .result.correct {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--accent-green);
+            display: block;
+        }
+
+        .result.incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--accent-red);
+            display: block;
+        }
+
+        /* Visualizations */
+        .visualization-container {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .plot-container {
+            width: 100%;
+            height: 400px;
+            background-color: var(--white);
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        /* Matrix display */
+        .matrix {
+            display: inline-block;
+            border-left: 2px solid var(--black);
+            border-right: 2px solid var(--black);
+            margin: 10px 0;
+            padding: 5px 10px;
+        }
+
+        .matrix-row {
+            display: flex;
+            justify-content: center;
+        }
+
+        .matrix-cell {
+            padding: 8px 12px;
+            text-align: center;
+            min-width: 40px;
+        }
+
+        /* Progress tracker */
+        .progress-container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--medium-gray);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Topic cards */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .topic-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .topic-card.beginner {
+            border-top-color: var(--accent-green);
+        }
+
+        .topic-card.intermediate {
+            border-top-color: var(--accent-yellow);
+        }
+
+        .topic-card.advanced {
+            border-top-color: var(--accent-red);
+        }
+
+        .topic-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+        }
+
+        .topic-card.beginner .topic-icon {
+            color: var(--accent-green);
+        }
+
+        .topic-card.intermediate .topic-icon {
+            color: var(--accent-yellow);
+        }
+
+        .topic-card.advanced .topic-icon {
+            color: var(--accent-red);
+        }
+
+        /* Interactive matrix */
+        .interactive-matrix {
+            display: inline-block;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: var(--light-gray);
+        }
+
+        .matrix-input {
+            width: 60px;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 1rem;
+            margin: 2px;
+        }
+
+        .matrix-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        /* Math notation */
+        .math-notation {
+            font-family: 'Source Code Pro', monospace;
+            background-color: var(--light-gray);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--dark-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+
+            .practice-container {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--black);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                height: calc(100vh - 80px);
+                z-index: 100;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 20px 15px;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for matrix operations */
+        @keyframes highlight {
+            0% {
+                background-color: var(--accent-yellow);
+            }
+
+            100% {
+                background-color: transparent;
+            }
+        }
+
+        .highlight {
+            animation: highlight 1.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <span>Linear</span>Algebra
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="topics">All Topics</a></li>
+                    <li><a href="#" class="nav-link" data-page="numpy">NumPy</a></li>
+                    <li><a href="#" class="nav-link" data-page="visualization">Visualization</a></li>
+                    <li><a href="#" class="nav-link" data-page="practice">Practice</a></li>
+                    <li><a href="#" class="nav-link" data-page="progress">Progress</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <h3>Linear Algebra Topics</h3>
+            <ul>
+                <li><a href="#" class="sidebar-link active" data-page="home">Introduction</a></li>
+                <li class="section-title">Beginner Level</li>
+                <li><a href="#" class="sidebar-link" data-page="vectors">Vectors & Scalars</a></li>
+                <li><a href="#" class="sidebar-link" data-page="matrices">Matrices</a></li>
+                <li><a href="#" class="sidebar-link" data-page="operations">Matrix Operations</a></li>
+                <li class="section-title">Intermediate Level</li>
+                <li><a href="#" class="sidebar-link" data-page="determinants">Determinants</a></li>
+                <li><a href="#" class="sidebar-link" data-page="inverse">Matrix Inverse</a></li>
+                <li><a href="#" class="sidebar-link" data-page="systems">Linear Systems</a></li>
+                <li class="section-title">Advanced Level</li>
+                <li><a href="#" class="sidebar-link" data-page="eigen">Eigenvalues & Vectors</a></li>
+                <li><a href="#" class="sidebar-link" data-page="decompositions">Matrix Decompositions</a></li>
+                <li><a href="#" class="sidebar-link" data-page="applications">Applications</a></li>
+            </ul>
+
+            <div class="progress-container">
+                <h4>Your Progress</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Beginner</span>
+                    <span id="progressPercent">0%</span>
+                    <span>Expert</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Home Page -->
+            <div class="page active" id="home">
+                <h1 class="page-title">Linear Algebra in Python</h1>
+                <p class="subtitle">From beginner to expert with interactive examples, visualizations, and practice
+                    problems</p>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-rocket"></i> Getting Started</h3>
+                    <p>Linear algebra is the branch of mathematics concerning linear equations, linear functions, and
+                        their representations through matrices and vector spaces. In this interactive guide, you'll
+                        learn linear algebra concepts and how to implement them in Python using NumPy, Matplotlib, and
+                        Plotly.</p>
+
+                    <div class="code-block">
+                        <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br>
+                        <span class="code-keyword">import</span> matplotlib.pyplot <span class="code-keyword">as</span>
+                        plt<br>
+                        <span class="code-keyword">import</span> plotly.express <span class="code-keyword">as</span>
+                        px<br><br>
+
+                        <span class="code-comment"># Your first linear algebra operations</span><br>
+                        A = np.array([[<span class="code-number">1</span>, <span class="code-number">2</span>], [<span
+                            class="code-number">3</span>, <span class="code-number">4</span>]])<br>
+                        B = np.array([[<span class="code-number">5</span>, <span class="code-number">6</span>], [<span
+                            class="code-number">7</span>, <span class="code-number">8</span>]])<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Matrix
+                            multiplication:"</span>)<br>
+                        <span class="code-keyword">print</span>(A @ B)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-book"></i> Learning Path</h3>
+                    <p>Follow our structured learning path from fundamental concepts to advanced applications. Each
+                        section includes definitions, Python examples, visualizations, and practice problems.</p>
+
+                    <div class="visualization-container">
+                        <h4>Learning Path Visualization</h4>
+                        <div id="pathChart" class="plot-container"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-tools"></i> Tools & Libraries</h3>
+                    <p>We'll be using these powerful Python libraries throughout the course:</p>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+                        <div
+                            style="flex: 1; min-width: 200px; padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-cube" style="color: var(--accent-blue);"></i> NumPy</h4>
+                            <p>Fundamental package for scientific computing with Python. Provides support for arrays,
+                                matrices, and many mathematical functions.</p>
+                        </div>
+
+                        <div
+                            style="flex: 1; min-width: 200px; padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-chart-line" style="color: var(--accent-green);"></i> Matplotlib</h4>
+                            <p>Comprehensive library for creating static, animated, and interactive visualizations in
+                                Python.</p>
+                        </div>
+
+                        <div
+                            style="flex: 1; min-width: 200px; padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-chart-bar" style="color: var(--accent-purple);"></i> Plotly</h4>
+                            <p>Interactive graphing library for making elegant, publication-quality graphs online.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Topics Page -->
+            <div class="page" id="topics">
+                <h1 class="page-title">All Linear Algebra Topics</h1>
+                <p>Explore our comprehensive curriculum covering linear algebra from beginner to advanced levels.</p>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-graduation-cap"></i> Learning Curriculum</h3>
+
+                    <div class="topic-grid">
+                        <!-- Beginner Topics -->
+                        <div class="topic-card beginner" data-page="vectors">
+                            <div class="topic-icon">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <h4>Vectors & Scalars</h4>
+                            <p>Learn about vector spaces, magnitude, direction, and basic vector operations.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-green);">
+                                <i class="fas fa-circle"></i> Beginner Level
+                            </div>
+                        </div>
+
+                        <div class="topic-card beginner" data-page="matrices">
+                            <div class="topic-icon">
+                                <i class="fas fa-th"></i>
+                            </div>
+                            <h4>Matrices</h4>
+                            <p>Understand matrix representation, types, and basic properties of matrices.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-green);">
+                                <i class="fas fa-circle"></i> Beginner Level
+                            </div>
+                        </div>
+
+                        <div class="topic-card beginner" data-page="operations">
+                            <div class="topic-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h4>Matrix Operations</h4>
+                            <p>Addition, subtraction, multiplication, transpose, and properties of operations.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-green);">
+                                <i class="fas fa-circle"></i> Beginner Level
+                            </div>
+                        </div>
+
+                        <!-- Intermediate Topics -->
+                        <div class="topic-card intermediate" data-page="determinants">
+                            <div class="topic-icon">
+                                <i class="fas fa-determinant"></i>
+                            </div>
+                            <h4>Determinants</h4>
+                            <p>Calculate determinants, understand their properties and geometric interpretation.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-yellow);">
+                                <i class="fas fa-circle"></i> Intermediate Level
+                            </div>
+                        </div>
+
+                        <div class="topic-card intermediate" data-page="inverse">
+                            <div class="topic-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h4>Matrix Inverse</h4>
+                            <p>Learn about invertible matrices, calculating inverses, and applications.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-yellow);">
+                                <i class="fas fa-circle"></i> Intermediate Level
+                            </div>
+                        </div>
+
+                        <div class="topic-card intermediate" data-page="systems">
+                            <div class="topic-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h4>Linear Systems</h4>
+                            <p>Solve systems of linear equations using matrices and various methods.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-yellow);">
+                                <i class="fas fa-circle"></i> Intermediate Level
+                            </div>
+                        </div>
+
+                        <!-- Advanced Topics -->
+                        <div class="topic-card advanced" data-page="eigen">
+                            <div class="topic-icon">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <h4>Eigenvalues & Vectors</h4>
+                            <p>Understand eigenvalues, eigenvectors, and their applications in transformations.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-red);">
+                                <i class="fas fa-circle"></i> Advanced Level
+                            </div>
+                        </div>
+
+                        <div class="topic-card advanced" data-page="decompositions">
+                            <div class="topic-icon">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                            <h4>Matrix Decompositions</h4>
+                            <p>LU, QR, Cholesky, SVD decompositions and their computational applications.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-red);">
+                                <i class="fas fa-circle"></i> Advanced Level
+                            </div>
+                        </div>
+
+                        <div class="topic-card advanced" data-page="applications">
+                            <div class="topic-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h4>Applications</h4>
+                            <p>Real-world applications in computer graphics, machine learning, and physics.</p>
+                            <div style="margin-top: 15px; font-size: 0.9rem; color: var(--accent-red);">
+                                <i class="fas fa-circle"></i> Advanced Level
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vectors Page -->
+            <div class="page" id="vectors">
+                <h1 class="page-title">Vectors & Scalars</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-vector-square"></i> Introduction to Vectors</h3>
+                    <p>A <strong>vector</strong> is a mathematical object that has both magnitude (length) and
+                        direction. In contrast, a <strong>scalar</strong> has only magnitude.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Creating vectors in NumPy</span><br>
+                        <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br><br>
+
+                        <span class="code-comment"># Vector as a 1D array</span><br>
+                        v = np.array([<span class="code-number">2</span>, <span class="code-number">3</span>, <span
+                            class="code-number">-1</span>])<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Vector v:"</span>, v)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Magnitude of v:"</span>,
+                        np.linalg.norm(v))<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Dimension of v:"</span>,
+                        v.shape)<br><br>
+
+                        <span class="code-comment"># Scalar multiplication</span><br>
+                        scalar = <span class="code-number">3</span><br>
+                        v_scaled = scalar * v<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"3 * v:"</span>, v_scaled)
+                    </div>
+
+                    <div class="visualization-container">
+                        <h4>Vector Visualization</h4>
+                        <div id="vectorPlot" class="plot-container"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-plus-circle"></i> Vector Operations</h3>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Vector operations</span><br>
+                        u = np.array([<span class="code-number">1</span>, <span class="code-number">2</span>, <span
+                            class="code-number">3</span>])<br>
+                        v = np.array([<span class="code-number">4</span>, <span class="code-number">5</span>, <span
+                            class="code-number">6</span>])<br><br>
+
+                        <span class="code-comment"># Vector addition</span><br>
+                        w = u + v<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"u + v = "</span>, w)<br><br>
+
+                        <span class="code-comment"># Dot product</span><br>
+                        dot_product = np.dot(u, v)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"u · v = "</span>,
+                        dot_product)<br><br>
+
+                        <span class="code-comment"># Cross product (3D only)</span><br>
+                        cross_product = np.cross(u, v)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"u × v = "</span>,
+                        cross_product)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-question-circle"></i> Practice: Vector Operations</h3>
+                    <p>Given vectors <span class="math-notation">a = [2, -1, 3]</span> and <span class="math-notation">b
+                            = [4, 0, -2]</span>, calculate:</p>
+
+                    <div class="interactive-matrix">
+                        <div class="matrix-row">
+                            <div class="matrix-cell">a + b = </div>
+                            <input type="text" class="matrix-input" id="vec-add-1" placeholder="?">
+                            <input type="text" class="matrix-input" id="vec-add-2" placeholder="?">
+                            <input type="text" class="matrix-input" id="vec-add-3" placeholder="?">
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-cell">a · b = </div>
+                            <input type="text" class="matrix-input" id="vec-dot" placeholder="?">
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-cell">2a - b = </div>
+                            <input type="text" class="matrix-input" id="vec-comb-1" placeholder="?">
+                            <input type="text" class="matrix-input" id="vec-comb-2" placeholder="?">
+                            <input type="text" class="matrix-input" id="vec-comb-3" placeholder="?">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-green" id="checkVectorAnswers">Check Answers</button>
+                    <div id="vectorResult" class="result" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Matrices Page -->
+            <div class="page" id="matrices">
+                <h1 class="page-title">Matrices</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-th"></i> Introduction to Matrices</h3>
+                    <p>A <strong>matrix</strong> is a rectangular array of numbers arranged in rows and columns. An
+                        <span class="math-notation">m × n</span> matrix has <span class="math-notation">m</span> rows
+                        and <span class="math-notation">n</span> columns.</p>
+
+                    <div class="matrix">
+                        <div class="matrix-row">
+                            <div class="matrix-cell">a₁₁</div>
+                            <div class="matrix-cell">a₁₂</div>
+                            <div class="matrix-cell">⋯</div>
+                            <div class="matrix-cell">a₁ₙ</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-cell">a₂₁</div>
+                            <div class="matrix-cell">a₂₂</div>
+                            <div class="matrix-cell">⋯</div>
+                            <div class="matrix-cell">a₂ₙ</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-cell">⋮</div>
+                            <div class="matrix-cell">⋮</div>
+                            <div class="matrix-cell">⋱</div>
+                            <div class="matrix-cell">⋮</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-cell">aₘ₁</div>
+                            <div class="matrix-cell">aₘ₂</div>
+                            <div class="matrix-cell">⋯</div>
+                            <div class="matrix-cell">aₘₙ</div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Creating matrices in NumPy</span><br>
+                        A = np.array([[<span class="code-number">1</span>, <span class="code-number">2</span>, <span
+                            class="code-number">3</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">4</span>, <span class="code-number">5</span>, <span
+                            class="code-number">6</span>]])<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Matrix A (2x3):"</span>)<br>
+                        <span class="code-keyword">print</span>(A)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Shape of A:"</span>,
+                        A.shape)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Element at row 1, column
+                            2:"</span>, A[<span class="code-number">1</span>, <span
+                            class="code-number">2</span>])<br><br>
+
+                        <span class="code-comment"># Special matrices</span><br>
+                        I = np.eye(<span class="code-number">3</span>) <span class="code-comment"># Identity
+                            matrix</span><br>
+                        Z = np.zeros((<span class="code-number">2</span>, <span class="code-number">3</span>)) <span
+                            class="code-comment"># Zero matrix</span><br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"3x3 Identity
+                            matrix:"</span>)<br>
+                        <span class="code-keyword">print</span>(I)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-layer-group"></i> Types of Matrices</h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-square" style="color: var(--accent-blue);"></i> Square Matrix</h4>
+                            <p>Same number of rows and columns: <span class="math-notation">n × n</span></p>
+                        </div>
+
+                        <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-arrows-alt-h" style="color: var(--accent-green);"></i> Diagonal Matrix
+                            </h4>
+                            <p>Non-zero elements only on the main diagonal</p>
+                        </div>
+
+                        <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-exchange-alt" style="color: var(--accent-purple);"></i> Symmetric
+                                Matrix</h4>
+                            <p><span class="math-notation">A = Aᵀ</span> (equal to its transpose)</p>
+                        </div>
+
+                        <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                            <h4><i class="fas fa-arrows-alt-v" style="color: var(--accent-red);"></i> Triangular Matrix
+                            </h4>
+                            <p>All entries above or below the diagonal are zero</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matrix Operations Page -->
+            <div class="page" id="operations">
+                <h1 class="page-title">Matrix Operations</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-calculator"></i> Basic Matrix Operations</h3>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Matrix operations</span><br>
+                        A = np.array([[<span class="code-number">1</span>, <span class="code-number">2</span>], [<span
+                            class="code-number">3</span>, <span class="code-number">4</span>]])<br>
+                        B = np.array([[<span class="code-number">5</span>, <span class="code-number">6</span>], [<span
+                            class="code-number">7</span>, <span class="code-number">8</span>]])<br><br>
+
+                        <span class="code-comment"># Addition and subtraction</span><br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"A + B:"</span>)<br>
+                        <span class="code-keyword">print</span>(A + B)<br><br>
+
+                        <span class="code-comment"># Scalar multiplication</span><br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"2 * A:"</span>)<br>
+                        <span class="code-keyword">print</span>(<span class="code-number">2</span> * A)<br><br>
+
+                        <span class="code-comment"># Element-wise (Hadamard) multiplication</span><br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Element-wise
+                            multiplication:"</span>)<br>
+                        <span class="code-keyword">print</span>(A * B)<br><br>
+
+                        <span class="code-comment"># Matrix transpose</span><br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Transpose of A:"</span>)<br>
+                        <span class="code-keyword">print</span>(A.T)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-times-circle"></i> Matrix Multiplication</h3>
+                    <p>Matrix multiplication is defined for matrices <span class="math-notation">A (m × n)</span> and
+                        <span class="math-notation">B (n × p)</span>, resulting in matrix <span class="math-notation">C
+                            (m × p)</span>.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Matrix multiplication</span><br>
+                        A = np.array([[<span class="code-number">1</span>, <span class="code-number">2</span>, <span
+                            class="code-number">3</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">4</span>, <span class="code-number">5</span>, <span
+                            class="code-number">6</span>]]) <span class="code-comment"># 2x3</span><br>
+                        B = np.array([[<span class="code-number">7</span>, <span class="code-number">8</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">9</span>, <span class="code-number">10</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">11</span>, <span class="code-number">12</span>]]) <span
+                            class="code-comment"># 3x2</span><br><br>
+
+                        <span class="code-comment"># Using @ operator or np.matmul</span><br>
+                        C = A @ B<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Matrix product A @ B
+                            (2x2):"</span>)<br>
+                        <span class="code-keyword">print</span>(C)<br><br>
+
+                        <span class="code-comment"># Alternative method</span><br>
+                        C_alt = np.matmul(A, B)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Using np.matmul:"</span>)<br>
+                        <span class="code-keyword">print</span>(C_alt)
+                    </div>
+
+                    <div class="visualization-container">
+                        <h4>Matrix Multiplication Visualization</h4>
+                        <div id="matrixMultViz" class="plot-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Determinants Page -->
+            <div class="page" id="determinants">
+                <h1 class="page-title">Determinants</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-determinant"></i> Understanding Determinants</h3>
+                    <p>The <strong>determinant</strong> is a scalar value that can be computed from the elements of a
+                        square matrix. It provides important information about the matrix, such as whether it's
+                        invertible.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Calculating determinants</span><br>
+                        <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br><br>
+
+                        <span class="code-comment"># 2x2 matrix determinant</span><br>
+                        A = np.array([[<span class="code-number">3</span>, <span class="code-number">8</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">4</span>, <span class="code-number">6</span>]])<br>
+                        det_A = np.linalg.det(A)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Matrix A:"</span>)<br>
+                        <span class="code-keyword">print</span>(A)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"det(A) = "</span>,
+                        det_A)<br><br>
+
+                        <span class="code-comment"># 3x3 matrix determinant</span><br>
+                        B = np.array([[<span class="code-number">6</span>, <span class="code-number">1</span>, <span
+                            class="code-number">1</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">4</span>, -<span class="code-number">2</span>, <span
+                            class="code-number">5</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">2</span>, <span class="code-number">8</span>, <span
+                            class="code-number">7</span>]])<br>
+                        det_B = np.linalg.det(B)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"\nMatrix B:"</span>)<br>
+                        <span class="code-keyword">print</span>(B)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"det(B) = "</span>, det_B)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-area"></i> Geometric Interpretation</h3>
+                    <p>The determinant of a 2×2 matrix represents the area scaling factor of the linear transformation
+                        described by the matrix. For a 3×3 matrix, it represents the volume scaling factor.</p>
+
+                    <div class="visualization-container">
+                        <h4>Determinant as Area Scaling</h4>
+                        <div id="detViz" class="plot-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matrix Inverse Page -->
+            <div class="page" id="inverse">
+                <h1 class="page-title">Matrix Inverse</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-exchange-alt"></i> Invertible Matrices</h3>
+                    <p>A square matrix <span class="math-notation">A</span> is <strong>invertible</strong>
+                        (non-singular) if there exists a matrix <span class="math-notation">A⁻¹</span> such that <span
+                            class="math-notation">AA⁻¹ = A⁻¹A = I</span>, where <span class="math-notation">I</span> is
+                        the identity matrix.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Calculating matrix inverse</span><br>
+                        A = np.array([[<span class="code-number">4</span>, <span class="code-number">7</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">2</span>, <span class="code-number">6</span>]])<br><br>
+
+                        <span class="code-comment"># Check if matrix is invertible</span><br>
+                        det_A = np.linalg.det(A)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Matrix A:"</span>)<br>
+                        <span class="code-keyword">print</span>(A)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"det(A) = "</span>,
+                        det_A)<br><br>
+
+                        <span class="code-comment"># Calculate inverse</span><br>
+                        <span class="code-keyword">if</span> abs(det_A) > <span class="code-number">1e-10</span>: <span
+                            class="code-comment"># Check if determinant is not zero</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;A_inv = np.linalg.inv(A)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span
+                            class="code-string">"Inverse of A:"</span>)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(A_inv)<br><br>
+
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Verify: A * A_inv should be
+                            identity</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;I = A @ A_inv<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span class="code-string">"A *
+                            A⁻¹ (should be identity):"</span>)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(I)<br>
+                        <span class="code-keyword">else</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span
+                            class="code-string">"Matrix is singular (non-invertible)"</span>)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linear Systems Page -->
+            <div class="page" id="systems">
+                <h1 class="page-title">Linear Systems</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-project-diagram"></i> Solving Linear Equations</h3>
+                    <p>A system of linear equations can be represented in matrix form as <span class="math-notation">Ax
+                            = b</span>, where <span class="math-notation">A</span> is the coefficient matrix, <span
+                            class="math-notation">x</span> is the vector of unknowns, and <span
+                            class="math-notation">b</span> is the constant vector.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Solving linear systems</span><br>
+                        <span class="code-comment"># System: 3x + 2y = 7</span><br>
+                        <span class="code-comment"># x - y = -1</span><br>
+                        <br>
+                        A = np.array([[<span class="code-number">3</span>, <span class="code-number">2</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">1</span>, -<span class="code-number">1</span>]])<br>
+                        b = np.array([<span class="code-number">7</span>, -<span class="code-number">1</span>])<br><br>
+
+                        <span class="code-comment"># Solve using np.linalg.solve()</span><br>
+                        x = np.linalg.solve(A, b)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Solution:"</span>)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"x ="</span>, x[<span
+                            class="code-number">0</span>])<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"y ="</span>, x[<span
+                            class="code-number">1</span>])<br><br>
+
+                        <span class="code-comment"># Verify solution</span><br>
+                        verification = A @ x<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Verification (A @
+                            x):"</span>, verification)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Should equal b:"</span>, b)
+                    </div>
+
+                    <div class="visualization-container">
+                        <h4>System of Linear Equations</h4>
+                        <div id="linearSystemViz" class="plot-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eigenvalues Page -->
+            <div class="page" id="eigen">
+                <h1 class="page-title">Eigenvalues & Eigenvectors</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-atom"></i> Eigenvalues and Eigenvectors</h3>
+                    <p>For a square matrix <span class="math-notation">A</span>, a non-zero vector <span
+                            class="math-notation">v</span> is an <strong>eigenvector</strong> and <span
+                            class="math-notation">λ</span> is the corresponding <strong>eigenvalue</strong> if <span
+                            class="math-notation">Av = λv</span>.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># Calculating eigenvalues and eigenvectors</span><br>
+                        A = np.array([[<span class="code-number">4</span>, -<span class="code-number">2</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">1</span>, <span class="code-number">1</span>]])<br><br>
+
+                        <span class="code-comment"># Calculate eigenvalues and eigenvectors</span><br>
+                        eigenvalues, eigenvectors = np.linalg.eig(A)<br>
+                        <br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Matrix A:"</span>)<br>
+                        <span class="code-keyword">print</span>(A)<br><br>
+
+                        <span class="code-keyword">print</span>(<span class="code-string">"Eigenvalues:"</span>)<br>
+                        <span class="code-keyword">for</span> i, val <span class="code-keyword">in</span>
+                        enumerate(eigenvalues):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span
+                            class="code-string">f"λ<span class="code-number">{i+1}</span> = {val:.4f}"</span>)<br><br>
+
+                        <span class="code-keyword">print</span>(<span class="code-string">"Eigenvectors
+                            (columns):"</span>)<br>
+                        <span class="code-keyword">for</span> i <span class="code-keyword">in</span>
+                        range(len(eigenvalues)):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">print</span>(<span
+                            class="code-string">f"v<span class="code-number">{i+1}</span> = "</span>, eigenvectors[:,
+                        i])
+                    </div>
+
+                    <div class="visualization-container">
+                        <h4>Eigenvector Transformation</h4>
+                        <div id="eigenViz" class="plot-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decompositions Page -->
+            <div class="page" id="decompositions">
+                <h1 class="page-title">Matrix Decompositions</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-code-branch"></i> Matrix Decompositions</h3>
+                    <p>Matrix decompositions factor a matrix into a product of matrices, revealing its structure and
+                        enabling efficient computation.</p>
+
+                    <div class="code-block">
+                        <span class="code-comment"># LU Decomposition</span><br>
+                        <span class="code-keyword">import</span> scipy.linalg<br><br>
+
+                        A = np.array([[<span class="code-number">2</span>, <span class="code-number">1</span>, <span
+                            class="code-number">1</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">4</span>, <span class="code-number">3</span>, <span
+                            class="code-number">3</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+                            class="code-number">8</span>, <span class="code-number">7</span>, <span
+                            class="code-number">9</span>]])<br><br>
+
+                        P, L, U = scipy.linalg.lu(A)<br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Original matrix
+                            A:"</span>)<br>
+                        <span class="code-keyword">print</span>(A)<br><br>
+
+                        <span class="code-keyword">print</span>(<span class="code-string">"Permutation matrix
+                            P:"</span>)<br>
+                        <span class="code-keyword">print</span>(P)<br><br>
+
+                        <span class="code-keyword">print</span>(<span class="code-string">"Lower triangular matrix
+                            L:"</span>)<br>
+                        <span class="code-keyword">print</span>(L)<br><br>
+
+                        <span class="code-keyword">print</span>(<span class="code-string">"Upper triangular matrix
+                            U:"</span>)<br>
+                        <span class="code-keyword">print</span>(U)<br><br>
+
+                        <span class="code-comment"># Verify: P @ L @ U should equal A</span><br>
+                        <span class="code-keyword">print</span>(<span class="code-string">"Verification (P @ L @
+                            U):"</span>)<br>
+                        <span class="code-keyword">print</span>(P @ L @ U)
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4>Common Matrix Decompositions:</h4>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                            <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                                <h5>LU Decomposition</h5>
+                                <p>A = LU, where L is lower triangular and U is upper triangular</p>
+                            </div>
+                            <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                                <h5>QR Decomposition</h5>
+                                <p>A = QR, where Q is orthogonal and R is upper triangular</p>
+                            </div>
+                            <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                                <h5>Cholesky</h5>
+                                <p>A = LLᵀ, for symmetric positive definite matrices</p>
+                            </div>
+                            <div style="padding: 15px; background-color: var(--light-gray); border-radius: 8px;">
+                                <h5>SVD</h5>
+                                <p>A = UΣVᵀ, the most general matrix decomposition</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Page -->
+            <div class="page" id="applications">
+                <h1 class="page-title">Applications of Linear Algebra</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-rocket"></i> Real-World Applications</h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div style="padding: 20px; background-color: var(--light-gray); border-radius: 10px;">
+                            <h4><i class="fas fa-robot" style="color: var(--accent-blue);"></i> Machine Learning</h4>
+                            <p>Linear algebra is fundamental to algorithms like linear regression, PCA, and neural
+                                networks. Matrices represent datasets, weights, and transformations.</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8rem;">
+                                <span class="code-comment"># Simple linear regression using matrices</span><br>
+                                X = np.array([[<span class="code-number">1</span>, x₁], [<span
+                                    class="code-number">1</span>, x₂], ...])<br>
+                                y = np.array([y₁, y₂, ...])<br>
+                                θ = (XᵀX)⁻¹Xᵀy
+                            </div>
+                        </div>
+
+                        <div style="padding: 20px; background-color: var(--light-gray); border-radius: 10px;">
+                            <h4><i class="fas fa-gamepad" style="color: var(--accent-green);"></i> Computer Graphics
+                            </h4>
+                            <p>Transformations (translation, rotation, scaling) in 2D/3D graphics are represented as
+                                matrices. Matrix multiplication applies these transformations.</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8rem;">
+                                <span class="code-comment"># 3D rotation matrix (around z-axis)</span><br>
+                                R_z = [[cosθ, -sinθ, <span class="code-number">0</span>],<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[sinθ, cosθ, <span
+                                    class="code-number">0</span>],<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span class="code-number">0</span>, <span
+                                    class="code-number">0</span>, <span class="code-number">1</span>]]
+                            </div>
+                        </div>
+
+                        <div style="padding: 20px; background-color: var(--light-gray); border-radius: 10px;">
+                            <h4><i class="fas fa-chart-network" style="color: var(--accent-purple);"></i> Network
+                                Analysis</h4>
+                            <p>Graphs and networks are represented as adjacency matrices. Eigenvalues reveal important
+                                structural properties.</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8rem;">
+                                <span class="code-comment"># Adjacency matrix for a graph</span><br>
+                                A[i,j] = <span class="code-number">1</span> if nodes i and j are connected<br>
+                                A[i,j] = <span class="code-number">0</span> otherwise
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-code"></i> Application: Image Processing</h3>
+                    <p>Images can be represented as matrices where each element corresponds to pixel intensity. Matrix
+                        operations can apply filters, rotations, and other transformations.</p>
+
+                    <div class="visualization-container">
+                        <h4>Image Transformation using Matrices</h4>
+                        <div id="imageTransformViz" class="plot-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Page -->
+            <div class="page" id="practice">
+                <h1 class="page-title">Practice Problems</h1>
+                <p>Test your knowledge with interactive problems. Select your answer and check if you're correct!</p>
+
+                <div class="practice-container">
+                    <!-- Question 1 -->
+                    <div class="practice-question">
+                        <h4>Question 1: Vector Addition</h4>
+                        <p>Given vectors a = [2, 3] and b = [-1, 5], what is a + b?</p>
+
+                        <div class="options">
+                            <div class="option" data-correct="false">[1, 8]</div>
+                            <div class="option" data-correct="true">[1, 8]</div>
+                            <div class="option" data-correct="false">[3, -2]</div>
+                            <div class="option" data-correct="false">[1, -2]</div>
+                        </div>
+
+                        <button class="btn btn-blue check-answer">Check Answer</button>
+                        <div class="result"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="practice-question">
+                        <h4>Question 2: Matrix Multiplication</h4>
+                        <p>If A = [[1, 2], [3, 4]] and B = [[2, 0], [1, 2]], what is A × B?</p>
+
+                        <div class="options">
+                            <div class="option" data-correct="false">[[2, 0], [3, 8]]</div>
+                            <div class="option" data-correct="false">[[4, 4], [10, 8]]</div>
+                            <div class="option" data-correct="true">[[4, 4], [10, 8]]</div>
+                            <div class="option" data-correct="false">[[3, 2], [7, 6]]</div>
+                        </div>
+
+                        <button class="btn btn-blue check-answer">Check Answer</button>
+                        <div class="result"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="practice-question">
+                        <h4>Question 3: Determinant</h4>
+                        <p>What is the determinant of the matrix [[5, 3], [2, 4]]?</p>
+
+                        <div class="options">
+                            <div class="option" data-correct="false">14</div>
+                            <div class="option" data-correct="true">14</div>
+                            <div class="option" data-correct="false">22</div>
+                            <div class="option" data-correct="false">26</div>
+                        </div>
+
+                        <button class="btn btn-blue check-answer">Check Answer</button>
+                        <div class="result"></div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="practice-question">
+                        <h4>Question 4: NumPy Function</h4>
+                        <p>Which NumPy function computes the inverse of a matrix?</p>
+
+                        <div class="options">
+                            <div class="option" data-correct="false">np.linalg.det()</div>
+                            <div class="option" data-correct="false">np.linalg.eig()</div>
+                            <div class="option" data-correct="true">np.linalg.inv()</div>
+                            <div class="option" data-correct="false">np.linalg.solve()</div>
+                        </div>
+
+                        <button class="btn btn-blue check-answer">Check Answer</button>
+                        <div class="result"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-code"></i> Code Challenge</h3>
+                    <p>Write a Python function that accepts a square matrix and returns its trace (sum of diagonal
+                        elements).</p>
+
+                    <div class="code-block">
+                        <span class="code-keyword">def</span> <span
+                            class="code-function">matrix_trace</span>(matrix):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Your code here</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">pass</span>
+                    </div>
+
+                    <button class="btn btn-green" id="showSolution">Show Solution</button>
+
+                    <div class="code-block" id="solution" style="display: none; margin-top: 15px;">
+                        <span class="code-keyword">def</span> <span
+                            class="code-function">matrix_trace</span>(matrix):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Solution: Sum of diagonal
+                            elements</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;trace = <span class="code-number">0</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> i <span
+                            class="code-keyword">in</span> range(len(matrix)):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trace += matrix[i][i]<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> trace<br><br>
+
+                        <span class="code-comment"># NumPy version</span><br>
+                        <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br>
+                        <span class="code-keyword">def</span> <span
+                            class="code-function">matrix_trace_numpy</span>(matrix):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> np.trace(matrix)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div class="page" id="progress">
+                <h1 class="page-title">Your Learning Progress</h1>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-pie"></i> Progress Overview</h3>
+                    <p>Track your progress through linear algebra topics. Complete sections and practice problems to
+                        advance.</p>
+
+                    <div class="visualization-container">
+                        <h4>Progress Chart</h4>
+                        <div id="progressChart" class="plot-container"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-award"></i> Achievements</h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <div
+                            style="padding: 15px; background-color: var(--light-gray); border-radius: 8px; text-align: center;">
+                            <i class="fas fa-play-circle fa-2x" style="color: var(--accent-green);"></i>
+                            <h4 style="margin: 10px 0 5px;">Getting Started</h4>
+                            <p>Complete introduction</p>
+                            <div class="achievement-check"><i class="fas fa-check-circle"
+                                    style="color: var(--accent-green);"></i></div>
+                        </div>
+
+                        <div
+                            style="padding: 15px; background-color: var(--light-gray); border-radius: 8px; text-align: center;">
+                            <i class="fas fa-vector-square fa-2x" style="color: var(--accent-blue);"></i>
+                            <h4 style="margin: 10px 0 5px;">Vector Master</h4>
+                            <p>Complete vectors section</p>
+                            <div class="achievement-check"><i class="fas fa-check-circle"
+                                    style="color: var(--accent-green);"></i></div>
+                        </div>
+
+                        <div
+                            style="padding: 15px; background-color: var(--light-gray); border-radius: 8px; text-align: center;">
+                            <i class="fas fa-th fa-2x" style="color: var(--accent-purple);"></i>
+                            <h4 style="margin: 10px 0 5px;">Matrix Expert</h4>
+                            <p>Complete matrices section</p>
+                            <div class="achievement-check"><i class="far fa-circle"
+                                    style="color: var(--medium-gray);"></i></div>
+                        </div>
+
+                        <div
+                            style="padding: 15px; background-color: var(--light-gray); border-radius: 8px; text-align: center;">
+                            <i class="fas fa-brain fa-2x" style="color: var(--accent-red);"></i>
+                            <h4 style="margin: 10px 0 5px;">Problem Solver</h4>
+                            <p>Solve 10 practice problems</p>
+                            <div class="achievement-check"><i class="far fa-circle"
+                                    style="color: var(--medium-gray);"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-road"></i> Next Steps</h3>
+                    <p>Based on your progress, here's what you should learn next:</p>
+
+                    <ul style="margin: 15px 0 15px 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Matrix Operations:</strong> Learn about matrix
+                            multiplication, determinants, and inverses</li>
+                        <li style="margin-bottom: 10px;"><strong>Linear Systems:</strong> Solve systems of linear
+                            equations using matrices</li>
+                        <li style="margin-bottom: 10px;"><strong>Eigenvalues & Eigenvectors:</strong> Understand these
+                            fundamental concepts in linear algebra</li>
+                        <li><strong>Applications:</strong> Explore real-world applications of linear algebra</li>
+                    </ul>
+
+                    <button class="btn btn-blue" id="continueLearning">Continue Learning</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span style="color: var(--accent-blue);">Linear</span>Algebra
+            </div>
+
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fas fa-book"></i> Documentation</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+
+            <div>
+                <p>© 2023 Linear Algebra Learning Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const pages = document.querySelectorAll('.page');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const sidebar = document.getElementById('sidebar');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const checkAnswerButtons = document.querySelectorAll('.check-answer');
+        const showSolutionButton = document.getElementById('showSolution');
+        const solutionDiv = document.getElementById('solution');
+        const continueLearningButton = document.getElementById('continueLearning');
+        const topicCards = document.querySelectorAll('.topic-card');
+        const checkVectorAnswersBtn = document.getElementById('checkVectorAnswers');
+        const vectorResultDiv = document.getElementById('vectorResult');
+
+        // Current page state
+        let currentPage = 'home';
+        let progress = 25; // Initial progress
+        let completedTopics = new Set(['home', 'vectors']);
+
+        // Initialize progress bar
+        progressFill.style.width = `${progress}%`;
+        progressPercent.textContent = `${progress}%`;
+
+        // Navigation functions
+        function navigateToPage(pageId) {
+            // Update active page
+            pages.forEach(page => {
+                page.classList.remove('active');
+                if (page.id === pageId) {
+                    page.classList.add('active');
+                }
+            });
+
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update active sidebar link
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update current page
+            currentPage = pageId;
+
+            // Add to completed topics if viewing a new section
+            if (!completedTopics.has(pageId) && pageId !== 'home' && pageId !== 'topics' && pageId !== 'practice' && pageId !== 'progress') {
+                completedTopics.add(pageId);
+                updateProgress(5);
+            }
+
+            // Close mobile menu if open
+            navMenu.classList.remove('active');
+            sidebar.classList.remove('active');
+
+            // Update visualizations for the current page
+            updateVisualizations();
+        }
+
+        // Update progress function
+        function updateProgress(increment) {
+            progress = Math.min(100, progress + increment);
+            progressFill.style.width = `${progress}%`;
+            progressPercent.textContent = `${progress}%`;
+
+            // Animate the progress bar
+            progressFill.style.transition = 'width 0.8s ease';
+
+            // Save progress to localStorage
+            localStorage.setItem('linearAlgebraProgress', progress);
+            localStorage.setItem('completedTopics', JSON.stringify(Array.from(completedTopics)));
+        }
+
+        // Load saved progress
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('linearAlgebraProgress');
+            const savedTopics = localStorage.getItem('completedTopics');
+
+            if (savedProgress) {
+                progress = parseInt(savedProgress);
+                progressFill.style.width = `${progress}%`;
+                progressPercent.textContent = `${progress}%`;
+            }
+
+            if (savedTopics) {
+                completedTopics = new Set(JSON.parse(savedTopics));
+            }
+        }
+
+        // Practice question functionality
+        checkAnswerButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const questionContainer = this.parentElement;
+                const options = questionContainer.querySelectorAll('.option');
+                const resultDiv = questionContainer.querySelector('.result');
+
+                let selectedOption = null;
+                let correctOption = null;
+
+                // Find selected and correct options
+                options.forEach(option => {
+                    if (option.classList.contains('selected')) {
+                        selectedOption = option;
+                    }
+                    if (option.getAttribute('data-correct') === 'true') {
+                        correctOption = option;
+                    }
+                });
+
+                if (!selectedOption) {
+                    resultDiv.textContent = 'Please select an answer first!';
+                    resultDiv.className = 'result incorrect';
+                    resultDiv.style.display = 'block';
+                    return;
+                }
+
+                // Check if answer is correct
+                const isCorrect = selectedOption === correctOption;
+
+                // Update UI based on answer
+                options.forEach(option => {
+                    option.classList.remove('correct', 'incorrect');
+
+                    if (option === correctOption) {
+                        option.classList.add('correct');
+                    } else if (option === selectedOption && !isCorrect) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                // Show result
+                if (isCorrect) {
+                    resultDiv.textContent = 'Correct! Well done.';
+                    resultDiv.className = 'result correct';
+                    updateProgress(2);
+                } else {
+                    resultDiv.textContent = 'Incorrect. Try again!';
+                    resultDiv.className = 'result incorrect';
+                }
+
+                resultDiv.style.display = 'block';
+            });
+        });
+
+        // Option selection
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('option')) {
+                const options = e.target.parentElement.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected');
+                });
+                e.target.classList.add('selected');
+
+                // Hide previous result if any
+                const resultDiv = e.target.parentElement.parentElement.querySelector('.result');
+                if (resultDiv) {
+                    resultDiv.style.display = 'none';
+                }
+            }
+        });
+
+        // Show solution
+        showSolutionButton.addEventListener('click', function () {
+            if (solutionDiv.style.display === 'none') {
+                solutionDiv.style.display = 'block';
+                this.textContent = 'Hide Solution';
+                updateProgress(1);
+            } else {
+                solutionDiv.style.display = 'none';
+                this.textContent = 'Show Solution';
+            }
+        });
+
+        // Continue learning button
+        continueLearningButton.addEventListener('click', function () {
+            // Navigate to the next logical page based on current progress
+            const nextPages = ['basics', 'vectors', 'matrices', 'operations', 'determinants', 'inverse', 'systems', 'eigen', 'decompositions', 'applications'];
+            const currentIndex = nextPages.indexOf(currentPage);
+            const nextPage = currentIndex < nextPages.length - 1 ? nextPages[currentIndex + 1] : 'vectors';
+
+            navigateToPage(nextPage);
+        });
+
+        // Menu toggle for mobile
+        menuToggle.addEventListener('click', function () {
+            navMenu.classList.toggle('active');
+        });
+
+        // Sidebar toggle for mobile (when clicking on menu items)
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+
+        // Topic card navigation
+        topicCards.forEach(card => {
+            card.addEventListener('click', function () {
+                const pageId = this.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        // Check vector answers
+        checkVectorAnswersBtn.addEventListener('click', function () {
+            const vecAdd1 = document.getElementById('vec-add-1').value.trim();
+            const vecAdd2 = document.getElementById('vec-add-2').value.trim();
+            const vecAdd3 = document.getElementById('vec-add-3').value.trim();
+            const vecDot = document.getElementById('vec-dot').value.trim();
+            const vecComb1 = document.getElementById('vec-comb-1').value.trim();
+            const vecComb2 = document.getElementById('vec-comb-2').value.trim();
+            const vecComb3 = document.getElementById('vec-comb-3').value.trim();
+
+            // Correct answers
+            const correctAdd = ['6', '-1', '1'];
+            const correctDot = '2';
+            const correctComb = ['0', '-2', '8'];
+
+            // Check answers
+            const addCorrect = vecAdd1 === correctAdd[0] && vecAdd2 === correctAdd[1] && vecAdd3 === correctAdd[2];
+            const dotCorrect = vecDot === correctDot;
+            const combCorrect = vecComb1 === correctComb[0] && vecComb2 === correctComb[1] && vecComb3 === correctComb[2];
+
+            let resultMessage = '';
+            let allCorrect = addCorrect && dotCorrect && combCorrect;
+
+            if (allCorrect) {
+                resultMessage = 'Excellent! All answers are correct.';
+                vectorResultDiv.className = 'result correct';
+                updateProgress(5);
+            } else {
+                resultMessage = 'Some answers are incorrect. Try again!';
+                vectorResultDiv.className = 'result incorrect';
+
+                // Provide hints
+                if (!addCorrect) resultMessage += ' Hint: a + b = [2+4, -1+0, 3+(-2)]';
+                if (!dotCorrect) resultMessage += ' Hint: a·b = 2*4 + (-1)*0 + 3*(-2)';
+                if (!combCorrect) resultMessage += ' Hint: 2a - b = [2*2-4, 2*(-1)-0, 2*3-(-2)]';
+            }
+
+            vectorResultDiv.textContent = resultMessage;
+            vectorResultDiv.style.display = 'block';
+        });
+
+        // Event listeners for navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        // Initialize visualizations
+        function updateVisualizations() {
+            // Learning path chart (home page)
+            if (currentPage === 'home') {
+                const learningPathData = [
+                    { stage: 'Vectors', level: 1, color: '#4a90e2' },
+                    { stage: 'Matrices', level: 2, color: '#2ecc71' },
+                    { stage: 'Operations', level: 3, color: '#f1c40f' },
+                    { stage: 'Determinants', level: 4, color: '#e74c3c' },
+                    { stage: 'Linear Systems', level: 5, color: '#9b59b6' },
+                    { stage: 'Eigenvalues', level: 6, color: '#1abc9c' },
+                    { stage: 'Applications', level: 7, color: '#34495e' }
+                ];
+
+                const pathTrace = {
+                    x: learningPathData.map(d => d.stage),
+                    y: learningPathData.map(d => d.level),
+                    mode: 'lines+markers',
+                    type: 'scatter',
+                    line: { color: '#4a90e2', width: 3 },
+                    marker: {
+                        size: 12,
+                        color: learningPathData.map(d => d.color)
+                    },
+                    name: 'Learning Path'
+                };
+
+                const pathLayout = {
+                    title: 'Linear Algebra Learning Path',
+                    xaxis: { title: 'Topics' },
+                    yaxis: { title: 'Level', range: [0, 8] },
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5',
+                    font: { color: '#333333' }
+                };
+
+                Plotly.newPlot('pathChart', [pathTrace], pathLayout);
+            }
+
+            // Vector plot (vectors page)
+            if (currentPage === 'vectors') {
+                const vectorTrace = {
+                    x: [0, 2, 0, -1, 0, 6, 0, 0],
+                    y: [0, 3, 0, 2, 0, -1, 0, 8],
+                    mode: 'lines+markers+text',
+                    type: 'scatter',
+                    line: { width: 3 },
+                    marker: { size: 10 },
+                    text: ['', 'v = [2,3]', '', 'w = [-1,2]', '', 'a = [6,-1]', '', 'b = [0,8]'],
+                    textposition: 'top right',
+                    name: 'Vectors'
+                };
+
+                const vectorLayout = {
+                    title: 'Vector Visualization in 2D',
+                    xaxis: {
+                        title: 'X-axis',
+                        range: [-3, 7],
+                        zeroline: true,
+                        gridcolor: '#e0e0e0'
+                    },
+                    yaxis: {
+                        title: 'Y-axis',
+                        range: [-2, 9],
+                        zeroline: true,
+                        gridcolor: '#e0e0e0'
+                    },
+                    shapes: [
+                        {
+                            type: 'line',
+                            x0: 0,
+                            y0: 0,
+                            x1: 2,
+                            y1: 3,
+                            line: {
+                                color: '#4a90e2',
+                                width: 3
+                            }
+                        },
+                        {
+                            type: 'line',
+                            x0: 0,
+                            y0: 0,
+                            x1: -1,
+                            y1: 2,
+                            line: {
+                                color: '#2ecc71',
+                                width: 3
+                            }
+                        }
+                    ],
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5',
+                    showlegend: false
+                };
+
+                Plotly.newPlot('vectorPlot', [vectorTrace], vectorLayout);
+            }
+
+            // Matrix multiplication visualization
+            if (currentPage === 'operations') {
+                // Create a heatmap showing matrix multiplication
+                const matrixMultTrace = {
+                    z: [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+                    type: 'heatmap',
+                    colorscale: 'Blues',
+                    showscale: true
+                };
+
+                const matrixMultLayout = {
+                    title: 'Matrix Visualization',
+                    xaxis: { title: 'Columns' },
+                    yaxis: { title: 'Rows', autorange: 'reversed' },
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5'
+                };
+
+                Plotly.newPlot('matrixMultViz', [matrixMultTrace], matrixMultLayout);
+            }
+
+            // Determinant visualization
+            if (currentPage === 'determinants') {
+                // Create a parallelogram visualization for determinant
+                const detTrace = {
+                    x: [0, 3, 5, 2, 0],
+                    y: [0, 1, 5, 4, 0],
+                    mode: 'lines+markers',
+                    type: 'scatter',
+                    fill: 'toself',
+                    fillcolor: 'rgba(74, 144, 226, 0.3)',
+                    line: { color: '#4a90e2', width: 3 },
+                    name: 'Parallelogram Area'
+                };
+
+                const detLayout = {
+                    title: 'Determinant as Area of Parallelogram',
+                    xaxis: { title: 'X', range: [-1, 6] },
+                    yaxis: { title: 'Y', range: [-1, 6] },
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5',
+                    showlegend: true
+                };
+
+                Plotly.newPlot('detViz', [detTrace], detLayout);
+            }
+
+            // Linear system visualization
+            if (currentPage === 'systems') {
+                // Plot two lines representing linear equations
+                const x = [...Array(21).keys()].map(i => i / 2 - 5); // -5 to 5
+
+                // Equation 1: 3x + 2y = 7 => y = (7 - 3x)/2
+                const y1 = x.map(x_val => (7 - 3 * x_val) / 2);
+
+                // Equation 2: x - y = -1 => y = x + 1
+                const y2 = x.map(x_val => x_val + 1);
+
+                const line1Trace = {
+                    x: x,
+                    y: y1,
+                    mode: 'lines',
+                    type: 'scatter',
+                    name: '3x + 2y = 7',
+                    line: { color: '#4a90e2', width: 3 }
+                };
+
+                const line2Trace = {
+                    x: x,
+                    y: y2,
+                    mode: 'lines',
+                    type: 'scatter',
+                    name: 'x - y = -1',
+                    line: { color: '#2ecc71', width: 3 }
+                };
+
+                // Solution point
+                const solutionTrace = {
+                    x: [1],
+                    y: [2],
+                    mode: 'markers',
+                    type: 'scatter',
+                    name: 'Solution (1, 2)',
+                    marker: { color: '#e74c3c', size: 12 }
+                };
+
+                const systemLayout = {
+                    title: 'System of Linear Equations',
+                    xaxis: { title: 'x', range: [-5, 5] },
+                    yaxis: { title: 'y', range: [-5, 5] },
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5',
+                    showlegend: true
+                };
+
+                Plotly.newPlot('linearSystemViz', [line1Trace, line2Trace, solutionTrace], systemLayout);
+            }
+
+            // Eigenvector visualization
+            if (currentPage === 'eigen') {
+                // Create vectors and their transformed versions
+                const originalVectors = {
+                    x: [0, 0, 0, 0],
+                    y: [0, 0, 0, 0],
+                    u: [1, 2, -1, -2],
+                    v: [2, 1, -2, -1]
+                };
+
+                // Transformation matrix
+                const A = [[2, 0], [0, 0.5]]; // Scaling matrix
+
+                // Apply transformation
+                const transformedVectors = {
+                    x: [0, 0, 0, 0],
+                    y: [0, 0, 0, 0],
+                    u: originalVectors.u.map((val, i) => A[0][0] * val + A[0][1] * originalVectors.v[i]),
+                    v: originalVectors.v.map((val, i) => A[1][0] * originalVectors.u[i] + A[1][1] * val)
+                };
+
+                const originalTrace = {
+                    x: originalVectors.x,
+                    y: originalVectors.y,
+                    u: originalVectors.u,
+                    v: originalVectors.v,
+                    type: 'cone',
+                    name: 'Original Vectors',
+                    colorscale: 'Blues',
+                    sizemode: 'absolute',
+                    sizeref: 0.5,
+                    anchor: 'tail'
+                };
+
+                const transformedTrace = {
+                    x: transformedVectors.x,
+                    y: transformedVectors.y,
+                    u: transformedVectors.u,
+                    v: transformedVectors.v,
+                    type: 'cone',
+                    name: 'Transformed Vectors',
+                    colorscale: 'Reds',
+                    sizemode: 'absolute',
+                    sizeref: 0.5,
+                    anchor: 'tail'
+                };
+
+                const eigenLayout = {
+                    title: 'Vector Transformation (Eigenvectors scale, others change direction)',
+                    xaxis: { title: 'X', range: [-3, 3] },
+                    yaxis: { title: 'Y', range: [-3, 3] },
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5',
+                    showlegend: true
+                };
+
+                Plotly.newPlot('eigenViz', [originalTrace, transformedTrace], eigenLayout);
+            }
+
+            // Progress chart
+            if (currentPage === 'progress') {
+                const topics = ['Vectors', 'Matrices', 'Operations', 'Determinants', 'Inverse', 'Systems', 'Eigen', 'Decompositions'];
+                const completion = [80, 65, 45, 30, 20, 15, 5, 0];
+
+                // Update based on actual progress
+                completion[0] = completedTopics.has('vectors') ? 100 : 0;
+                completion[1] = completedTopics.has('matrices') ? 100 : 0;
+                completion[2] = completedTopics.has('operations') ? 100 : 0;
+                completion[3] = completedTopics.has('determinants') ? 100 : 0;
+                completion[4] = completedTopics.has('inverse') ? 100 : 0;
+                completion[5] = completedTopics.has('systems') ? 100 : 0;
+                completion[6] = completedTopics.has('eigen') ? 100 : 0;
+                completion[7] = completedTopics.has('decompositions') ? 100 : 0;
+
+                const progressTrace = {
+                    x: topics,
+                    y: completion,
+                    type: 'bar',
+                    marker: {
+                        color: completion.map(c => {
+                            if (c >= 80) return '#2ecc71';
+                            if (c >= 50) return '#f1c40f';
+                            if (c >= 25) return '#e67e22';
+                            return '#e74c3c';
+                        })
+                    },
+                    name: 'Completion %'
+                };
+
+                const progressLayout = {
+                    title: 'Topic Completion Progress',
+                    xaxis: { title: 'Topics', tickangle: -45 },
+                    yaxis: { title: 'Completion %', range: [0, 100] },
+                    plot_bgcolor: '#ffffff',
+                    paper_bgcolor: '#f5f5f5'
+                };
+
+                Plotly.newPlot('progressChart', [progressTrace], progressLayout);
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function () {
+            // Load saved progress
+            loadProgress();
+
+            // Set initial visualizations
+            updateVisualizations();
+
+            // Add animation to cards on page load
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+
+            // Add animation to topic cards
+            const topicCards = document.querySelectorAll('.topic-card');
+            topicCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 150 * index);
+            });
+
+            // Add animation to progress bar
+            setTimeout(() => {
+                progressFill.style.width = `${progress}%`;
+            }, 500);
+
+            // Handle window resize for responsive sidebar
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) {
+                    sidebar.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

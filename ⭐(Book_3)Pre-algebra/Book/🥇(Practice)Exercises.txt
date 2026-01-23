@@ -1,0 +1,140 @@
+==============================
+Exercises to Practice
+==============================
+
+Chapter 1: Understanding the Basics
+
+1. Identify the smallest natural number.  
+2. Write the next five whole numbers after 17.  
+3. List all integers between -3 and 3.  
+4. Express the fraction 3/4 as a rational number.  
+5. Is the square root of 2 rational or irrational?  
+6. Solve: 8 × (3 + 5) + 2 - 6  
+7. If x = 5, evaluate: 2x + 3  
+8. Simplify the equation: 2(x - 3) + 4 = 0 and find x  
+9. Graph the inequality: y < 2x + 1  
+10. Evaluate: 3^2 + 4^2  
+11. Calculate the absolute value of -15  
+12. Find the reciprocal of 1/2  
+13. Perform: 7 - (-2) + 3  
+14. Find the product of -4 and 6  
+15. Determine if 0.333… is rational or irrational  
+
+Decimals & Fractions
+
+1. Simplify: 15/35  
+2. Find a common denominator for 1/4 and 5/6  
+3. Calculate: 2/3 + 4/5  
+4. Multiply: 7/8 × 1/2  
+5. Convert: 3 1/2 to an improper fraction  
+6. Express 0.75 as a fraction  
+7. Subtract: 2.5 - 0.9  
+8. Multiply: 0.8 × 0.05  
+9. Round 3.14159 to the nearest hundredth  
+10. Identify the decimal place and significant figure for 0.042  
+11. Convert 0.625 to a fraction  
+12. Add 0.2 + 1/3 (convert to a common format first)  
+13. Divide 5 by 0.5 and express as decimal  
+14. Write 1/8 as a decimal  
+15. Round 7.456 to the nearest tenth  
+
+Ratios & Proportions
+
+1. Write the ratio of 8 to 12 in simplest form  
+2. Are 3/4 and 9/12 equivalent?  
+3. Find x in the proportion: x/3 = 12/4  
+4. If y varies directly with x, and y = 10 when x = 2, find y when x = 5  
+5. If y varies inversely with x, and y = 8 when x = 4, find y when x = 2  
+6. Express 30 minutes to 1.5 hours as a simplified ratio  
+7. Determine if 6/8 and 9/12 form a proportion  
+8. Convert 5:6 into a fraction  
+9. A bag contains red and blue marbles in a ratio 2:3. If there are 18 blue marbles, how many red?  
+10. The ratio of length to width of a rectangle is 3:2. If width = 10 in, find the length  
+
+Exponents & Operations
+
+1. Evaluate: 5^3  
+2. Find √64  
+3. Simplify: 2(x + 3) - x  
+4. Solve: 3x - 5 = 10  
+5. Graph: point (2, -3)  
+6. Absolute value: |-9|  
+7. Reciprocal of 2/5  
+8. Perform: -4 + (-7) - 2  
+9. Multiply -3 by 5 and add 10  
+10. Is 0.5 rational or irrational?  
+11. Express 1/4 as a decimal  
+12. Find common denominator for 1/3 and 1/6  
+13. Add: 2/3 + 1/4  
+14. Multiply: 1/2 × 3/4  
+15. Convert 2 1/2 to improper fraction  
+
+Chapter 4: Mastering Percentages
+
+1. Convert 3/5 to a percentage  
+2. Convert 40% to a decimal  
+3. Find 25% of 200  
+4. If a dress costs $70 after a 30% discount, find the original price  
+5. A population of 50,000 increases by 5% per year. Find population after 1 year  
+6. Calculate percentage decrease if a product drops from $200 to $150  
+7. Find 150% of 60  
+8. What percent of a day is 6 hours?  
+9. Save $20 on a $50 item. What is the discount percentage?  
+10. A test requires 80% to pass. If 50 questions, how many must be correct?  
+
+Chapter 5: Variables and Expressions
+
+1. If x = 7, find 2x + 3  
+2. Simplify: 4x - 2x + x  
+3. Solve: x/4 = 3  
+4. Solve: 3x - 4 = 11  
+5. Solve: 2(x + 3) + 4x = 24  
+6. Graph: 2x + 3 > 7  
+7. Solve: 4 < 2x + 1 < 10  
+8. Coefficient of y in 3x + 4y - 5  
+9. Combine like terms: 5a + 2b - 3a + 4  
+10. Solve: 2x - 5 = 3x + 7  
+
+Chapter 6: Measurement and Geometry
+
+1. Convert 50 cm to inches  
+2. Perimeter of rectangle with length 6 units, width 4 units  
+3. Area of triangle: base 5, height 3  
+4. Volume of cube with edge 3 units  
+5. Circumference of circle with radius 4 units  
+6. How many milliliters in 3 liters?  
+7. Area of room 12ft × 15ft in square yards  
+8. Convert 95°F to Celsius  
+9. Area of trapezoid: bases 6 and 4, height 3  
+10. Odometer reads 22,300.5 mi. Travels another 123.25 mi. New reading?  
+
+Chapter 7: Data Analysis Basics
+
+1. Mean of five numbers is 10. Find total sum  
+2. Median of 2, 7, 9, 12, 13  
+3. Mode of 3, 4, 4, 5, 6, 6, 6, 7  
+4. Range of 5, 8, 12, 15, 22  
+5. IQR if Q1 = 5 and Q3 = 15  
+6. Create frequency table: 3,3,3,4,5,5,6,6,6,7  
+7. Probability of rolling >4 on a 6-sided die  
+8. Probability of exactly two heads in 3 coin flips  
+9. Draw a bar graph: pets owned 1,0,2,3,1,2,1  
+10. Mean, median, mode of test scores 85, 90, 90, 95, 100  
+
+Word Problems & Applications
+
+1. Recipe: 3 cups flour for 4 cups sugar. How much sugar for 6 cups flour?  
+2. Art sold for $120, 20% profit. Find cost price  
+3. Rectangular garden: length 20m, width = half length. Area?  
+4. 3 pencils cost 45 cents. Cost of 10 pencils?  
+5. Rope 30m, cut into 2.5m pieces. How many pieces?  
+6. Mike read twice as many books this year as last. Last year 5 → This year?  
+7. Car travels 150 km in 2 hrs. Average speed?  
+8. Solve: 5x - 6 = 2x + 9  
+9. Bag has red:blue = 3:4, 12 red marbles. How many blue?  
+10. Jacket price after tax $108, tax 8%. Original price?  
+11. Convert 60 mph to ft/s  
+12. How many outfits with 4 shirts and 3 pants?  
+13. Surface area of cylinder: radius 3, height 5  
+14. Bag with 5 red, 3 blue, 2 green marbles. Probability pick blue?  
+15. Solve: 2(x + 3) = 14  

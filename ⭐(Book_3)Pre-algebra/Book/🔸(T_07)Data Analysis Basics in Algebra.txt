@@ -1,0 +1,99 @@
+Chapter 7: Data Analysis Basics in Algebra
+
+1. Understanding Data
+
+1.1 Collecting Data
+Data collection is the process of gathering information from various sources to analyze patterns, trends, or relationships.  
+Examples: Surveys, experiments, observations, and databases.
+
+1.2 Organizing Data
+Organizing data involves structuring collected information into a format that is easy to read and analyze, such as:  
+- Tables  
+- Charts  
+- Graphs
+
+💡 Tip: Always sort data logically (e.g., ascending/descending) before analysis.
+
+2. Descriptive Statistics
+
+2.1 Measures of Central Tendency
+- **Mean**: The average of a dataset → sum of all values ÷ number of values  
+  Example: Dataset = 2, 4, 6 → Mean = (2+4+6)/3 = 4  
+- **Median**: The middle value when data is ordered  
+  Example: Dataset = 2, 4, 6 → Median = 4  
+- **Mode**: The value that occurs most frequently  
+  Example: Dataset = 2, 4, 4, 6 → Mode = 4  
+
+2.2 Range
+- **Range**: Difference between the highest and lowest values  
+  Example: Dataset = 2, 4, 6 → Range = 6 − 2 = 4
+
+2.3 Interquartile Range (IQR)
+- IQR measures the spread of the middle 50% of data.  
+- Formula: **IQR = Q3 − Q1**  
+
+Example: Dataset = 2, 4, 5, 7, 8, 10, 12, 15  
+1. Median (Q2) = average of 7 and 8 → 7.5  
+2. First quartile (Q1) = median of lower half (2, 4, 5, 7) → (4+5)/2 = 4.5  
+3. Third quartile (Q3) = median of upper half (8, 10, 12, 15) → (10+12)/2 = 11  
+4. IQR = 11 − 4.5 = 6.5  
+
+💡 Tip: IQR is useful for identifying variability and spotting outliers.
+
+3. Data Visualization
+
+3.1 Bar Graphs
+- Compare quantities across categories.  
+- Example: Number of students in different classes.
+
+3.2 Line Graphs
+- Show trends over time.  
+- Example: Temperature changes over a week.
+
+3.3 Pie Charts
+- Show parts of a whole as percentages.  
+- Example: Market share of different companies.
+
+3.4 Box Plots (Box-and-Whisker Plots)
+- Graphically display minimum, Q1, median (Q2), Q3, and maximum.  
+- Whiskers extend to minimum and maximum, boxes represent middle 50%.  
+- Outliers are points outside the whiskers.  
+
+💡 Tip: Box plots help quickly identify spread, central tendency, and anomalies.
+
+4. Applications in Algebra
+- Analyze relationships between variables.  
+- Interpret graphs for predictions.  
+- Identify trends, patterns, or unusual data points.  
+
+Examples:
+- Sports statistics → Player performance comparisons.  
+- Academic performance → Analyzing student scores.  
+- Financial analysis → Market trends and investment returns.  
+- Surveys → Understanding public opinion.
+
+5. Probability
+
+5.1 Simple Probability
+- Measures the likelihood of a single event occurring.  
+- Formula: **P(Event) = Number of favorable outcomes ÷ Total outcomes**  
+Example: Probability of rolling a 3 on a die = 1/6  
+
+5.2 Compound Events
+- Probability of two or more events occurring together.  
+- **Independent events**: Outcome of one does not affect the other  
+  Example: Tossing two coins → P(Heads on both) = ½ × ½ = ¼  
+- **Dependent events**: Outcome of one affects the other  
+  Example: Drawing cards without replacement
+
+6. Summary
+- **Data Analysis**: Collecting, organizing, and interpreting data for meaningful insights.  
+- **Key Measures**: Mean, median, mode, range, interquartile range (IQR).  
+- **Visualization Tools**: Bar graphs, line graphs, pie charts, box plots.  
+- **Probability**: Determines likelihood of events; includes simple and compound events.  
+
+💡 Suggestions:
+- Include **practice datasets** for students to calculate mean, median, mode, range, and IQR.  
+- Add **graphing exercises** with bar graphs, line graphs, pie charts, and box plots.  
+- Include **real-life probability problems** like dice, coins, cards, or weather predictions.  
+- Use color-coded visuals to differentiate measures of central tendency and variability.

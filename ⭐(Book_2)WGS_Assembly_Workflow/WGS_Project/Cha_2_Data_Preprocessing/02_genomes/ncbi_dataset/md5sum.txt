@@ -1,0 +1,17 @@
+ae9277f67d0be494576e7f15d2da68e2  ncbi_dataset/data/data_summary.tsv
+90a35d3d7e036688ca2ca5b67d0dc1ad  ncbi_dataset/data/assembly_data_report.jsonl
+734cd4bcbc7b204676894059b757957c  ncbi_dataset/data/GCA_000025985.1/cds_from_genomic.fna
+cb1d2bd0fde3ddab6b2b43a9ad24e4ef  ncbi_dataset/data/GCA_000025985.1/genomic.gbff
+f2fdb7570326bada8b48c907b8d59390  ncbi_dataset/data/GCA_000025985.1/GCA_000025985.1_ASM2598v1_genomic.fna
+d1a5323041ec82ccebd901a1a1d891f0  ncbi_dataset/data/GCA_000025985.1/genomic.gff
+8ad592715103ebb271c6d03f76e85cf3  ncbi_dataset/data/GCA_000025985.1/genomic.gtf
+81bd8b220d59f9ca50bd6b124b4aa7cf  ncbi_dataset/data/GCA_000025985.1/protein.faa
+c397638e735bd5466de7a0324651f40c  ncbi_dataset/data/GCF_000025985.1/cds_from_genomic.fna
+7bbd2835e4530300138dc4e0fd35e4e0  ncbi_dataset/data/GCF_000025985.1/genomic.gbff
+ffd1964ca64888e9e1a5f3cde5989f2a  ncbi_dataset/data/GCF_000025985.1/GCF_000025985.1_ASM2598v1_genomic.fna
+09b8821cba98f8ed58270395e711dc16  ncbi_dataset/data/GCF_000025985.1/genomic.gff
+e752399d782e771a9b779a171871032b  ncbi_dataset/data/GCF_000025985.1/genomic.gtf
+1bbc7a266064bcd8005cd6e7668a9f34  ncbi_dataset/data/GCF_000025985.1/protein.faa
+aadd9e1a5815c4a8d443bc03aa668693  ncbi_dataset/data/GCA_000025985.1/sequence_report.jsonl
+c73e0f7a9dc7f1dc6f240e856c469d61  ncbi_dataset/data/GCF_000025985.1/sequence_report.jsonl
+11346264ac01c8e8ff0b66956ebdfd5a  ncbi_dataset/data/dataset_catalog.json

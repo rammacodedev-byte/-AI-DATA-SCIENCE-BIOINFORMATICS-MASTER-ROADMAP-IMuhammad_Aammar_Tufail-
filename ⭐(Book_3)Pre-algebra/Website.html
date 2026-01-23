@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Algebra Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #f8f9fa;
+            --light-gray: #e9ecef;
+            --medium-gray: #adb5bd;
+            --accent: #4dabf7;
+            --accent-light: #a5d8ff;
+            --success: #40c057;
+            --warning: #fab005;
+            --error: #fa5252;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        code,
+        pre,
+        .mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Layout */
+        main {
+            display: flex;
+            min-height: calc(100vh - 120px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--light-gray);
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            border-right: 1px solid var(--medium-gray);
+            transition: transform 0.4s ease;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar h2 i {
+            color: var(--accent);
+        }
+
+        .chapters-list {
+            list-style: none;
+        }
+
+        .chapter-item {
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .chapter-title {
+            background-color: rgba(77, 171, 247, 0.1);
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .chapter-title:hover {
+            background-color: rgba(77, 171, 247, 0.2);
+        }
+
+        .chapter-title.active {
+            background-color: rgba(77, 171, 247, 0.25);
+        }
+
+        .chapter-topics {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .chapter-topics.expanded {
+            max-height: 500px;
+        }
+
+        .topic-item {
+            padding: 0.6rem 1rem 0.6rem 2rem;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .topic-item:hover {
+            background-color: rgba(77, 171, 247, 0.1);
+            padding-left: 2.2rem;
+        }
+
+        .topic-item.active {
+            background-color: rgba(77, 171, 247, 0.15);
+            font-weight: 500;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--medium-gray);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .content-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .content-header p {
+            color: var(--black);
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .chapter-content {
+            animation: slideUp 0.6s ease;
+        }
+
+        .content-section {
+            margin-bottom: 2.5rem;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-section h2 {
+            color: var(--black);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-section h2 i {
+            color: var(--accent);
+        }
+
+        .content-section h3 {
+            color: var(--black);
+            margin: 1.2rem 0 0.7rem;
+            font-size: 1.3rem;
+        }
+
+        .content-section p {
+            margin-bottom: 1rem;
+        }
+
+        .example-box {
+            background-color: rgba(77, 171, 247, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-box {
+            background-color: rgba(250, 176, 5, 0.05);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: left;
+            border: 1px solid var(--medium-gray);
+        }
+
+        th {
+            background-color: var(--black);
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Exercises Section */
+        .exercises-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .exercises-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 1rem;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .exercises-toggle:hover {
+            background-color: rgba(77, 171, 247, 0.1);
+        }
+
+        .exercises-toggle h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .exercises-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+
+        .exercises-container.expanded {
+            max-height: 2000px;
+        }
+
+        .exercise-item {
+            background-color: white;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--accent);
+        }
+
+        .exercise-question {
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .exercise-answer {
+            display: none;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--medium-gray);
+            color: var(--black);
+        }
+
+        .show-answer-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .show-answer-btn:hover {
+            background-color: #339af0;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 1.5rem 0;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--black);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--medium-gray);
+                padding: 1.5rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--black);
+                width: 100%;
+                padding: 1.5rem;
+                transition: right 0.4s ease;
+                z-index: 99;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .content-area {
+                padding: 1.5rem;
+            }
+
+            .content-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .content-section {
+                padding: 1.2rem;
+            }
+
+            .content-section h2 {
+                font-size: 1.4rem;
+            }
+
+            th,
+            td {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-square-root-alt"></i>
+                <span>Pre-Algebra Master</span>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="chapters">Chapters</a>
+                    <a href="#" class="nav-link" data-page="exercises">Exercises</a>
+                    <a href="#" class="nav-link" data-page="about">About</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <h2><i class="fas fa-book"></i> Table of Contents</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 12.5%"></div>
+            </div>
+            <div class="progress-text">
+                <span>Progress: <span id="progressPercent">12.5%</span></span>
+                <span id="completedChapters">1/8 Chapters</span>
+            </div>
+            <ul class="chapters-list" id="chaptersList">
+                <!-- Chapters will be populated by JavaScript -->
+            </ul>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content-area" id="contentArea">
+            <!-- Dynamic content will be loaded here -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="fas fa-square-root-alt"></i>
+                <span>Pre-Algebra Master</span>
+            </div>
+            <p>An interactive learning platform for mastering pre-algebra concepts</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+            <p>&copy; 2023 Pre-Algebra Master. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for chapters and content
+        const chaptersData = [
+            {
+                id: "introduction",
+                title: "Introduction",
+                topics: ["Introduction"],
+                completed: true,
+                content: `
+                    <h2>Welcome to Pre-Algebra Master</h2>
+                    <p>This interactive platform is designed to help you master the fundamentals of pre-algebra through clear explanations, examples, and practice exercises.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-star"></i> What is Pre-Algebra?</h2>
+                        <p>Pre-algebra is the foundation for all higher mathematics. It introduces concepts like variables, expressions, equations, and basic mathematical operations that are essential for algebra and beyond.</p>
+                        <p>In this course, you'll learn how to work with numbers, understand relationships between quantities, solve equations, and apply mathematical concepts to real-world problems.</p>
+                        
+                        <h3>Why Learn Pre-Algebra?</h3>
+                        <ul>
+                            <li>Builds a strong foundation for algebra and higher math</li>
+                            <li>Develops logical thinking and problem-solving skills</li>
+                            <li>Essential for many careers in science, technology, engineering, and finance</li>
+                            <li>Helps with everyday tasks like budgeting and measurement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-road"></i> How to Use This Platform</h2>
+                        <p>1. <strong>Navigate through chapters</strong> using the sidebar on the left</p>
+                        <p>2. <strong>Read the explanations</strong> and study the examples</p>
+                        <p>3. <strong>Practice with exercises</strong> at the end of each chapter</p>
+                        <p>4. <strong>Use the answer buttons</strong> to check your understanding</p>
+                        
+                        <div class="tip-box">
+                            <div class="tip-title">
+                                <i class="fas fa-lightbulb"></i> Learning Tip
+                            </div>
+                            <p>Don't rush through the material. Take time to understand each concept before moving to the next. Practice regularly to build confidence and proficiency.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter1",
+                title: "Chapter 1: Understanding the Basics",
+                topics: [
+                    "Numbers and Operations in Algebra",
+                    "Key Terms in Algebra"
+                ],
+                completed: true,
+                content: `
+                    <h2>Chapter 1: Understanding the Basics of Pre-Algebra</h2>
+                    <p>This chapter introduces fundamental concepts in pre-algebra, including different types of numbers, basic operations, and key terminology.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-hashtag"></i> Numbers and Operations in Algebra</h2>
+                        
+                        <h3>1. Types of Numbers</h3>
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Example</th>
+                                </tr>
+                                <tr>
+                                    <td>Natural Numbers</td>
+                                    <td>Counting numbers starting from 1</td>
+                                    <td>1, 2, 3, ...</td>
+                                </tr>
+                                <tr>
+                                    <td>Whole Numbers</td>
+                                    <td>Natural numbers including 0</td>
+                                    <td>0, 1, 2, 3, ...</td>
+                                </tr>
+                                <tr>
+                                    <td>Integers</td>
+                                    <td>Positive and negative whole numbers</td>
+                                    <td>..., -2, -1, 0, 1, 2, ...</td>
+                                </tr>
+                                <tr>
+                                    <td>Rational Numbers</td>
+                                    <td>Numbers that can be expressed as fractions</td>
+                                    <td>1/2, 0.75, -3/4</td>
+                                </tr>
+                                <tr>
+                                    <td>Irrational Numbers</td>
+                                    <td>Numbers that cannot be expressed as fractions</td>
+                                    <td>√2, π</td>
+                                </tr>
+                                <tr>
+                                    <td>Real Numbers</td>
+                                    <td>All rational and irrational numbers</td>
+                                    <td>All numbers on the number line</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <h3>2. Arithmetic Operations</h3>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p><strong>Addition (+):</strong> 3 apples + 2 apples = 5 apples</p>
+                            <p><strong>Subtraction (-):</strong> 5 apples - 2 apples = 3 apples</p>
+                            <p><strong>Multiplication (×):</strong> 4 bags × 3 apples = 12 apples</p>
+                            <p><strong>Division (÷):</strong> 12 apples ÷ 4 friends = 3 apples each</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-key"></i> Key Terms in Algebra</h2>
+                        
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Term</th>
+                                    <th>Description</th>
+                                    <th>Example</th>
+                                </tr>
+                                <tr>
+                                    <td>Variable</td>
+                                    <td>A symbol that represents a number that can change</td>
+                                    <td>In x + 2, x is a variable</td>
+                                </tr>
+                                <tr>
+                                    <td>Constant</td>
+                                    <td>A fixed value that does not change</td>
+                                    <td>In x + 2, 2 is a constant</td>
+                                </tr>
+                                <tr>
+                                    <td>Coefficient</td>
+                                    <td>A number used to multiply a variable</td>
+                                    <td>In 3x, 3 is the coefficient of x</td>
+                                </tr>
+                                <tr>
+                                    <td>Expression</td>
+                                    <td>A combination of variables, numbers, and operations</td>
+                                    <td>2x + 3y - 5 is an expression</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter2",
+                title: "Chapter 2: Fractions and Decimals",
+                topics: [
+                    "Simplifying Fractions",
+                    "Finding a Common Denominator",
+                    "Adding and Subtracting Fractions",
+                    "Multiplying and Dividing Fractions",
+                    "Mixed Numbers and Improper Fractions",
+                    "Decimals",
+                    "Converting Fractions to Decimals",
+                    "Adding, Subtracting, Multiplying, and Dividing Decimals",
+                    "Rounding Decimals",
+                    "Decimal Places and Significant Figures"
+                ],
+                completed: true,
+                content: `
+                    <h2>Chapter 2: The World of Fractions and Decimals</h2>
+                    <p>This chapter explores fractions and decimals - two essential ways to represent numbers that are not whole.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-sort-amount-down"></i> Simplifying Fractions</h2>
+                        <p>To simplify a fraction, divide the numerator (top) and denominator (bottom) by their greatest common divisor (GCD).</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>Simplify 8/12. Both 8 and 12 can be divided by 4:</p>
+                            <p>(8 ÷ 4) / (12 ÷ 4) = 2/3</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-plus-minus"></i> Adding and Subtracting Fractions</h2>
+                        <p>Fractions must have a common denominator to be added or subtracted. Then, add or subtract the numerators while keeping the denominator the same.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>To add 1/4 and 3/5, find a common denominator, which is 20:</p>
+                            <p>1/4 = 5/20, 3/5 = 12/20 → 5/20 + 12/20 = 17/20</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-times-divide"></i> Multiplying and Dividing Fractions</h2>
+                        
+                        <h3>Multiplication</h3>
+                        <p>Multiply numerators together and denominators together.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>2/3 × 3/4 = 6/12 → simplifies to 1/2</p>
+                        </div>
+                        
+                        <h3>Division</h3>
+                        <p>Flip the second fraction (reciprocal) and multiply.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-exchange-alt"></i> Converting Between Fractions and Decimals</h2>
+                        
+                        <h3>Fractions to Decimals</h3>
+                        <p>Divide the numerator by the denominator.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>3/4 → 3 ÷ 4 = 0.75</p>
+                        </div>
+                        
+                        <h3>Decimals to Fractions</h3>
+                        <p>Write the decimal as a fraction with denominator 10, 100, 1000, etc., then simplify.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>0.75 = 75/100 = 3/4</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter3",
+                title: "Chapter 3: Ratios and Proportions",
+                topics: [
+                    "Ratios",
+                    "Writing and Simplifying Ratios",
+                    "Equivalent Ratios",
+                    "Proportions",
+                    "Setting Up Proportions",
+                    "Solving Proportions",
+                    "Direct Variation",
+                    "Inverse Variation"
+                ],
+                completed: true,
+                content: `
+                    <h2>Chapter 3: The Power of Ratios and Proportions</h2>
+                    <p>Ratios and proportions help us compare quantities and solve problems involving relationships between numbers.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-balance-scale"></i> Ratios</h2>
+                        
+                        <h3>Writing and Simplifying Ratios</h3>
+                        <p>A ratio compares two quantities using division. When writing ratios, maintain the correct order of quantities and simplify to lowest terms.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>The ratio of 8 oranges to 4 apples can be written as 8:4 and simplified to 2:1.</p>
+                        </div>
+                        
+                        <div class="tip-box">
+                            <div class="tip-title">
+                                <i class="fas fa-exclamation-circle"></i> Important
+                            </div>
+                            <p>Order matters! 8:4 is different from 4:8. The first quantity mentioned is the first number in the ratio.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-equals"></i> Proportions</h2>
+                        
+                        <h3>Setting Up Proportions</h3>
+                        <p>A proportion is an equation stating that two ratios are equal.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>If 2 oranges cost $1, how much do 6 oranges cost?</p>
+                            <p>Proportion: 2/1 = 6/x, where x is the cost of 6 oranges.</p>
+                        </div>
+                        
+                        <h3>Solving Proportions</h3>
+                        <p>To solve a proportion, find the value of the variable that makes the two ratios equal. Use cross-multiplication.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>Solve 2/1 = 6/x</p>
+                            <p>Cross-multiply: 2 × x = 1 × 6 → 2x = 6 → x = 3</p>
+                            <p>So, 6 oranges cost $3.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter4",
+                title: "Chapter 4: Mastering Percentages",
+                topics: [
+                    "Understanding Percentages",
+                    "Converting Fractions and Decimals to Percentages",
+                    "Converting Percentages to Fractions and Decimals",
+                    "Finding Percentages of Numbers",
+                    "Percentage Increase and Decrease"
+                ],
+                completed: false,
+                content: `
+                    <h2>Chapter 4: Mastering the Art of Percentages</h2>
+                    <p>Percentages are a way to express numbers as a fraction of 100. The symbol "%" is used to denote "per hundred."</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-percentage"></i> Understanding Percentages</h2>
+                        <p>Percentages represent parts per hundred. Think of percentages as "parts of 100" to visualize problems quickly.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>25% means 25 out of 100 or 25/100 = 1/4</p>
+                            <p>50% means 50 out of 100 or 50/100 = 1/2</p>
+                            <p>100% means 100 out of 100 or the whole amount</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-exchange-alt"></i> Converting Between Formats</h2>
+                        
+                        <h3>Fractions/Decimals to Percentages</h3>
+                        <p>To convert a fraction or decimal to a percentage, multiply by 100 and add the % symbol.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>Convert 0.75 to a percentage: 0.75 × 100 = 75%</p>
+                            <p>Convert 3/4 to a percentage: 3 ÷ 4 = 0.75 → 0.75 × 100 = 75%</p>
+                        </div>
+                        
+                        <h3>Percentages to Fractions/Decimals</h3>
+                        <p>To convert a percentage to a decimal: divide by 100. To convert to a fraction: write over 100 and simplify.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>Convert 50% to a decimal: 50 ÷ 100 = 0.5</p>
+                            <p>Convert 50% to a fraction: 50/100 = 1/2</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-chart-line"></i> Percentage Increase and Decrease</h2>
+                        <p>Percentage increase or decrease measures how much a number has risen or fallen in terms of percentage.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p><strong>Increase:</strong> A shirt costs $50 and rises to $65.</p>
+                            <p>Increase = 65 - 50 = 15</p>
+                            <p>Percentage increase = (15 ÷ 50) × 100 = 30%</p>
+                            
+                            <p><strong>Decrease:</strong> A product drops from $80 to $60.</p>
+                            <p>Decrease = 80 - 60 = 20</p>
+                            <p>Percentage decrease = (20 ÷ 80) × 100 = 25%</p>
+                        </div>
+                        
+                        <div class="tip-box">
+                            <div class="tip-title">
+                                <i class="fas fa-lightbulb"></i> Real-World Application
+                            </div>
+                            <p>Percentages are used in everyday life for discounts, taxes, interest rates, and tips at restaurants.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter5",
+                title: "Chapter 5: Variables and Expressions",
+                topics: [
+                    "Working with Variables",
+                    "Understanding Variables",
+                    "Algebraic Expressions",
+                    "Simplifying Expressions",
+                    "Solving Equations",
+                    "One-Step Equations",
+                    "Two-Step Equations",
+                    "Multi-Step Equations",
+                    "Solving Inequalities",
+                    "Graphing Inequalities",
+                    "Compound Inequalities"
+                ],
+                completed: false,
+                content: `
+                    <h2>Chapter 5: Variables and Expressions</h2>
+                    <p>This chapter introduces the core concepts of algebra: variables, expressions, equations, and inequalities.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-xmark"></i> Working with Variables</h2>
+                        
+                        <h3>Understanding Variables</h3>
+                        <p>Variables are symbols (usually letters) that represent unknown or changeable values.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>In the expression x + 5, x is a variable</p>
+                            <p>If x = 3, then x + 5 = 3 + 5 = 8</p>
+                        </div>
+                        
+                        <h3>Algebraic Expressions</h3>
+                        <p>An algebraic expression is a combination of numbers, variables, and operations.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>3x + 2y - 7 is an algebraic expression</p>
+                            <p>Simplify 2x + 3x + 4 → 5x + 4</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-equals"></i> Solving Equations</h2>
+                        
+                        <h3>One-Step Equations</h3>
+                        <p>Solve by performing a single operation to isolate the variable.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>x + 3 = 7 → x = 7 - 3 → x = 4</p>
+                            <p>3x = 12 → x = 12 ÷ 3 → x = 4</p>
+                        </div>
+                        
+                        <h3>Two-Step Equations</h3>
+                        <p>Require two operations to solve.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>2x + 3 = 7</p>
+                            <p>Step 1: Subtract 3 → 2x = 4</p>
+                            <p>Step 2: Divide by 2 → x = 2</p>
+                        </div>
+                        
+                        <h3>Multi-Step Equations</h3>
+                        <p>Involve several operations, including distributive property and combining like terms.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example
+                            </div>
+                            <p>3(x + 2) - 4 = 11</p>
+                            <p>Step 1: Apply distributive property → 3x + 6 - 4 = 11</p>
+                            <p>Step 2: Combine like terms → 3x + 2 = 11</p>
+                            <p>Step 3: Isolate variable → 3x = 9 → x = 3</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-not-equal"></i> Solving Inequalities</h2>
+                        
+                        <p>Inequalities show relationships of less than (<), greater than (>), less than or equal to (≤), or greater than or equal to (≥).</p>
+                        
+                        <div class="tip-box">
+                            <div class="tip-title">
+                                <i class="fas fa-exclamation-circle"></i> Important Rule
+                            </div>
+                            <p>When multiplying or dividing both sides of an inequality by a negative number, reverse the inequality sign.</p>
+                        </div>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>x + 2 < 5 → x < 3</p>
+                            <p>-2x > 6 → Divide by -2 (reverse sign) → x < -3</p>
+                            <p>2 < x ≤ 5 → x is greater than 2 and less than or equal to 5</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter6",
+                title: "Chapter 6: Measurement and Geometry",
+                topics: [
+                    "Units of Measurement",
+                    "Length, Mass, Volume, and Time",
+                    "Metric and Imperial Units",
+                    "Unit Conversion",
+                    "Introduction to Geometry",
+                    "Points, Lines, and Angles",
+                    "Triangles",
+                    "Quadrilaterals",
+                    "Circles",
+                    "Perimeter and Area",
+                    "Surface Area and Volume"
+                ],
+                completed: false,
+                content: `
+                    <h2>Chapter 6: Measurement and Geometry Foundations</h2>
+                    <p>This chapter covers measurement systems and fundamental geometric concepts.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-ruler"></i> Units of Measurement</h2>
+                        
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Quantity</th>
+                                    <th>Metric Units</th>
+                                    <th>Imperial Units</th>
+                                </tr>
+                                <tr>
+                                    <td>Length</td>
+                                    <td>meter (m), centimeter (cm), millimeter (mm), kilometer (km)</td>
+                                    <td>inch (in), foot (ft), yard (yd), mile (mi)</td>
+                                </tr>
+                                <tr>
+                                    <td>Mass</td>
+                                    <td>gram (g), kilogram (kg), milligram (mg)</td>
+                                    <td>ounce (oz), pound (lb), ton</td>
+                                </tr>
+                                <tr>
+                                    <td>Volume</td>
+                                    <td>liter (L), milliliter (mL)</td>
+                                    <td>pint (pt), quart (qt), gallon (gal), fluid ounce (fl oz)</td>
+                                </tr>
+                                <tr>
+                                    <td>Time</td>
+                                    <td>second (s)</td>
+                                    <td>minute (min), hour (hr), day (d), week (wk), month (mo), year (yr)</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <h3>Unit Conversion</h3>
+                        <p>To convert between units, multiply by the appropriate conversion factor.</p>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>Convert 5 kilometers to miles: 5 km × 0.621371 = 3.106855 miles</p>
+                            <p>Convert 5000 grams to kilograms: 5000 g ÷ 1000 = 5 kg</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-shapes"></i> Introduction to Geometry</h2>
+                        
+                        <h3>Basic Geometric Concepts</h3>
+                        <ul>
+                            <li><strong>Point:</strong> A location in space, represented by a dot</li>
+                            <li><strong>Line:</strong> A one-dimensional figure extending infinitely in both directions</li>
+                            <li><strong>Angle:</strong> Formed by two rays with a common endpoint (vertex)</li>
+                            <li><strong>Polygon:</strong> A closed figure with straight sides</li>
+                            <li><strong>Circle:</strong> All points equidistant from a center point</li>
+                        </ul>
+                        
+                        <h3>Common Shapes</h3>
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Shape</th>
+                                    <th>Properties</th>
+                                    <th>Area Formula</th>
+                                </tr>
+                                <tr>
+                                    <td>Rectangle</td>
+                                    <td>4 right angles, opposite sides equal</td>
+                                    <td>A = length × width</td>
+                                </tr>
+                                <tr>
+                                    <td>Triangle</td>
+                                    <td>3 sides, sum of angles = 180°</td>
+                                    <td>A = ½ × base × height</td>
+                                </tr>
+                                <tr>
+                                    <td>Circle</td>
+                                    <td>All points equidistant from center</td>
+                                    <td>A = πr²</td>
+                                </tr>
+                                <tr>
+                                    <td>Square</td>
+                                    <td>4 equal sides, 4 right angles</td>
+                                    <td>A = side²</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-cube"></i> Perimeter, Area, and Volume</h2>
+                        
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Concept</th>
+                                    <th>Definition</th>
+                                    <th>Example Formula</th>
+                                </tr>
+                                <tr>
+                                    <td>Perimeter</td>
+                                    <td>Distance around a shape</td>
+                                    <td>Rectangle: P = 2(length + width)</td>
+                                </tr>
+                                <tr>
+                                    <td>Area</td>
+                                    <td>Space enclosed by a 2D shape</td>
+                                    <td>Triangle: A = ½ × base × height</td>
+                                </tr>
+                                <tr>
+                                    <td>Surface Area</td>
+                                    <td>Total area of all surfaces of a 3D object</td>
+                                    <td>Cube: SA = 6a²</td>
+                                </tr>
+                                <tr>
+                                    <td>Volume</td>
+                                    <td>Space occupied by a 3D object</td>
+                                    <td>Cube: V = a³</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <div class="tip-box">
+                            <div class="tip-title">
+                                <i class="fas fa-lightbulb"></i> Remember
+                            </div>
+                            <p>Perimeter is measured in linear units (cm, m, ft), area in square units (cm², m², ft²), and volume in cubic units (cm³, m³, ft³).</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter7",
+                title: "Chapter 7: Data Analysis Basics",
+                topics: [
+                    "Understanding Data",
+                    "Collecting Data",
+                    "Organizing Data",
+                    "Descriptive Statistics",
+                    "Mean, Median, Mode",
+                    "Range",
+                    "Interquartile Range",
+                    "Probability",
+                    "Simple Probability",
+                    "Compound Events"
+                ],
+                completed: false,
+                content: `
+                    <h2>Chapter 7: Data Analysis Basics</h2>
+                    <p>This chapter introduces fundamental concepts in data analysis, statistics, and probability.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-chart-bar"></i> Understanding Data</h2>
+                        
+                        <h3>Collecting and Organizing Data</h3>
+                        <p>Data collection involves gathering information from various sources. Data can be organized using:</p>
+                        <ul>
+                            <li><strong>Tables:</strong> Organize data in rows and columns</li>
+                            <li><strong>Charts:</strong> Visual representations like bar graphs and pie charts</li>
+                            <li><strong>Graphs:</strong> Show relationships between variables</li>
+                        </ul>
+                        
+                        <div class="tip-box">
+                            <div class="tip-title">
+                                <i class="fas fa-lightbulb"></i> Tip
+                            </div>
+                            <p>Always sort data logically (ascending/descending) before analysis to make patterns easier to identify.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-calculator"></i> Descriptive Statistics</h2>
+                        
+                        <h3>Measures of Central Tendency</h3>
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Measure</th>
+                                    <th>Definition</th>
+                                    <th>Example</th>
+                                </tr>
+                                <tr>
+                                    <td>Mean</td>
+                                    <td>Average of all values</td>
+                                    <td>Dataset: 2, 4, 6 → Mean = (2+4+6)/3 = 4</td>
+                                </tr>
+                                <tr>
+                                    <td>Median</td>
+                                    <td>Middle value when data is ordered</td>
+                                    <td>Dataset: 2, 4, 6 → Median = 4</td>
+                                </tr>
+                                <tr>
+                                    <td>Mode</td>
+                                    <td>Most frequent value</td>
+                                    <td>Dataset: 2, 4, 4, 6 → Mode = 4</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <h3>Measures of Spread</h3>
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p><strong>Range:</strong> Difference between highest and lowest values</p>
+                            <p>Dataset: 2, 4, 6 → Range = 6 - 2 = 4</p>
+                            
+                            <p><strong>Interquartile Range (IQR):</strong> Spread of middle 50% of data</p>
+                            <p>Dataset: 2, 4, 5, 7, 8, 10, 12, 15</p>
+                            <p>Q1 = 4.5, Q3 = 11 → IQR = 11 - 4.5 = 6.5</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-dice"></i> Probability</h2>
+                        
+                        <h3>Simple Probability</h3>
+                        <p>Measures the likelihood of a single event occurring.</p>
+                        <p><strong>Formula:</strong> P(Event) = Number of favorable outcomes ÷ Total outcomes</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p>Probability of rolling a 3 on a die: P(3) = 1/6</p>
+                            <p>Probability of drawing a heart from a deck of cards: P(heart) = 13/52 = 1/4</p>
+                        </div>
+                        
+                        <h3>Compound Events</h3>
+                        <p>Probability of two or more events occurring together.</p>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Examples
+                            </div>
+                            <p><strong>Independent events:</strong> Outcome of one doesn't affect the other</p>
+                            <p>Tossing two coins → P(Heads on both) = ½ × ½ = ¼</p>
+                            
+                            <p><strong>Dependent events:</strong> Outcome of one affects the other</p>
+                            <p>Drawing cards without replacement</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-chart-pie"></i> Data Visualization</h2>
+                        
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Purpose</th>
+                                    <th>Best For</th>
+                                </tr>
+                                <tr>
+                                    <td>Bar Graph</td>
+                                    <td>Compare quantities across categories</td>
+                                    <td>Number of students in different classes</td>
+                                </tr>
+                                <tr>
+                                    <td>Line Graph</td>
+                                    <td>Show trends over time</td>
+                                    <td>Temperature changes over a week</td>
+                                </tr>
+                                <tr>
+                                    <td>Pie Chart</td>
+                                    <td>Show parts of a whole as percentages</td>
+                                    <td>Market share of different companies</td>
+                                </tr>
+                                <tr>
+                                    <td>Box Plot</td>
+                                    <td>Display data distribution with quartiles</td>
+                                    <td>Comparing test scores across classes</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "chapter8",
+                title: "Chapter 8: Problem Solving",
+                topics: [
+                    "Strategies for Problem Solving",
+                    "Understanding the Problem",
+                    "Devising a Plan",
+                    "Carrying Out the Plan",
+                    "Reviewing/Extending the Solution",
+                    "Example Problem",
+                    "Example Questions for Practice"
+                ],
+                completed: false,
+                content: `
+                    <h2>Chapter 8: Pre-Algebra Problem Solving</h2>
+                    <p>This chapter focuses on systematic approaches to solving pre-algebra problems.</p>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-cogs"></i> Strategies for Problem Solving</h2>
+                        
+                        <h3>The Four-Step Approach</h3>
+                        <ol>
+                            <li><strong>Understanding the Problem</strong>
+                                <ul>
+                                    <li>Identify what is being asked</li>
+                                    <li>Determine relevant information</li>
+                                    <li>Recognize unknowns</li>
+                                </ul>
+                            </li>
+                            <li><strong>Devising a Plan</strong>
+                                <ul>
+                                    <li>Choose a strategy (draw diagram, create table, etc.)</li>
+                                    <li>Break the problem into smaller parts</li>
+                                </ul>
+                            </li>
+                            <li><strong>Carrying Out the Plan</strong>
+                                <ul>
+                                    <li>Execute the strategy step by step</li>
+                                    <li>Show all work clearly</li>
+                                </ul>
+                            </li>
+                            <li><strong>Reviewing/Extending the Solution</strong>
+                                <ul>
+                                    <li>Check the result for accuracy</li>
+                                    <li>Consider extensions or related problems</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-tools"></i> Problem-Solving Techniques</h2>
+                        
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <th>Technique</th>
+                                    <th>Description</th>
+                                    <th>When to Use</th>
+                                </tr>
+                                <tr>
+                                    <td>Guess and Check</td>
+                                    <td>Make an initial guess and adjust until correct</td>
+                                    <td>When the solution isn't obvious</td>
+                                </tr>
+                                <tr>
+                                    <td>Drawing Diagrams</td>
+                                    <td>Visualize the problem to understand relationships</td>
+                                    <td>Spatial or geometric problems</td>
+                                </tr>
+                                <tr>
+                                    <td>Working Backwards</td>
+                                    <td>Start from the result and reverse the steps</td>
+                                    <td>When the end result is known</td>
+                                </tr>
+                                <tr>
+                                    <td>Creating Tables</td>
+                                    <td>Organize information to identify patterns</td>
+                                    <td>Pattern recognition problems</td>
+                                </tr>
+                                <tr>
+                                    <td>Using Formulas</td>
+                                    <td>Apply relevant mathematical formulas</td>
+                                    <td>When standard formulas apply</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-globe"></i> Real-World Applications</h2>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Example Problems
+                            </div>
+                            <p><strong>Budgeting:</strong> Vacation budget = $500, daily cost = $120 → Days = 500 ÷ 120 ≈ 4 days</p>
+                            <p><strong>Construction:</strong> Garden dimensions 20ft × 10ft → Perimeter = 2(20+10) = 60ft fencing</p>
+                            <p><strong>Shopping:</strong> Shirt costs $40, 25% off → Savings = 0.25 × 40 = $10</p>
+                            <p><strong>Travel:</strong> Trip = 450 miles, speed = 60 mph → Time = 450 ÷ 60 = 7.5 hours</p>
+                            <p><strong>Cooking:</strong> Recipe calls for 2 cups flour for 12 cookies → For 36 cookies → 3 × 2 = 6 cups flour</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h2><i class="fas fa-check-circle"></i> Complete Example</h2>
+                        
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Problem: Shamsa's Party Favors
+                            </div>
+                            <p><strong>Problem:</strong> Shamsa has a budget of $150 and wants to buy party favors at $5 each.</p>
+                            
+                            <p><strong>Step 1: Understand</strong> → Maximum number of favors</p>
+                            <p><strong>Step 2: Plan</strong> → Divide budget by cost per favor</p>
+                            <p><strong>Step 3: Carry Out</strong> → 150 ÷ 5 = 30 favors</p>
+                            <p><strong>Step 4: Review/Extend</strong> → Check if bulk discounts allow more favors or savings</p>
+                            
+                            <p><strong>Answer:</strong> Shamsa can buy 30 party favors.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">
+                            <i class="fas fa-lightbulb"></i> Final Advice
+                        </div>
+                        <p>Always verify your solution makes sense in context. If buying 30 party favors seems too few or too many for a party, reconsider the problem setup.</p>
+                    </div>
+                `
+            }
+        ];
+
+        // Exercises data
+        const exercisesData = [
+            {
+                chapter: "Chapter 1",
+                questions: [
+                    "Identify the smallest natural number.",
+                    "Write the next five whole numbers after 17.",
+                    "List all integers between -3 and 3.",
+                    "Express the fraction 3/4 as a rational number.",
+                    "Is the square root of 2 rational or irrational?"
+                ],
+                answers: [
+                    "1",
+                    "18, 19, 20, 21, 22",
+                    "-2, -1, 0, 1, 2",
+                    "3/4 is already a rational number",
+                    "Irrational"
+                ]
+            },
+            {
+                chapter: "Chapter 2",
+                questions: [
+                    "Simplify: 15/35",
+                    "Find a common denominator for 1/4 and 5/6",
+                    "Calculate: 2/3 + 4/5",
+                    "Multiply: 7/8 × 1/2",
+                    "Convert: 3 1/2 to an improper fraction"
+                ],
+                answers: [
+                    "3/7",
+                    "12",
+                    "22/15 or 1 7/15",
+                    "7/16",
+                    "7/2"
+                ]
+            },
+            {
+                chapter: "Chapter 3",
+                questions: [
+                    "Write the ratio of 8 to 12 in simplest form",
+                    "Are 3/4 and 9/12 equivalent?",
+                    "Find x in the proportion: x/3 = 12/4",
+                    "If y varies directly with x, and y = 10 when x = 2, find y when x = 5",
+                    "If y varies inversely with x, and y = 8 when x = 4, find y when x = 2"
+                ],
+                answers: [
+                    "2:3",
+                    "Yes",
+                    "x = 9",
+                    "y = 25",
+                    "y = 16"
+                ]
+            },
+            {
+                chapter: "Chapter 4",
+                questions: [
+                    "Convert 3/5 to a percentage",
+                    "Convert 40% to a decimal",
+                    "Find 25% of 200",
+                    "If a dress costs $70 after a 30% discount, find the original price",
+                    "A population of 50,000 increases by 5% per year. Find population after 1 year"
+                ],
+                answers: [
+                    "60%",
+                    "0.4",
+                    "50",
+                    "$100",
+                    "52,500"
+                ]
+            },
+            {
+                chapter: "Chapter 5",
+                questions: [
+                    "If x = 7, find 2x + 3",
+                    "Simplify: 4x - 2x + x",
+                    "Solve: x/4 = 3",
+                    "Solve: 3x - 4 = 11",
+                    "Solve: 2(x + 3) + 4x = 24"
+                ],
+                answers: [
+                    "17",
+                    "3x",
+                    "x = 12",
+                    "x = 5",
+                    "x = 3"
+                ]
+            },
+            {
+                chapter: "Chapter 6",
+                questions: [
+                    "Convert 50 cm to inches (1 inch = 2.54 cm)",
+                    "Perimeter of rectangle with length 6 units, width 4 units",
+                    "Area of triangle: base 5, height 3",
+                    "Volume of cube with edge 3 units",
+                    "Circumference of circle with radius 4 units"
+                ],
+                answers: [
+                    "19.69 inches",
+                    "20 units",
+                    "7.5 square units",
+                    "27 cubic units",
+                    "8π units (approx. 25.13 units)"
+                ]
+            },
+            {
+                chapter: "Chapter 7",
+                questions: [
+                    "Mean of five numbers is 10. Find total sum",
+                    "Median of 2, 7, 9, 12, 13",
+                    "Mode of 3, 4, 4, 5, 6, 6, 6, 7",
+                    "Range of 5, 8, 12, 15, 22",
+                    "Probability of rolling >4 on a 6-sided die"
+                ],
+                answers: [
+                    "50",
+                    "9",
+                    "6",
+                    "17",
+                    "1/3"
+                ]
+            },
+            {
+                chapter: "Chapter 8",
+                questions: [
+                    "Recipe: 3 cups flour for 4 cups sugar. How much sugar for 6 cups flour?",
+                    "Art sold for $120, 20% profit. Find cost price",
+                    "Rectangular garden: length 20m, width = half length. Area?",
+                    "3 pencils cost 45 cents. Cost of 10 pencils?",
+                    "Rope 30m, cut into 2.5m pieces. How many pieces?"
+                ],
+                answers: [
+                    "8 cups sugar",
+                    "$100",
+                    "200 square meters",
+                    "$1.50",
+                    "12 pieces"
+                ]
+            }
+        ];
+
+        // Current state
+        let currentChapterId = "introduction";
+        let currentTopic = "Introduction";
+        let exercisesExpanded = false;
+        let userProgress = JSON.parse(localStorage.getItem('preAlgebraProgress')) || {
+            completedChapters: ['introduction', 'chapter1', 'chapter2', 'chapter3'],
+            completedExercises: []
+        };
+
+        // DOM Elements
+        const chaptersList = document.getElementById('chaptersList');
+        const contentArea = document.getElementById('contentArea');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinksContainer = document.getElementById('navLinks');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const completedChapters = document.getElementById('completedChapters');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+            renderChaptersList();
+            renderContent('introduction', 'Introduction');
+            setupEventListeners();
+        });
+
+        // Update progress display
+        function updateProgress() {
+            const totalChapters = chaptersData.length;
+            const completedCount = userProgress.completedChapters.length;
+            const percent = Math.round((completedCount / totalChapters) * 100);
+
+            progressBar.style.width = `${percent}%`;
+            progressPercent.textContent = `${percent}%`;
+            completedChapters.textContent = `${completedCount}/${totalChapters} Chapters`;
+        }
+
+        // Mark chapter as completed
+        function markChapterCompleted(chapterId) {
+            if (!userProgress.completedChapters.includes(chapterId)) {
+                userProgress.completedChapters.push(chapterId);
+                localStorage.setItem('preAlgebraProgress', JSON.stringify(userProgress));
+                updateProgress();
+
+                // Update the chapter in data
+                const chapterIndex = chaptersData.findIndex(c => c.id === chapterId);
+                if (chapterIndex !== -1) {
+                    chaptersData[chapterIndex].completed = true;
+                }
+
+                // Re-render chapters list to show completion
+                renderChaptersList();
+            }
+        }
+
+        // Render chapters list in sidebar
+        function renderChaptersList() {
+            chaptersList.innerHTML = '';
+
+            chaptersData.forEach(chapter => {
+                const isCompleted = userProgress.completedChapters.includes(chapter.id);
+                const chapterItem = document.createElement('li');
+                chapterItem.className = 'chapter-item';
+                chapterItem.innerHTML = `
+                    <div class="chapter-title ${chapter.id === currentChapterId ? 'active' : ''} ${isCompleted ? 'completed' : ''}" data-chapter="${chapter.id}">
+                        <span>
+                            ${chapter.title}
+                            ${isCompleted ? ' <i class="fas fa-check-circle" style="color: var(--success); margin-left: 5px;"></i>' : ''}
+                        </span>
+                        <i class="fas fa-chevron-${chapter.id === currentChapterId ? 'up' : 'down'}"></i>
+                    </div>
+                    <div class="chapter-topics ${chapter.id === currentChapterId ? 'expanded' : ''}">
+                        ${chapter.topics.map(topic => `
+                            <div class="topic-item ${topic === currentTopic ? 'active' : ''}" data-chapter="${chapter.id}" data-topic="${topic}">
+                                ${topic}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                chaptersList.appendChild(chapterItem);
+            });
+        }
+
+        // Render content based on chapter and topic
+        function renderContent(chapterId, topic) {
+            currentChapterId = chapterId;
+            currentTopic = topic;
+
+            const chapter = chaptersData.find(c => c.id === chapterId);
+
+            if (!chapter) return;
+
+            // Mark chapter as viewed (completed) when user visits it
+            if (chapterId !== 'introduction') {
+                markChapterCompleted(chapterId);
+            }
+
+            // Update active states in sidebar
+            updateSidebarActiveStates();
+
+            // Render content
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h1>${topic}</h1>
+                    <p>${chapter.title}</p>
+                    ${chapter.completed ? '<div style="display: inline-block; background-color: var(--success); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.9rem;"><i class="fas fa-check"></i> Completed</div>' : ''}
+                </div>
+                <div class="chapter-content">
+                    ${chapter.content}
+                </div>
+                <div class="exercises-section">
+                    <div class="exercises-toggle" id="exercisesToggle">
+                        <h2><i class="fas fa-dumbbell"></i> Practice Exercises</h2>
+                        <i class="fas fa-chevron-${exercisesExpanded ? 'up' : 'down'}"></i>
+                    </div>
+                    <div class="exercises-container ${exercisesExpanded ? 'expanded' : ''}" id="exercisesContainer">
+                        <!-- Exercises will be dynamically added here -->
+                    </div>
+                </div>
+            `;
+
+            // Render exercises for this chapter
+            renderExercises(chapterId);
+
+            // Set up exercise toggle
+            const exercisesToggle = document.getElementById('exercisesToggle');
+            const exercisesContainer = document.getElementById('exercisesContainer');
+
+            exercisesToggle.addEventListener('click', () => {
+                exercisesExpanded = !exercisesExpanded;
+                exercisesContainer.classList.toggle('expanded');
+                exercisesToggle.querySelector('i').className = `fas fa-chevron-${exercisesExpanded ? 'up' : 'down'}`;
+            });
+
+            // Add animation to content
+            const contentHeader = document.querySelector('.content-header');
+            const chapterContent = document.querySelector('.chapter-content');
+
+            contentHeader.style.animation = 'fadeIn 0.8s ease';
+            chapterContent.style.animation = 'slideUp 0.6s ease';
+        }
+
+        // Render exercises for a chapter
+        function renderExercises(chapterId) {
+            const exercisesContainer = document.getElementById('exercisesContainer');
+
+            // Find exercises for this chapter
+            let chapterIndex;
+
+            if (chapterId === 'chapter1') chapterIndex = 0;
+            else if (chapterId === 'chapter2') chapterIndex = 1;
+            else if (chapterId === 'chapter3') chapterIndex = 2;
+            else if (chapterId === 'chapter4') chapterIndex = 3;
+            else if (chapterId === 'chapter5') chapterIndex = 4;
+            else if (chapterId === 'chapter6') chapterIndex = 5;
+            else if (chapterId === 'chapter7') chapterIndex = 6;
+            else if (chapterId === 'chapter8') chapterIndex = 7;
+            else chapterIndex = 0; // Default to chapter 1
+
+            const chapterExercises = exercisesData[chapterIndex];
+
+            if (!chapterExercises) {
+                exercisesContainer.innerHTML = '<p>No exercises available for this chapter yet.</p>';
+                return;
+            }
+
+            exercisesContainer.innerHTML = `
+                <h3 style="margin-bottom: 1rem;">${chapterExercises.chapter} Exercises</h3>
+                <p style="margin-bottom: 1rem;">Test your understanding with these practice problems. Try to solve them before checking the answers!</p>
+                ${chapterExercises.questions.map((question, index) => `
+                    <div class="exercise-item">
+                        <div class="exercise-question">
+                            <strong>${index + 1}.</strong> ${question}
+                        </div>
+                        <button class="show-answer-btn" data-index="${index}">
+                            Show Answer
+                        </button>
+                        <div class="exercise-answer" id="answer-${index}">
+                            <strong>Answer:</strong> ${chapterExercises.answers[index]}
+                        </div>
+                    </div>
+                `).join('')}
+                <div style="margin-top: 1.5rem; padding: 1rem; background-color: rgba(64, 192, 87, 0.1); border-radius: 6px; border-left: 4px solid var(--success);">
+                    <strong><i class="fas fa-trophy"></i> Challenge:</strong> After completing these exercises, try creating your own similar problems to further reinforce your understanding!
+                </div>
+            `;
+
+            // Add event listeners to show answer buttons
+            document.querySelectorAll('.show-answer-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const index = this.getAttribute('data-index');
+                    const answerDiv = document.getElementById(`answer-${index}`);
+
+                    if (answerDiv.style.display === 'block') {
+                        answerDiv.style.display = 'none';
+                        this.textContent = 'Show Answer';
+                    } else {
+                        answerDiv.style.display = 'block';
+                        this.textContent = 'Hide Answer';
+
+                        // Add animation to the answer
+                        answerDiv.style.animation = 'fadeIn 0.5s ease';
+
+                        // Mark exercise as completed in user progress
+                        const exerciseKey = `${chapterId}-exercise-${index}`;
+                        if (!userProgress.completedExercises.includes(exerciseKey)) {
+                            userProgress.completedExercises.push(exerciseKey);
+                            localStorage.setItem('preAlgebraProgress', JSON.stringify(userProgress));
+                        }
+                    }
+                });
+            });
+        }
+
+        // Update active states in sidebar
+        function updateSidebarActiveStates() {
+            // Update chapter titles
+            document.querySelectorAll('.chapter-title').forEach(title => {
+                if (title.getAttribute('data-chapter') === currentChapterId) {
+                    title.classList.add('active');
+                    // Expand the topics for this chapter
+                    title.nextElementSibling.classList.add('expanded');
+                    title.querySelector('i').className = 'fas fa-chevron-up';
+                } else {
+                    title.classList.remove('active');
+                    title.nextElementSibling.classList.remove('expanded');
+                    title.querySelector('i').className = 'fas fa-chevron-down';
+                }
+            });
+
+            // Update topic items
+            document.querySelectorAll('.topic-item').forEach(topic => {
+                if (topic.getAttribute('data-topic') === currentTopic &&
+                    topic.getAttribute('data-chapter') === currentChapterId) {
+                    topic.classList.add('active');
+                } else {
+                    topic.classList.remove('active');
+                }
+            });
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Chapter title clicks (expand/collapse topics)
+            document.addEventListener('click', function (e) {
+                if (e.target.closest('.chapter-title')) {
+                    const chapterTitle = e.target.closest('.chapter-title');
+                    const chapterId = chapterTitle.getAttribute('data-chapter');
+                    const topicsDiv = chapterTitle.nextElementSibling;
+
+                    // Toggle expansion
+                    topicsDiv.classList.toggle('expanded');
+
+                    // Update chevron icon
+                    const icon = chapterTitle.querySelector('i');
+                    icon.className = topicsDiv.classList.contains('expanded')
+                        ? 'fas fa-chevron-up'
+                        : 'fas fa-chevron-down';
+                }
+
+                // Topic item clicks
+                if (e.target.closest('.topic-item')) {
+                    const topicItem = e.target.closest('.topic-item');
+                    const chapterId = topicItem.getAttribute('data-chapter');
+                    const topic = topicItem.getAttribute('data-topic');
+
+                    renderContent(chapterId, topic);
+                }
+            });
+
+            // Navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+
+                    // Update active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Handle different pages
+                    if (page === 'home' || page === 'chapters') {
+                        renderContent('introduction', 'Introduction');
+                    } else if (page === 'exercises') {
+                        renderContent('chapter1', 'Numbers and Operations in Algebra');
+                        // Expand exercises
+                        exercisesExpanded = true;
+                        setTimeout(() => {
+                            const exercisesToggle = document.getElementById('exercisesToggle');
+                            const exercisesContainer = document.getElementById('exercisesContainer');
+                            if (exercisesToggle && exercisesContainer) {
+                                exercisesContainer.classList.add('expanded');
+                                exercisesToggle.querySelector('i').className = 'fas fa-chevron-up';
+                            }
+                        }, 100);
+                    } else if (page === 'about') {
+                        contentArea.innerHTML = `
+                            <div class="content-header">
+                                <h1>About This Platform</h1>
+                                <p>Learn more about Pre-Algebra Master</p>
+                            </div>
+                            <div class="chapter-content">
+                                <div class="content-section">
+                                    <h2><i class="fas fa-info-circle"></i> About Pre-Algebra Master</h2>
+                                    <p>Pre-Algebra Master is an interactive learning platform designed to help students master the fundamentals of pre-algebra.</p>
+                                    <p>Our mission is to make pre-algebra accessible, engaging, and understandable for everyone.</p>
+                                    
+                                    <h3>Features</h3>
+                                    <ul>
+                                        <li>Clear, step-by-step explanations</li>
+                                        <li>Interactive examples and practice problems</li>
+                                        <li>Visual aids and diagrams</li>
+                                        <li>Progress tracking with local storage</li>
+                                        <li>Mobile-friendly responsive design</li>
+                                        <li>Beautiful black-and-white color scheme with stylish fonts</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h2><i class="fas fa-user-graduate"></i> For Students</h2>
+                                    <p>Whether you're just starting with pre-algebra or need to review the basics, this platform is designed for you.</p>
+                                    <p>Work at your own pace, practice with interactive exercises, and build a strong foundation for algebra and beyond.</p>
+                                    <p>Your progress is automatically saved in your browser, so you can pick up right where you left off.</p>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h2><i class="fas fa-palette"></i> Design Philosophy</h2>
+                                    <p>This platform features a clean, black-and-white color scheme with light accents, stylish fonts, and smooth animations to create an engaging learning experience.</p>
+                                    <p>The design emphasizes clarity, readability, and ease of navigation while providing visual feedback for interactions.</p>
+                                </div>
+                                
+                                <div class="content-section">
+                                    <h2><i class="fas fa-book"></i> Curriculum Coverage</h2>
+                                    <p>This course covers all essential pre-algebra topics across 8 comprehensive chapters:</p>
+                                    <ol>
+                                        <li>Understanding the Basics</li>
+                                        <li>Fractions and Decimals</li>
+                                        <li>Ratios and Proportions</li>
+                                        <li>Mastering Percentages</li>
+                                        <li>Variables and Expressions</li>
+                                        <li>Measurement and Geometry</li>
+                                        <li>Data Analysis Basics</li>
+                                        <li>Problem Solving Strategies</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // Close mobile menu if open
+                    navLinksContainer.classList.remove('active');
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinksContainer.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('nav') && navLinksContainer.classList.contains('active')) {
+                    navLinksContainer.classList.remove('active');
+                }
+            });
+
+            // Reset progress button (hidden but accessible via console)
+            window.resetProgress = function () {
+                if (confirm("Are you sure you want to reset all progress? This cannot be undone.")) {
+                    userProgress = {
+                        completedChapters: ['introduction'],
+                        completedExercises: []
+                    };
+                    localStorage.setItem('preAlgebraProgress', JSON.stringify(userProgress));
+                    updateProgress();
+                    renderChaptersList();
+                    renderContent('introduction', 'Introduction');
+                    alert("Progress has been reset. You can start from the beginning.");
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>

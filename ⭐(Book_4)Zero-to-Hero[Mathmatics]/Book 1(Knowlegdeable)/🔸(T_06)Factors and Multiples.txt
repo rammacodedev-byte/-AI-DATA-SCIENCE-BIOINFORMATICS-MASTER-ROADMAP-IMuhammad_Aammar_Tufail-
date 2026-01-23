@@ -1,0 +1,153 @@
+=========================================================
+Zero to Hero [Mathematics]
+Chapter 1: Topic 1.6 – Factors and Multiples
+=========================================================
+
+Definition 📝
+-------------
+Factors:
+A factor of a number is any number that divides it exactly,
+leaving NO remainder.
+
+Multiples:
+A multiple of a number is obtained by multiplying that number
+by any integer.
+
+-----------------------------------
+Basic Examples
+-----------------------------------
+
+Number: 12
+
+Factors of 12:
+1, 2, 3, 4, 6, 12
+
+Multiples of 12:
+12, 24, 36, 48, 60, 72, 84, 96, ...
+
+-----------------------------------
+How to Find Factors (Step Method)
+-----------------------------------
+To find factors of a number N:
+
+Step 1: Start from 1  
+Step 2: Divide N by increasing numbers  
+Step 3: If remainder = 0 → it's a factor  
+
+Example: Factors of 20  
+20 ÷ 1 = 20 ✔  
+20 ÷ 2 = 10 ✔  
+20 ÷ 3 = 6.66 ✖  
+20 ÷ 4 = 5 ✔  
+
+So factors of 20:
+1, 2, 4, 5, 10, 20
+
+-----------------------------------
+How to Find Multiples
+-----------------------------------
+Multiply the number by 1, 2, 3, 4...
+
+Example: Multiples of 7  
+7 × 1 = 7  
+7 × 2 = 14  
+7 × 3 = 21  
+7 × 4 = 28  
+7 × 5 = 35  
+
+-----------------------------------
+Special Types of Numbers
+-----------------------------------
+
+Prime Number:
+Has exactly TWO factors (1 and itself)
+Example: 2, 3, 5, 7, 11
+
+Composite Number:
+Has MORE than two factors
+Example: 4, 6, 8, 12, 18
+
+Perfect Square:
+A number that has an ODD number of factors
+Example:
+16 → factors: 1, 2, 4, 8, 16
+
+-----------------------------------
+Greatest Common Factor (GCF)
+-----------------------------------
+Largest factor shared by two numbers
+
+Example:
+Factors of 18: 1, 2, 3, 6, 9, 18  
+Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24  
+
+GCF = 6
+
+-----------------------------------
+Least Common Multiple (LCM)
+-----------------------------------
+Smallest number that appears in both multiple lists
+
+Example:
+Multiples of 6: 6, 12, 18, 24, 30  
+Multiples of 8: 8, 16, 24, 32  
+
+LCM = 24
+
+-----------------------------------
+Real Life Applications
+-----------------------------------
+Factors and multiples are used in:
+
+- Scheduling tasks
+- Time tables
+- Cryptography
+- Data chunking
+- Memory allocation
+- Hashing algorithms
+- Load balancing
+- Pattern detection
+
+-----------------------------------
+Data Science Connection
+-----------------------------------
+In Data Science:
+- Factors → help in data partitioning
+- Multiples → help in batch processing
+- GCD/LCM → optimize computations
+- Prime factors → used in encryption
+- Modulo → used in hashing & indexing
+
+-----------------------------------
+Golden Tips ⭐
+-----------------------------------
+Every number has at least:
+2 factors → (1 and itself)
+
+Every number has:
+Infinite multiples
+
+Prime numbers:
+Have minimum factors
+
+Perfect squares:
+Have odd number of factors
+
+-----------------------------------
+Summary
+-----------------------------------
+Factors → divide  
+Multiples → multiply  
+
+Understanding factors and multiples builds:
+- Logical thinking
+- Pattern recognition
+- Algorithm efficiency
+- Strong math foundation
+
+-----------------------------------
+Golden Rule
+-----------------------------------
+"If you master factors and multiples,
+you master the building blocks of numbers."
+=========================================================

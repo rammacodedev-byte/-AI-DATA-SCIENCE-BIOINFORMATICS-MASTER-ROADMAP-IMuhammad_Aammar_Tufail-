@@ -1,0 +1,67 @@
+Chapter 4: Mastering the Art of Percentages in Algebra
+
+1. Understanding Percentages
+Percentages are a way to express numbers as a fraction of 100. The symbol "%" is used to denote "per hundred."
+
+💡 Tip: Think of percentages as “parts of 100.” This helps visualize problems quickly.
+
+2. Converting Fractions and Decimals to Percentages
+To convert a fraction or a decimal to a percentage, multiply by 100 and add the percent symbol (%).
+
+Examples:
+- Convert 0.75 to a percentage: 0.75 × 100 = 75%
+- Convert 3/4 to a percentage:
+  3 ÷ 4 = 0.75 → 0.75 × 100 = 75%
+
+💡 Suggestion: Emphasize the two-step process for fractions: fraction → decimal → percentage. Use visuals like pie charts to make this intuitive.
+
+3. Converting Percentages to Fractions and Decimals
+- To convert a percentage to a decimal: divide by 100.
+- To convert a percentage to a fraction: write the percentage over 100 and simplify.
+
+Examples:
+- Convert 50% to a decimal: 50 ÷ 100 = 0.5
+- Convert 50% to a fraction: 50/100 = 1/2
+
+💡 Idea: Include common percentages (25%, 50%, 75%, 10%) as quick-reference examples for learners.
+
+4. Finding Percentages of Numbers
+To find a percentage of a number, convert the percentage to a decimal and multiply by the number.
+
+Example:
+Find 20% of 50 → 20% = 0.20 → 0.20 × 50 = 10
+
+💡 Suggestion: Teach the shortcut formula:  
+Percentage of a number = (Percentage ÷ 100) × Number
+
+5. Percentage Increase and Decrease
+Percentage increase or decrease measures how much a number has risen or fallen in terms of percentage.
+
+- Percentage Increase:
+  Example: A shirt costs $50 and the price rises to $65.  
+  Increase = 65 - 50 = 15  
+  Percentage increase = (15 ÷ 50) × 100 = 30%
+
+- Percentage Decrease:
+  Example: A product drops from $80 to $60.  
+  Decrease = 80 - 60 = 20  
+  Percentage decrease = (20 ÷ 80) × 100 = 25%
+
+💡 Idea: Include real-life examples like discounts, tax, or interest rates — it makes percentages more relatable.
+
+6. Additional Suggestions for Chapter 4:
+- Add a **summary table** for quick reference:
+
+| Operation                   | Formula                        | Example             |
+|------------------------------|--------------------------------|-------------------|
+| Convert decimal to %         | Decimal × 100                  | 0.75 × 100 = 75%  |
+| Convert fraction to %        | (Numerator ÷ Denominator) × 100| 3/4 → 0.75 × 100 = 75% |
+| Convert % to decimal         | % ÷ 100                        | 50% ÷ 100 = 0.5   |
+| Convert % to fraction        | % / 100                        | 50% = 50/100 = 1/2|
+| Percentage of a number       | (Percentage ÷ 100) × Number    | 20% of 50 = 10    |
+| Percentage increase/decrease | (Change ÷ Original) × 100      | $50 → $65 → 30% increase |
+
+- Include **visual aids** like bar diagrams, pie charts, and number lines to reinforce concepts.  
+- Provide **practice problems** with increasing difficulty, including word problems, to strengthen understanding.  
+
+💡 Optional Extension: Introduce **successive percentage changes** and **percent error** for higher-level pre-algebra learners.

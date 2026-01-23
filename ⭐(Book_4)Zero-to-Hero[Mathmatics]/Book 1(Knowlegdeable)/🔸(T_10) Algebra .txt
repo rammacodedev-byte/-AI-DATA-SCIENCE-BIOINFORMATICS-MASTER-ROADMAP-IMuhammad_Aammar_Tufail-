@@ -1,0 +1,288 @@
+=========================================================
+Zero to Hero [Mathematics]
+Chapter 1: Topic 1.10 – Algebra
+=========================================================
+
+Definition 📝
+-------------
+Algebra is the branch of mathematics that uses symbols
+(letters like x, y, z) to represent numbers and describe
+relationships between them.
+
+In simple words:
+"Algebra is the language of patterns and relationships."
+
+---------------------------------------------------------
+Core Building Blocks
+---------------------------------------------------------
+
+1. Arithmetic (Foundation)
+--------------------------
+Basic operations:
++  Addition  
+-  Subtraction  
+*  Multiplication  
+/  Division  
+%  Modulus (remainder)
+
+Example:
+15 % 4 = 3
+
+---------------------------------------------------------
+2. Variables
+---------------------------------------------------------
+Symbols representing unknown values.
+
+Examples:
+x, y, z, a, b
+
+x = 5  
+y = x + 3 → y = 8
+
+---------------------------------------------------------
+3. Expressions
+---------------------------------------------------------
+Combination of numbers, variables, and operators.
+
+Examples:
+2x + 3  
+5y - 7  
+3a² + 4b
+
+---------------------------------------------------------
+4. Equations
+---------------------------------------------------------
+Statements showing equality.
+
+Types:
+Linear:        x + 2 = 5  
+Quadratic:     x² + 3x + 2 = 0  
+Polynomial:    2x³ - x² + 5 = 0  
+
+Goal:
+Find the value of unknowns.
+
+---------------------------------------------------------
+5. Inequalities
+---------------------------------------------------------
+Compare values.
+
+Symbols:
+<   less than  
+>   greater than  
+≤   less than or equal  
+≥   greater than or equal  
+
+Example:
+2x + 3 > 7
+
+---------------------------------------------------------
+6. Functions
+---------------------------------------------------------
+A rule that maps input → output.
+
+Notation:
+f(x)
+
+Example:
+f(x) = 2x + 1  
+f(3) = 7
+
+---------------------------------------------------------
+7. Matrices
+---------------------------------------------------------
+Rectangular array of numbers.
+
+Examples:
+2×2 matrix:
+[1  2]  
+[3  4]
+
+Used in:
+ML, graphics, optimization.
+
+---------------------------------------------------------
+8. Vectors
+---------------------------------------------------------
+Ordered list of numbers.
+
+Examples:
+[1, 2, 3]  
+(3, -1)
+
+Used for:
+Direction, data points, features.
+
+---------------------------------------------------------
+9. Calculus (Bridge to Advanced Algebra)
+---------------------------------------------------------
+Derivatives → rate of change  
+Integrals → accumulation  
+
+Example:
+d/dx (x²) = 2x
+
+---------------------------------------------------------
+10. Linear Algebra (Most Important for Data Science)
+---------------------------------------------------------
+Core topics:
+- Vector spaces  
+- Matrices  
+- Eigenvalues  
+- Eigenvectors  
+- Dot product  
+- Matrix multiplication  
+
+Used in:
+PCA, regression, neural networks.
+
+---------------------------------------------------------
+11. Complex Numbers
+---------------------------------------------------------
+Form:
+a + bi
+
+Where:
+i = √(-1)
+
+Example:
+3 + 2i
+
+Used in:
+Signals, quantum computing.
+
+---------------------------------------------------------
+12. Trigonometry
+---------------------------------------------------------
+Study of angles and triangles.
+
+Functions:
+sin, cos, tan
+
+Used in:
+Waves, graphics, physics.
+
+---------------------------------------------------------
+13. Logarithms
+---------------------------------------------------------
+Inverse of exponent.
+
+Examples:
+log10(100) = 2  
+ln(e) = 1  
+
+Used in:
+Growth models, ML loss functions.
+
+---------------------------------------------------------
+14. Exponents
+---------------------------------------------------------
+Repeated multiplication.
+
+Examples:
+2³ = 8  
+e^x (natural growth)
+
+---------------------------------------------------------
+15. Statistics & Probability
+---------------------------------------------------------
+Mean, median, mode  
+P(A), P(B), P(A|B)
+
+Used in:
+Predictions, inference, AI.
+
+=========================================================
+Levels of Algebra
+=========================================================
+
+Elementary Algebra
+------------------
+Basic operations  
+Simple equations  
+Word problems  
+
+Intermediate Algebra
+--------------------
+Quadratic equations  
+Polynomials  
+Functions  
+
+Linear Algebra
+--------------
+Matrices  
+Vectors  
+Eigen systems  
+
+Abstract / Modern Algebra
+-------------------------
+Groups  
+Rings  
+Fields  
+
+Boolean Algebra
+---------------
+True / False  
+Logic gates  
+Digital circuits  
+
+Relational Algebra
+------------------
+SQL  
+Databases  
+Joins  
+
+Computational Algebra
+---------------------
+CAS systems  
+Symbolic computation  
+Numerical methods  
+
+Universal Algebra
+-----------------
+General algebraic structures  
+
+Homological Algebra
+-------------------
+Advanced topology & category theory  
+
+=========================================================
+Algebra in Data Science & AI
+=========================================================
+
+Linear regression  
+Neural networks  
+Feature engineering  
+Optimization algorithms  
+Gradient descent  
+Loss functions  
+Dimensionality reduction  
+Recommendation systems  
+
+=========================================================
+Golden Rules ⭐
+=========================================================
+
+1. Algebra turns words into equations.
+2. Algebra reveals hidden patterns.
+3. Algebra is the engine behind AI.
+4. No algebra → No machine learning.
+
+=========================================================
+Mental Model 🧠
+=========================================================
+Arithmetic → Numbers  
+Algebra → Relationships  
+Linear Algebra → Systems  
+Abstract Algebra → Structures  
+
+=========================================================
+Summary ⭐
+=========================================================
+Algebra is not just solving x.
+Algebra is how machines learn,
+how data speaks,
+and how reality becomes predictable.
+
+"Algebra is the grammar of the universe."
+=========================================================

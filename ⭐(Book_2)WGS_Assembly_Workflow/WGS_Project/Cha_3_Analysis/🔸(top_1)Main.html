@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genome Assembly Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #2c3e50;
+        }
+
+        p {
+            margin: 5px 0;
+        }
+
+        a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight {
+            background-color: #ffff99;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .code {
+            background-color: #ecf0f1;
+            padding: 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .section {
+            background-color: #ffffff;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-left: 5px solid #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Genome Assembly Guide</h1>
+
+    <div class="section">
+        <h2>Goal:</h2>
+        <p>How to get the <span class="highlight">best possible genome assembly</span>?</p>
+        <p>Main Resource: <a href="https://github.com/rrwick" target="_blank">GitHub - rrwick</a></p>
+    </div>
+
+    <div class="section">
+        <h2>Challenges</h2>
+        <p>Key problem: <span class="highlight">Repeats in DNA</span></p>
+        <ul>
+            <li>Tandem repeats</li>
+            <li>Interspersed repeats</li>
+            <li>High/low GC regions</li>
+        </ul>
+        <p>Example genome size: <span class="highlight">3.5 Mb</span></p>
+    </div>
+
+    <div class="section">
+        <h2>Limitations of Short Reads</h2>
+        <p>Short reads struggle because DNA contains <span class="highlight">repeated sequences</span>. If repeats are
+            longer than reads or insert size, assemblers cannot resolve them, producing <span
+                class="highlight">fragmented assemblies</span>.</p>
+    </div>
+
+    <div class="section">
+        <h2>k-mers</h2>
+        <p>Definition: A <span class="highlight">k-mer</span> is a substring of length k from a DNA sequence.</p>
+        <p>Reference: <a href="https://en.wikipedia.org/wiki/K-mer" target="_blank">Wikipedia: K-mer</a></p>
+        <div class="code">
+            GTAGAGCTGT k-mer breakdown:<br>
+            k=1: G, T, A, C<br>
+            k=2: GT, TA, AG, GA, AG, GC, CT, TG, GT<br>
+            k=3: GTA, TAG, AGA, GAG, AGC, GCT, CTG, TGT<br>
+            k=4: GTAG, TAGA, AGAG, GAGC, AGCT, GCTG, CTGT
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Contigs</h2>
+        <p>A <span class="highlight">contig</span> is a continuous DNA sequence assembled from overlapping reads.</p>
+        <p>Reference: <a href="https://en.wikipedia.org/wiki/Contig" target="_blank">Wikipedia: Contig</a></p>
+        <div class="code">
+            Example contigs:<br>
+            contig 1: ATCG<br>
+            contig 2: CGTA<br>
+            contig 3: TAGC
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>SPAdes Assembler</h2>
+        <p>Reference: <a href="https://github.com/ablab/spades" target="_blank">SPAdes GitHub</a></p>
+        <p>SPAdes supports <span class="highlight">Illumina</span>, <span class="highlight">IonTorrent</span>, and <span
+                class="highlight">hybrid assemblies</span> with long reads.</p>
+        <ul>
+            <li>Bacterial genomes</li>
+            <li>Single-cell and metagenomic data</li>
+            <li>Plasmid and virus discovery</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Unicycler (Illumina-only)</h2>
+        <p>Optimizes SPAdes assembly:</p>
+        <ul>
+            <li>Automatic <span class="highlight">k-mer selection</span></li>
+            <li>Filters low-depth regions</li>
+            <li>Resolves repeats in the graph</li>
+            <li>Trims contig overlaps</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Quality Control</h2>
+        <p>FastQC example:</p>
+        <div class="code">
+            Filename: good_sequence_short.txt<br>
+            Total Sequences: 250,000<br>
+            Total Bases: 10 Mb<br>
+            Sequence length: 40 bp<br>
+            GC content: 45%<br>
+            Poor quality reads: 0
+        </div>
+        <p>Reference: <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank">FastQC</a>
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Phred Quality Scores</h2>
+        <p>Q-score example: <span class="highlight">Q30 = 0.001 error probability</span>, <span class="highlight">Q40 =
+                0.0001 error probability</span></p>
+    </div>
+
+    <div class="section">
+        <h2>Tools</h2>
+        <ul>
+            <li>FastQC: <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank">link</a>
+            </li>
+            <li>MultiQC: <a href="https://multiqc.info/" target="_blank">link</a></li>
+            <li>fastp: <a href="https://github.com/OpenGene/fastp" target="_blank">link</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Read Trimming & Filtering (fastp)</h2>
+        <div class="code">
+            Single-end: fastp -i in.fq -o out.fq<br>
+            Paired-end: fastp -i in.R1.fq.gz -I in.R2.fq.gz -o out.R1.fq.gz -O out.R2.fq.gz<br>
+            Run QC: fastqc out.R1.fq.gz<br>
+            MultiQC: multiqc .
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Typical Workflow</h2>
+        <ol>
+            <li>Trim + filter reads (fastp)</li>
+            <li>Quality check (FastQC + MultiQC)</li>
+            <li>Assemble genome (SPAdes / Unicycler)</li>
+            <li>Visualize graph (Bandage)</li>
+            <li>Evaluate assembly (QUAST)</li>
+            <li>Detect AMR genes, plasmids, phages</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>Quality Filtering Parameters</h2>
+        <ul>
+            <li>-q : minimum base quality (default Q15)</li>
+            <li>-u : max percent unqualified bases (default 40%)</li>
+            <li>-n : max number of N bases</li>
+            <li>-e : average quality cutoff</li>
+        </ul>
+        <div class="code">
+            Example: fastp -i in.fq -o out.fq -q 20 -u 30 -e 25
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Core Idea</h2>
+        <p>Short reads → high accuracy but poor repeat resolution.</p>
+        <p>Long reads → lower accuracy but excellent repeat resolution.</p>
+        <p><span class="highlight">Hybrid assembly</span> = Illumina + Nanopore/PacBio → best results.</p>
+        <ul>
+            <li>Fewer contigs</li>
+            <li>Circular chromosomes</li>
+            <li>Complete plasmids</li>
+            <li>Better AMR detection</li>
+        </ul>
+    </div>
+
+</body>
+
+</html>

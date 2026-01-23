@@ -1,0 +1,78 @@
+=========================================
+Zero to Hero [Mathematics]
+Chapter 1: Topic 1.3 – Number Theory
+=========================================
+
+Number Theory 🌐
+----------------
+Definition 📝
+-------------
+Number Theory is the branch of mathematics that studies the properties and relationships of numbers, particularly integers. 
+It is a fundamental branch of mathematics with applications in cryptography, computer science, physics, and data analysis.
+
+Core Concepts
+-------------
+1. Whole Numbers       : {0, 1, 2, 3, 4, ...}
+2. Natural Numbers     : {1, 2, 3, 4, ...}
+3. Integers            : {..., -3, -2, -1, 0, 1, 2, 3, ...}
+4. Rational Numbers    : Numbers expressible as a fraction a/b, where b ≠ 0.
+5. Irrational Numbers  : Numbers that cannot be expressed as fractions (e.g., √2, π).
+
+Types of Numbers
+----------------
+- Odd Numbers          : Numbers not divisible by 2 → 1, 3, 5, 7, 9, ...
+- Even Numbers         : Numbers divisible by 2 → 2, 4, 6, 8, 10, ...
+- Square Numbers       : Numbers raised to power 2 → 1, 4, 9, 16, 25, ...
+- Cube Numbers         : Numbers raised to power 3 → 1, 8, 27, 64, 125, ...
+- Prime Numbers        : Numbers greater than 1 divisible only by 1 and itself → 2, 3, 5, 7, 11, 13, 17, ...
+- Composite Numbers    : Numbers greater than 1 not prime → 4, 6, 8, 9, 10, 12, ...
+
+Special Forms (Modulo Patterns)
+-------------------------------
+- 1 (mod 4) = 4n + 1 → 5, 9, 13, 17, ...
+- 3 (mod 4) = 4n + 3 → 3, 7, 11, 15, ...
+- 5 (mod 4) = 4n + 5 → 1, 5, 9, 13, ... (pattern-based number sequences)
+
+------------------------------------
+Special Number Sequences
+------------------------
+1. Triangular Numbers : Sum of first n natural numbers → n(n+1)/2 → 1, 3, 6, 10, 15, ...
+2. Perfect Numbers    : Sum of divisors = number → 6, 28, 496, 8128, ...
+3. Fibonacci Numbers  : Sum of previous two numbers → 1, 1, 2, 3, 5, 8, 13, 21, 34, ...
+
+💡 Practical Applications:
+- Patterns inside company data → reporting → data-driven decision making
+- Prime numbers → cryptography, cybersecurity
+- Fibonacci numbers → finance, nature, computer algorithms
+- Triangular numbers → combinatorics, arrangement problems
+
+------------------------------------
+Prime vs Composite
+-----------------
+- Prime Numbers      : {2, 3, 5, 7, 11, 13, 17, 19, ...}
+- Composite Numbers  : {4, 6, 8, 9, 10, 12, 14, 15, 16, ...}
+
+Examples:
+- 2, 3, 5, 7, 11 → Prime
+- 4, 6, 8, 9, 10 → Composite
+
+------------------------------------
+Additional Notes
+----------------
+- Sets of Numbers = Data → understanding patterns helps in analytics.
+- Triangular, Fibonacci, and Perfect numbers have **unique mathematical properties** used in programming and algorithm design.
+- Number theory is essential for **cryptography, hashing algorithms, prime checks**, and **data security**.
+
+📌 Summary
+-----------
+Number theory studies integers, their properties, and special sequences. 
+It is foundational for:
+1. Pure Mathematics → abstract theory
+2. Applied Mathematics → cryptography, computer science
+3. Data Science → pattern recognition, analytics, machine learning
+
+------------------------------------
+References:
+-------------
+Mathematical definitions: https://en.wikipedia.org/wiki/Mathematical_definition  
+Number theory (Bertrand Russell, other mathematicians) 🌐
