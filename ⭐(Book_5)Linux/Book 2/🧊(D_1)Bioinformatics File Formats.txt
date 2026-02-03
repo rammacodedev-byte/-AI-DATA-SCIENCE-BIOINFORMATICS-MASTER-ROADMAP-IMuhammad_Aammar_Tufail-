@@ -1,0 +1,256 @@
+╔══════════════════════════════════════════════════════════════════╗
+║        CHAPTER 1 : BIOINFORMATICS – FILE FORMATS & DATA          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+────────────────────────────────────────────────────────────────────
+1. WHAT IS BIOINFORMATICS?
+────────────────────────────────────────────────────────────────────
+Bioinformatics is a field that combines:
+• Biology
+• Computer Science
+• Mathematics
+• Statistics
+
+It is used to store, analyze, and understand biological data like:
+- DNA sequences
+- RNA sequences
+- Protein sequences
+- Genomes and genes
+
+Applications:
+- Disease research
+- Drug discovery
+- Personalized medicine
+- Evolution studies
+- Agriculture biotechnology
+
+────────────────────────────────────────────────────────────────────
+2. GENERAL FILE FORMATS
+────────────────────────────────────────────────────────────────────
+
+Office & Data Files:
+.xlsx   → Excel spreadsheet (tables, charts)
+.pptx   → PowerPoint (presentations)
+.docx   → Word document (reports)
+.csv    → Comma separated values (datasets)
+.tsv    → Tab separated values (big datasets)
+.txt    → Plain text file
+.html   → Web report page
+.log    → Program log file
+.err    → Error output file
+.out    → Final output file
+
+────────────────────────────────────────────────────────────────────
+3. SCRIPT FILES (AUTOMATION)
+────────────────────────────────────────────────────────────────────
+
+.sh     → Shell script
+.bash   → Bash script
+.py     → Python script
+.R      → R language script
+
+Used for:
+- Running bioinformatics pipelines
+- Automating analysis
+- Batch processing
+
+────────────────────────────────────────────────────────────────────
+4. CONDA & SYSTEM
+────────────────────────────────────────────────────────────────────
+
+Miniconda:
+- Lightweight Python + Conda
+- Used to install bioinformatics tools
+
+Supported systems:
+- Linux (Ubuntu, Debian)
+- Windows
+- macOS
+
+Architectures:
+- x86
+- x64
+- ARM
+
+────────────────────────────────────────────────────────────────────
+5. BIOLOGICAL SEQUENCE FORMATS
+────────────────────────────────────────────────────────────────────
+
+FASTA FORMAT:
+Extensions:
+.fa     → Generic FASTA
+.fna    → DNA/RNA sequences
+.faa    → Protein sequences
+.fasta.gz → Compressed FASTA
+
+Example:
+>Gene_1
+ATGCGTACGTAGCTAGCTAG
+
+Used for:
+- Single gene
+- Multiple genes
+- Prokaryotes
+- Eukaryotes
+- Whole genomes
+
+────────────────────────────────────────────────────────────────────
+6. FASTQ FORMAT (RAW READS)
+────────────────────────────────────────────────────────────────────
+
+Used in NGS sequencing.
+
+Structure:
+@SEQ_ID
+ATGCGTACGTA
++
+IIIIIIIIIII
+
+Lines:
+1 → Sequence ID
+2 → Nucleotide sequence
+3 → Separator
+4 → Quality scores
+
+────────────────────────────────────────────────────────────────────
+7. PHRED QUALITY SCORES
+────────────────────────────────────────────────────────────────────
+
+Formula:
+Q = -10 log10(P)
+
+Where:
+P = Probability of error
+
+Examples:
+Q20 → 99% accuracy
+Q30 → 99.9% accuracy
+Q40 → 99.99% accuracy
+
+ASCII range: 33–73
+
+────────────────────────────────────────────────────────────────────
+8. QUALITY CONTROL TOOLS
+────────────────────────────────────────────────────────────────────
+
+FastQC      → Check read quality
+Fastp       → Fast trimming
+Trimmomatic → Remove adapters
+Cutadapt    → Trim adapters
+MultiQC     → Combine reports
+
+────────────────────────────────────────────────────────────────────
+9. ALIGNMENT FILE FORMATS
+────────────────────────────────────────────────────────────────────
+
+.sam → Sequence alignment map (text)
+.bam → Binary SAM (compressed)
+.vcf → Variant call format
+.bed → Genomic regions
+.gff → Gene features
+.gtf → Gene transcripts
+
+────────────────────────────────────────────────────────────────────
+10. CENTRAL DOGMA
+────────────────────────────────────────────────────────────────────
+
+DNA → DNA        (Replication)
+DNA → RNA        (Transcription)
+RNA → Protein    (Translation)
+
+────────────────────────────────────────────────────────────────────
+11. NCBI DATABASE
+────────────────────────────────────────────────────────────────────
+
+NCBI = National Center for Biotechnology Information
+(Part of NIH - USA)
+
+Website:
+https://www.ncbi.nlm.nih.gov
+
+Provides:
+- GenBank
+- PubMed
+- BLAST
+- Genome data
+- Protein databases
+
+────────────────────────────────────────────────────────────────────
+12. AMINO ACIDS (PROTEINS)
+────────────────────────────────────────────────────────────────────
+
+A  → Alanine
+G  → Glycine
+V  → Valine
+L  → Leucine
+I  → Isoleucine
+S  → Serine
+T  → Threonine
+C  → Cysteine
+M  → Methionine (Start)
+F  → Phenylalanine
+Y  → Tyrosine
+W  → Tryptophan
+D  → Aspartic acid
+E  → Glutamic acid
+K  → Lysine
+R  → Arginine
+H  → Histidine
+N  → Asparagine
+Q  → Glutamine
+P  → Proline
+*  → Stop codon
+
+────────────────────────────────────────────────────────────────────
+13. CODON CONCEPT
+────────────────────────────────────────────────────────────────────
+
+3 nucleotides = 1 amino acid
+
+Examples:
+AUG → Methionine (Start)
+UAA → Stop
+UGA → Stop
+UAG → Stop
+
+────────────────────────────────────────────────────────────────────
+14. BASIC BIOINFORMATICS WORKFLOW
+────────────────────────────────────────────────────────────────────
+
+1. FASTQ (raw reads)
+2. FastQC (quality check)
+3. Trimmomatic (trim)
+4. BWA/Bowtie (alignment)
+5. SAM → BAM
+6. Variant calling (VCF)
+7. Annotation
+8. Visualization (IGV)
+
+────────────────────────────────────────────────────────────────────
+15. IMPORTANT TOOLS TO LEARN
+────────────────────────────────────────────────────────────────────
+
+BLAST
+BWA
+Bowtie
+Samtools
+Bedtools
+GATK
+IGV
+ClustalW
+MUSCLE
+
+────────────────────────────────────────────────────────────────────
+16. CAREER TIPS
+────────────────────────────────────────────────────────────────────
+
+To become a strong bioinformatician:
+- Learn Linux
+- Learn Python & R
+- Learn statistics
+- Practice with NCBI datasets
+- Work on real projects
+
+────────────────────────────────────────────────────────────────────
+END OF CHAPTER 1
+────────────────────────────────────────────────────────────────────

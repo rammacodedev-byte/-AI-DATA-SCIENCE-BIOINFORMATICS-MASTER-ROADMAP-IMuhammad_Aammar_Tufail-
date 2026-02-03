@@ -1,0 +1,8 @@
+Name,Age,Department,Grade
+John,21,Computer Science,A
+Jane,22,Electrical Engineering,B
+Sam,20,Mechanical Engineering,C
+Emily,23,Computer Science,B
+Michael,22,Electrical Engineering,A
+Alice,21,Mechanical Engineering,B
+

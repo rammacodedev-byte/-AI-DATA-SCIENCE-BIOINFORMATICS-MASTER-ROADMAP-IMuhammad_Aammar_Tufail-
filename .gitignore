@@ -36,3 +36,7 @@ results/
 *.gtf
 *.bam
 *.sam
+
+
+#Ignore vscode AI rules
+.github\instructions\codacy.instructions.md
